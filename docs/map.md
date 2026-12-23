@@ -6,7 +6,19 @@
 
 **Confirmed detection.** Simulate line of sight across the terrain between observer and target. Larger armies are easier to spot under comparable conditions. Size cannot reveal a party through a blocking ridge. This lets a small company use terrain to evade a larger force even when both know the road.
 
-**Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. What the player can identify at first sight is open.
+**Confirmed progressive identification.** Spotting movement gives the player time to decide whether to approach for better information or avoid contact. A large force can be easy to see while its allegiance remains unknown. Reveal what the current distance and sight line support.
+
+| Range | Information available |
+| --- | --- |
+| Extreme | Movement and broad size category |
+| Far | Direction of travel and estimated numbers |
+| Medium | Visible faction banners, party type and estimated strength |
+| Close | Commander identity and visible regiments |
+| Contact | Further details through interaction or battle |
+
+**Confirmed Scout vision.** Scout units extend both detection range and the distances at which parties can be identified. They still require line of sight. Exact distances, bonus percentages, terrain dependence and bonus stacking are open.
+
+**Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. Repeat the open-road approach with and without Scouts. Verify that Scouts spot movement earlier and recognize the banner farther away. Check that labels, colors and tooltips do not reveal allegiance prematurely.
 
 **Proposed route preview.** Plan with known routes. A hidden trail must not leak through an unexplained shortcut or arrival estimate. Show a dated last report for changing conditions such as a siege until [new information](reputation.md) reaches the hero.
 
@@ -21,8 +33,6 @@
 **Confirmed terrain direction.** The same terrain can be easier or harder for different races. Dwarves and ratkin (called ratfolk in the working roster) are candidates for lower mountain travel costs. A dwarf can be slow on the battlefield while losing less time crossing a pass. Keep tactical speed separate.
 
 **Confirmed mixed parties.** Commander expertise sets the baseline regardless of troop proportions. The company keeps the commander’s preferred terrain. Guide is exclusive to heroes. Its only benefit is faster movement in the guide’s areas of expertise on matching terrain, at full affinity strength. The trait reveals no routes or locations, immediately or over time. Scout is a unit trait with the same area and terrain restrictions, granting half that advantage. Scouts also give no automatic map knowledge. Both specialists should be rare and expensive so recruiting one can change which routes are worth taking.
-
-**Proposed Scout vision.** Test a percentage increase to current sight range. Discoveries still follow ordinary observation rules. Compare detection time on the same route with and without Scouts. The percentage, terrain dependence and stacking of vision bonuses are open.
 
 **Confirmed stacking rule.** Use the strongest applicable terrain benefit on each segment. Repeated bonuses never add together, so duplicate Scout regiments cannot replace a Guide hero. Different specialists can help on different segments. This preserves the value of rare guides and rewards broad terrain coverage.
 
