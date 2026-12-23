@@ -22,6 +22,10 @@
 
 **Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
 
+**Confirmed provisions.** The company automatically eats individual food items from inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
+
+**Open.** How can merchants protect food intended for sale? Consumption priorities, rates, shortages and undead food requirements remain undecided.
+
 **P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
 
 **Preferred profession sequence.** Build the shared work and payment rules first. Introduce everyday professions as supporting activities, then expand toward full careers if the economy can sustain them without overlapping rewards. Revisit the order if a career requires a different foundation. Independent traveling trade remains a core livelihood. Full profession playthroughs have no assigned release milestone.
