@@ -20,9 +20,11 @@
 
 **Confirmed last sighting.** When a party leaves sight, leave a fading marker at its last observed position. Show the age of the sighting, direction if observed and only details the hero identified. Keep the marker stationary until another sighting replaces it. This lets the player plan an interception without tracking hidden movement.
 
-**Confirmed physical tracks.** Parties leave traces along the route they actually travel. Larger forces leave clearer tracks, rain can wash them away and Scouts improve tracking. Finding tracks supplies local evidence about past movement. It does not update the sighting marker or reveal the party’s current position. Track lifetime, information quality and the Scout advantage remain open.
+**Deferred physical tracking.** Leave footprints, trail reading, weather effects on tracks and Scout tracking bonuses out of P2. Keep last sightings. If an enemy turns after passing behind a ridge, its marker retains the last observed heading.
 
-**Proposed pursuit test.** A company heads east behind a ridge, then turns north at a fork. The marker stays at the ridge pointing east. At the fork, fresh tracks should let a pursuer infer the turn. Repeat after heavy rain to check that the player can lose the trail without losing the remembered sighting.
+**Confirmed stances.** The player selects the company’s stance on the campaign map. This lets the player decide when speed, caution or concealment matters most.
+
+**Proposed controls.** Start with Normal, Forced March, Cautious and Stealth for travel. Treat Encamp and Ambush as explicit ways to wait under the [campaign clock](campaign.md). Stopping to review choices keeps time paused. Selecting a travel stance while paused updates the route estimate without starting movement. Test whether a merchant changes stance after spotting a distant army. Stance effects, switching costs and the initial set remain open.
 
 **Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. Repeat the open-road approach with and without Scouts. Verify that Scouts spot movement earlier and recognize the banner farther away. Check that labels, colors and tooltips do not reveal allegiance prematurely.
 
