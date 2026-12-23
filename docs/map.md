@@ -2,7 +2,13 @@
 
 **Confirmed movement.** Tap any reachable destination. The company moves smoothly across a hidden grid with the [campaign clock](campaign.md). Roads influence route choice while off-road travel lets a company evade danger or take a shortcut.
 
-**Confirmed terrain direction.** The same terrain can be easier or harder for different races. Dwarves and ratkin (called ratfolk in the working roster) are candidates for lower mountain travel costs. A dwarf can be slow on the battlefield while losing less time crossing a pass. Keep tactical speed separate. How mixed parties combine these affinities is open.
+**Confirmed terrain direction.** The same terrain can be easier or harder for different races. Dwarves and ratkin (called ratfolk in the working roster) are candidates for lower mountain travel costs. A dwarf can be slow on the battlefield while losing less time crossing a pass. Keep tactical speed separate.
+
+**Confirmed mixed parties.** Commander expertise sets the baseline regardless of troop proportions. The company keeps the commander’s preferred terrain. Guide is exclusive to heroes and grants the full advantage of the guide’s racial terrain expertise. Scout is a unit trait granting half that advantage. Both specialists should be rare and expensive so recruiting one can change which routes are worth taking.
+
+**Proposed calculation.** On each terrain, measure the time a specialist’s race would save over the commander on the same segment. Apply the strongest positive saving after adjusting for role. Two scouts cannot substitute for a guide under this rule. Different specialists can help on different segments. Stacking and the precise interpretation of 50% await confirmation.
+
+**Example.** A pass takes a human commander 12 hours and a dwarf commander 8. A dwarven Scout unit saves 2 hours and a dwarven Guide hero saves 4. With a 9-hour valley road the guide changes the fastest route. If the pass is the only open route, either specialist could help meet a deadline. Times are illustrative.
 
 **Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races and terrain. Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
 
@@ -10,4 +16,4 @@
 
 **Proposed implementation.** Start P2 in [Godot 4.8 stable](https://godotengine.org/download/archive/4.8-stable/) using GDScript and the Compatibility renderer for [browser exports](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) and [Android editing](https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html). Preserve the browser P1. Isolate world settings, generation, movement and rendering. Use adjustable data for terrain rules. Test [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html) with the same travel costs for pathfinding, arrival estimates and actual motion.
 
-**Proposed first check.** Generate a mountain pass and a longer valley road between two towns. Compare the fastest route for two different companies with identical cargo. Proceed to the [merchant test](plan.md) if the route choice changes for a reason the player can explain, actual time matches the preview and the seed and settings reproduce the map.
+**Proposed first check.** Generate a mountain pass and a longer valley road between two towns. Compare the same human-led company with ordinary dwarven troops, a dwarven Scout unit, a dwarven Guide hero and both specialists. Hold cargo constant and verify the human advantage on the return trip across preferred terrain. Proceed to the [merchant test](plan.md) if the route choice changes for a reason the player can explain, actual time matches the preview and the seed and settings reproduce the map.
