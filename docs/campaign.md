@@ -1,6 +1,8 @@
 # Campaign
 
-**Confirmed.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
+**Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. Personal combat controls, power, injury and succession remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
+
+**Confirmed world.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 
 **Generation direction.** Generate a world and competing factions for each campaign. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
@@ -15,6 +17,8 @@
 **Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
 
 **P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
+
+**Open scope.** Could the hero earn a living at a permanent base, perform services personally or delegate them while traveling? Test whether the same local demand can drive both jobs and trade before adding separate professions. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
 
 **Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 
