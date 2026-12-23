@@ -10,3 +10,11 @@
 4. Play ten turns, then replay a turning point. Expand only if the player can explain a consequence and voluntarily pass up better pay at least twice for strategic or company reasons. If every choice follows the largest number, revise contract incentives before adding content.
 
 Use placeholder art and aggregate forces throughout. No tactical engine in this experiment.
+
+## Proposed map experiment
+
+**Question.** Can changing conditions make a merchant reconsider a route without a scripted quest?
+
+Use three settlements, one good and two routes. Show dated prices. Let the player buy grain, travel with the [campaign clock](campaign.md) and sell. Change one destination's demand when a siege lifts. Expand if a player can explain why a previously profitable destination is now a worse bet and choose a different buyer without a prompt. Reuse placeholder art. Defer autonomous trade networks and tactical battles.
+
+**Design references, not commitments.** Bannerlord [party speed](https://www.taleworlds.com/en/Games/Bannerlord/Blog/102) connects travel to cargo and terrain. Player reports about [trade rumors](https://www.reddit.com/r/Bannerlord/comments/1ekycn4/) and [relationships](https://www.reddit.com/r/Bannerlord/comments/pyvt89/) suggest testing dated information and practical favors. [Roads to Power](https://www.paradoxinteractive.com/games/crusader-kings-iii/add-ons/crusader-kings-iii-roads-to-power) offers a reference for landless adventuring. Keep the focus on a traveling company.

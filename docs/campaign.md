@@ -6,14 +6,16 @@
 
 **Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
 
-**Confirmed map direction.** Follow one independent mercenary band through a changing world, with Bannerlord as the campaign map reference. Distance should leave time for a fortress to fall en route. P1 moves one holding per turn. Future movement, time controls and the milestone for a map change are open. Crusader Kings is a reference to explore for relationships and intrigue.
+**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the map prototype.
+
+**Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. Switching roles, the risk of forced combat and the depth of trade simulation remain open.
 
 **Confirmed contracts.** Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
 
 **Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
 
-**Provisional economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
+**P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
 
-**Provisional 1.0 target.** Build a recognizable veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
+**Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 
 **Deferred.** Playable tactical battles. Pass forces and terrain to a resolver that returns a result and losses. The campaign alone settles borders, money and reputation. This keeps a future tactical scene independent of the strategic rules.
