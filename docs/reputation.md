@@ -4,7 +4,7 @@
 
 A faction can judge what it observes independently of a secret. If Alder sees the company leave its post, it can react to the withdrawal. Learning that Kest paid for it is a separate discovery. A distant employer that hears only that the fort fell has no reason to blame the company.
 
-See [covert agents](factions.md#covert-agents) for a case where witnesses can remember a meeting the participant has forgotten.
+**Confirmed memory rule.** Magical erasure changes only the affected character’s recollection. Other witnesses retain their memories and external evidence survives. See [covert agents](factions.md#covert-agents) for the reporting example.
 
 ## Suspicion
 

@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-[Selectable resurrection levels](factions.md#necromancy), covert agents and [lichdom](factions.md#lichdom) are confirmed for future development. Specific undead stat penalties remain provisional. The [map experiment](plan.md) remains a proposal.
+Recent decisions cover [severance and lich survival](factions.md#lichdom) and [the limits of memory erasure](reputation.md). Specific undead stat penalties remain provisional. The [map experiment](plan.md) remains a proposal.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is whether ascending to [lichdom](factions.md#lichdom) breaks the bond to the caster who raised the new lich. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is what happens when a [lich’s life force item](factions.md#lichdom) is destroyed first. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 

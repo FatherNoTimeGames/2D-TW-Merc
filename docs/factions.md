@@ -42,7 +42,7 @@ Undead raise the dead to grow their population and have no births. Undeath carri
 | Expert | Most memories, skills and personality intact | Magical compulsion | Required |
 | Master | Full personal identity and abilities, subject to undead traits | Free will, even while bound | Optional |
 
-Level names are working labels. Absolute obedience extends the caster's will. Compulsion overrides independent choices when the caster issues a command. A fully restored person can oppose their creator. The bond determines survival independently of obedience. When the caster dies, bound undead revert to their pre-resurrection state. Unbound undead persist. Only a master performing full restoration can omit the bond.
+Level names are working labels. Absolute obedience extends the caster's will. Compulsion overrides independent choices when the caster issues a command. A fully restored person can oppose their creator. The bond determines survival independently of obedience. When the caster truly dies, bound undead revert to their pre-resurrection state. Unbound undead persist. Only a master performing full restoration can omit the bond.
 
 ### Covert agents
 
@@ -54,6 +54,10 @@ Level names are working labels. Absolute obedience extends the caster's will. Co
 
 **Confirmed.** A mortal or undead master necromancer can ascend to lichdom. Ascension improves spellcasting and preserves every unit and character bound to the ascending master. A mortal becomes undead without dying, so ascension triggers neither succession nor a collapse of those bonds. An undead master remains undead.
 
-**Open.** If another necromancer raised the master and holds their bond, does ascension sever that bond? See [succession](worlds.md) for returning heroes.
+**Confirmed severance.** A lich cannot bind another lich. A bound master must first complete a separate ritual to sever the bond to their creator. The bond holder’s consent makes this straightforward. Without consent the ritual is difficult but possible, giving a captive master a path to independence. Severance concerns the bond to the creator. The master's own dependents remain bound.
 
-**Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Check after save and reload.
+**Confirmed survival.** A lich anchors its life force in an item. As long as the item exists, destroying the body cannot kill the lich. Its dependents persist and [succession](worlds.md) does not trigger. This also means a lich's bodily defeat cannot free a bound master.
+
+**Open.** What happens if the item is destroyed while the body survives? How and where does the body return? The costs of unassisted severance and the ability to direct dependents while disembodied remain open.
+
+**Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Destroy the lich’s body with the item intact. Verify after save and reload that no succession occurred and both bonds persist.
