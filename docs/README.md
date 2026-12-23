@@ -1,0 +1,5 @@
+# Design index
+
+- [Status and next task](status.md)
+- [Campaign decisions and release direction](campaign.md)
+- [Prototype plan and playtest](plan.md)
