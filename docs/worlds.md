@@ -14,7 +14,7 @@ For a [lich](factions.md#lichdom), check for true death before offering a succes
 
 **Provisional interface.** Show the world, timeline, date and hero together. Before switching, explain whether the former hero will age in the original world. On return, summarize major changes using the [campaign summary](reputation.md). A character entry points to a person in a timeline. A branch needs the full simulation state, including hidden information and active commitments.
 
-See [character traits and autonomy](characters.md) for how inactive heroes choose work and which decisions remain open.
+When switching heroes, use the new hero’s [map knowledge](map.md). See [character traits and autonomy](characters.md) for how inactive heroes choose work and which decisions remain open.
 
 **Open.** If a former hero is [restored by a master](factions.md#necromancy) after succession, can the player resume that hero and can the hero reclaim property or titles? Which existing characters are eligible, what passes to a successor, and how might a familiar character appear in an unrelated world?
 

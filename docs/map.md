@@ -2,7 +2,11 @@
 
 **Confirmed movement.** Tap any reachable destination. The company moves smoothly across a hidden grid with the [campaign clock](campaign.md). Roads influence route choice while off-road travel lets a company evade danger or take a shortcut.
 
-**Confirmed roads.** Everyone travels at their full normal speed along roads. Terrain imposes no penalty and expertise adds no further speed. Place roads along practical corridors such as the gentlest saddle between peaks or the narrowest crossing of dense forest or swamp.
+**Confirmed visibility.** Show the generated surface geography and major roads from the start so players can orient themselves in an unfamiliar world. Shade areas outside current sight with a translucent shadow that leaves terrain and major roads readable. Show additional details according to the active character’s knowledge. Switching heroes changes the information available on the same map.
+
+**Proposed route preview.** Plan with known routes. A hidden trail must not leak through an unexplained shortcut or arrival estimate. Show a dated last report for changing conditions such as a siege until [new information](reputation.md) reaches the hero. How guides and scouts share trail knowledge is open.
+
+**Confirmed roads.** Every race has road affinity and travels at its full normal speed along roads. Terrain imposes no penalty and expertise adds no further speed. Place roads along practical corridors such as the gentlest saddle between peaks or the narrowest crossing of dense forest or swamp.
 
 **Confirmed trails.** Anyone can use a trail. A matching commander, Guide or Scout reduces travel time substantially under the rules below. Trails can take more direct routes across rough country and vary more between seeds. Specialists change which route is fastest while leaving both routes available.
 
@@ -22,8 +26,10 @@
 
 **Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races and terrain. Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
 
+**Deferred underground world.** Revisit an optional underground layer accessible only to certain races. Include an option to disable it at world generation. Eligible races, access and visibility rules are undecided.
+
 **Proposed first setup.** Offer a playable default plus seed, dimensions, faction count, eligible races and terrain coverage. Store the settings and generator version with the world. Validate space for faction starts, at least one eligible race and reachable settlements. Explain impossible combinations before play. Test size limits on a tablet before offering large presets. The scope of race exclusions beyond world generation remains open.
 
 **Proposed implementation.** Start P2 in [Godot 4.8 stable](https://godotengine.org/download/archive/4.8-stable/) using GDScript and the Compatibility renderer for [browser exports](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) and [Android editing](https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html). Preserve the browser P1. Isolate world settings, generation, movement and rendering. Use adjustable data for terrain rules. Test [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html) with the same travel costs for pathfinding, arrival estimates and actual motion.
 
-**Proposed first check.** Generate a mountain trail and a longer valley road between two towns. Compare the same human-led company with ordinary dwarven troops, a dwarven Scout unit, a dwarven Guide hero and both specialists. Hold cargo constant, verify identical road times and check that everyone can follow the trail. Test a human advantage on a separate trail through preferred terrain. Inspect road placement across mountain, forest and swamp seeds. Proceed to the [merchant test](plan.md) if the route choice changes for a reason the player can explain, actual time matches the preview and the seed and settings reproduce the map.
+**Proposed first check.** Generate a mountain trail and a longer valley road between two towns. Start with both routes known for the timing comparison. Compare the same human-led company with ordinary dwarven troops, a dwarven Scout unit, a dwarven Guide hero and both specialists. Hold cargo constant, verify identical road times and check that everyone can follow the trail. Test a human advantage on a separate trail through preferred terrain. Inspect road placement across mountain, forest and swamp seeds. Proceed to the [merchant test](plan.md) if the route choice changes for a reason the player can explain, actual time matches the preview and the seed and settings reproduce the map.
