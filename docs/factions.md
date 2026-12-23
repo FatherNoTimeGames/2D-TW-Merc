@@ -32,16 +32,28 @@ Undead raise the dead to grow their population and have no births. Undeath carri
 
 ## Necromancy
 
-**Confirmed.** Living and undead characters can practice necromancy. Skill determines how much of the person returns. The bond determines whether they persist after the necromancer dies.
+**Confirmed.** Living and undead necromancers can choose any resurrection level they have learned. Greater restoration returns more of the person and gives the caster less control. Even a master has reason to choose a basic raising for foot soldiers or expert restoration for a covert agent.
 
-| Resurrection | Who returns | Bond at raising |
-| --- | --- | --- |
-| Basic | A mindless skeleton or zombie acting as an extension of the caster's will | Required |
-| Intermediate | A conscious individual with fragmented memories | Required |
-| Master | The person as they were in life, with memories, personality and skills restored, subject to undead traits | The master can choose to bind them or leave them unbound |
+| Level | Who returns | Control | Bond |
+| --- | --- | --- | --- |
+| Basic | Mindless skeleton or zombie | Absolute obedience | Required |
+| Apprentice | More capable soldier with learned routines, below consciousness | Absolute obedience | Required |
+| Adept | Conscious individual with fragmented memories | Magical compulsion | Required |
+| Expert | Most memories, skills and personality intact | Magical compulsion | Required |
+| Master | Full personal identity and abilities, subject to undead traits | Free will, even while bound | Optional |
 
-These are capability milestones. The exact number of training tiers and intermediate skill retention remain open. Only a master capable of full restoration may omit the bond. When the caster dies, bound undead revert to their pre-resurrection state. Unbound undead persist. A living master's death from old age can therefore end the existence of an otherwise ageless character.
+Level names are working labels. Absolute obedience extends the caster's will. Compulsion overrides independent choices when the caster issues a command. A fully restored person can oppose their creator. The bond determines survival independently of obedience. When the caster dies, bound undead revert to their pre-resurrection state. Unbound undead persist. Only a master performing full restoration can omit the bond.
 
-**Open.** Can a conscious, bound person disobey the caster? See [succession](worlds.md) for questions about a returning hero's claims.
+### Covert agents
 
-**Provisional test.** Branch a world before a living master restores Borin. Choose a bond in one branch and omit it in the other. Both versions remember Borin's former life. After the master dies, only the unbound Borin remains active. Verify after saving and reloading each branch.
+**Confirmed.** An expert restoration can return an enemy commander who believes they are alive. The caster can compel a report to themselves or another agent and make the commander forget that meeting. Knowledge of undead can help the commander eventually recognize their condition.
+
+**Provisional test.** A guard sees the commander meet a courier. After the commander forgets the meeting, the guard can still report it under the [discovery rules](reputation.md). The sighting alone proves neither undeath nor compulsion. Track the event separately from each person's memory. Range, duration, memory limits and the effect of discovering the bond remain open.
+
+### Lichdom
+
+**Confirmed.** A mortal or undead master necromancer can ascend to lichdom. Ascension improves spellcasting and preserves every unit and character bound to the ascending master. A mortal becomes undead without dying, so ascension triggers neither succession nor a collapse of those bonds. An undead master remains undead.
+
+**Open.** If another necromancer raised the master and holds their bond, does ascension sever that bond? See [succession](worlds.md) for returning heroes.
+
+**Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Check after save and reload.

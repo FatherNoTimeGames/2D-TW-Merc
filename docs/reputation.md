@@ -4,6 +4,8 @@
 
 A faction can judge what it observes independently of a secret. If Alder sees the company leave its post, it can react to the withdrawal. Learning that Kest paid for it is a separate discovery. A distant employer that hears only that the fort fell has no reason to blame the company.
 
+See [covert agents](factions.md#covert-agents) for a case where witnesses can remember a meeting the participant has forgotten.
+
 ## Suspicion
 
 **Confirmed.** Each faction judges each accusation using the information it has received. Factions can believe false claims about the company. Keep what happened separate from what each employer believes.
