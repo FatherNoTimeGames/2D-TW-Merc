@@ -2,7 +2,7 @@
 
 P2 • [Map design](map.md) underway. P1 remains available for [playtesting](plan.md). [Run instructions](../README.md)
 
-[Gradual fatigue recovery during travel and faster recovery at rest](map.md) are confirmed for P2 design. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
+[Forced March](map.md) can continue at maximum fatigue. Morale is the only affected stat for now. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 

@@ -24,7 +24,11 @@
 
 **Confirmed stances.** The player selects the company’s stance on the campaign map. This lets the player decide when speed, caution or concealment matters most.
 
-**Confirmed recovery.** After Forced March, combat readiness recovers gradually during travel. Waiting restores readiness faster and encamping is fastest. Forced March and paused time provide no recovery.
+**Confirmed fatigue.** Forced March fatigue only reduces morale for now. At maximum fatigue the player can keep marching with the penalty capped. Fatigue causes no desertion, casualties, detection penalty or extra vulnerability to ambush. Leave separate battlefield stamina out of the current design.
+
+**Proposed balance test.** Compare a safe trade journey and a pursuit likely to end in battle. Check whether the risk of arriving with low morale changes the decision to march or rest. The buildup rate and size of the morale penalty remain open.
+
+**Confirmed recovery.** After Forced March, fatigue and its morale penalty ease gradually during travel. Waiting speeds recovery and encamping is fastest. Forced March and paused time provide no recovery.
 
 **Provisional full recovery times.** Use campaign time and show the remaining duration at the current rate.
 
@@ -35,7 +39,7 @@
 | Cautious | 2 hours |
 | Normal or Stealth | 3 hours |
 
-**Proposed transition test.** Keep progress when changing recovery rates. After 90 minutes of Normal travel a fully fatigued company is halfway recovered. Switching to Encamp leaves 15 minutes. Pausing or toggling stances alone adds no progress. How fatigue builds during Forced March remains open.
+**Proposed transition test.** Keep progress when changing recovery rates. After 90 minutes of Normal travel a fully fatigued company is halfway recovered. Switching to Encamp leaves 15 minutes. Pausing or toggling stances alone adds no progress.
 
 **Confirmed Stealth constraint.** Switching to Stealth cannot reliably shake an observer who has already spotted the company. Changing stance alone never erases a sighting.
 
