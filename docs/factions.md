@@ -56,8 +56,12 @@ Level names are working labels. Absolute obedience extends the caster's will. Co
 
 **Confirmed severance.** A lich cannot bind another lich. A bound master must first complete a separate ritual to sever the bond to their creator. The bond holder’s consent makes this straightforward. Without consent the ritual is difficult but possible, giving a captive master a path to independence. Severance concerns the bond to the creator. The master's own dependents remain bound.
 
-**Confirmed survival.** A lich anchors its life force in an item. As long as the item exists, destroying the body cannot kill the lich. Its dependents persist and [succession](worlds.md) does not trigger. This also means a lich's bodily defeat cannot free a bound master.
+**Confirmed survival.** A lich anchors its life force in a phylactery. Destroying the phylactery first leaves the lich alive with its powers and bonds intact. A costly ritual can bind a replacement. Destroying the body before that ritual succeeds kills the lich permanently.
 
-**Open.** What happens if the item is destroyed while the body survives? How and where does the body return? The costs of unassisted severance and the ability to direct dependents while disembodied remain open.
+If the body falls first, the phylactery sustains the lich. Destroying the phylactery before the body returns kills the lich permanently. Either order gives the surviving side a chance to respond. Only true death triggers [succession](worlds.md) and causes bound undead to revert to their previous state. Unbound undead persist.
 
-**Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Destroy the lich’s body with the item intact. Verify after save and reload that no succession occurred and both bonds persist.
+**Open.** How and where does the body return? Ritual costs and timing, the costs of unassisted severance and the ability to direct dependents while disembodied remain open.
+
+**Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Destroy the lich’s body with the phylactery intact. Verify after save and reload that no succession occurred and both bonds persist.
+
+Repeat in both destruction orders. Save after the first loss, then test both recovery and a second loss before recovery. Verify that only the latter triggers succession and reversion, each exactly once.
