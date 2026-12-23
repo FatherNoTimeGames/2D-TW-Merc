@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Recent decisions include [regional news and private dealings](reputation.md) alongside [territory travel and conditional contracts](campaign.md). The working title, crown names, costs and balance are placeholders. No tactical battles.
+Recent decisions include [regional news, secrets and graduated suspicion](reputation.md) alongside [territory travel and conditional contracts](campaign.md). The working title, crown names, costs and balance are placeholders. No tactical battles.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, holdings and borders, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is what evidence changes contract terms. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is how a company can challenge a false accusation. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 
