@@ -2,11 +2,11 @@
 
 P2 • [Map design](map.md) underway. P1 remains available for [playtesting](plan.md). [Run instructions](../README.md)
 
-[Timed Forced March recovery and Stealth limits after detection](map.md) are confirmed for P2 design. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
+[Gradual fatigue recovery during travel and faster recovery at rest](map.md) are confirmed for P2 design. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is whether normal travel allows slower recovery from Forced March. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is how quickly fatigue accumulates during Forced March. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Full audit through 7cb4c66 plus the possession clarification reviewed all design pages, internal links, the unchanged P1 build and simulation tests. Count commits with `git rev-list --count 7cb4c66..HEAD`. Repeat at 20 commits or the next milestone.
 
