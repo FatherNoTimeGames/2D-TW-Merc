@@ -4,6 +4,10 @@
 
 **Confirmed visibility.** Show the generated surface geography and major roads from the start so players can orient themselves in an unfamiliar world. Shade areas outside current sight with a translucent shadow that leaves terrain and major roads readable. Show additional details according to the active character’s knowledge. Switching heroes changes the information available on the same map.
 
+**Confirmed detection.** Simulate line of sight across the terrain between observer and target. Larger armies are easier to spot under comparable conditions. Size cannot reveal a party through a blocking ridge. This lets a small company use terrain to evade a larger force even when both know the road.
+
+**Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. What the player can identify at first sight is open.
+
 **Proposed route preview.** Plan with known routes. A hidden trail must not leak through an unexplained shortcut or arrival estimate. Show a dated last report for changing conditions such as a siege until [new information](reputation.md) reaches the hero.
 
 **Confirmed roads.** Every race has road affinity and travels at its full normal speed along roads. Terrain imposes no penalty and expertise adds no further speed. Place roads along practical corridors such as the gentlest saddle between peaks or the narrowest crossing of dense forest or swamp.

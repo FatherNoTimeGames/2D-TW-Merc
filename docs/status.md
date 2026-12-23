@@ -2,11 +2,11 @@
 
 P2 • [Map design](map.md) underway. P1 remains available for [playtesting](plan.md). [Run instructions](../README.md)
 
-[Guides and Scouts](map.md) grant terrain speed without automatic map knowledge. Scout vision is provisional. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
+[Terrain line of sight and easier detection of larger armies](map.md) are confirmed. Scout vision is provisional. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is whether a Scout vision bonus should depend on terrain. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is what a player learns on first spotting another party. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Full audit through 7cb4c66 plus the possession clarification reviewed all design pages, internal links, the unchanged P1 build and simulation tests. Count commits with `git rev-list --count 7cb4c66..HEAD`. Repeat at 20 commits or the next milestone.
 
