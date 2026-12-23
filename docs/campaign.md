@@ -22,9 +22,13 @@
 
 **Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
 
-**Confirmed provisions.** The company automatically eats individual food items from inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
+**Confirmed provisions.** The company automatically eats unlocked food items from the shared inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
 
-**Open.** How can merchants protect food intended for sale? Consumption priorities, rates, shortages and undead food requirements remain undecided.
+**Confirmed inventory locks.** Keep supplies and merchandise together. Players can lock a stack or an entire item type. Contract cargo locks automatically. Every automatic lock must explain its reason in a tooltip accessible by tap or hover. For example, “Reserved for the Harrow relief contract. Deliver 20 sacks of grain.” Inspecting a lock should never release it.
+
+Only unlocked food contributes to the days remaining. When it runs out, pause and offer to release player-reserved food. This protects valuable cargo without requiring separate inventories.
+
+**Open.** Can the player deliberately release contract cargo in an emergency? Consumption priorities, rates, shortage consequences and undead food requirements remain undecided.
 
 **P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
 
