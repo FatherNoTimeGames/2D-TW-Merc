@@ -6,9 +6,11 @@
 
 **Confirmed mixed parties.** Commander expertise sets the baseline regardless of troop proportions. The company keeps the commander’s preferred terrain. Guide is exclusive to heroes and grants the full advantage of the guide’s racial terrain expertise. Scout is a unit trait granting half that advantage. Both specialists should be rare and expensive so recruiting one can change which routes are worth taking.
 
-**Proposed calculation.** On each terrain, measure the time a specialist’s race would save over the commander on the same segment. Apply the strongest positive saving after adjusting for role. Two scouts cannot substitute for a guide under this rule. Different specialists can help on different segments. Stacking and the precise interpretation of 50% await confirmation.
+**Confirmed stacking rule.** Use the strongest applicable terrain benefit on each segment. Repeated bonuses never add together, so duplicate Scout regiments cannot replace a Guide hero. Different specialists can help on different segments. This preserves the value of rare guides and rewards broad terrain coverage.
 
-**Example.** A pass takes a human commander 12 hours and a dwarf commander 8. A dwarven Scout unit saves 2 hours and a dwarven Guide hero saves 4. With a 9-hour valley road the guide changes the fastest route. If the pass is the only open route, either specialist could help meet a deadline. Times are illustrative.
+**Proposed calculation.** Measure how much time a specialist’s race would save over the commander on that segment. A Scout saves half that difference. Keep the commander’s time if no specialist improves it.
+
+**Example.** A pass takes a human commander 12 hours and a dwarf commander 8. A dwarven Scout unit saves 2 hours and a dwarven Guide hero saves 4. Two dwarven Scout units still take 10 hours. A dwarven Guide with or without scouts takes 8. With a 9-hour valley road, only the guide makes the pass faster for the human commander. If the pass is the only open route, either specialist could help meet a deadline. Times are illustrative.
 
 **Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races and terrain. Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
 
