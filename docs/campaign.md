@@ -10,6 +10,8 @@
 
 **Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the map prototype.
 
+**Confirmed settlements.** On arrival, the hero accesses local people and services through a settlement menu. Browsing while stopped keeps the campaign paused. Direct access keeps routine visits quick and avoids building walkable streets and interiors for every generated town.
+
 **Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. Switching roles, the risk of forced combat and the depth of trade simulation remain open.
 
 **Confirmed contracts.** Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.

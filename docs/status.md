@@ -2,7 +2,7 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Recent decisions include [an individual battlefield hero, single-player focus, movement-driven time and independent trade](campaign.md). The [map experiment](plan.md) is a proposal. P1 still uses turns and has no goods market.
+Recent decisions include [menu-based settlements, movement-driven time and independent trade](campaign.md). The [map experiment](plan.md) is a proposal. P1 still uses turns and has no goods market.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
