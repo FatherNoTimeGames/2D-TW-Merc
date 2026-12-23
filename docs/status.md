@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Recent decisions cover [phylactery location and lich regeneration](factions.md#lichdom) and [the limits of memory erasure](reputation.md). Specific undead stat penalties remain provisional. The [map experiment](plan.md) remains a proposal.
+Recent decisions cover [limited influence and temporary possession during regeneration](factions.md#lichdom) and [the limits of memory erasure](reputation.md). Specific undead stat penalties remain provisional. The [map experiment](plan.md) remains a proposal.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is what a player can do while their [lich](factions.md#lichdom) regenerates. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is which bonded undead a [disembodied lich](factions.md#lichdom) can possess. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 
