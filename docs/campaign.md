@@ -2,13 +2,13 @@
 
 **Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. Personal combat controls, power and injury remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
 
-**Confirmed lifetime and succession.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one lifetime. When the hero dies, the player chooses whom to play next in the same ongoing world.
+**Confirmed lifetime.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one lifetime. See [learning and population](factions.md) for racial differences and [worlds and succession](worlds.md) for changing heroes during life or after death.
 
-**Open.** Who qualifies as a successor, what transfers, how skills advance and how aging and death work remain undecided. Check the time required for mastery against the longest playable lifespan if races age differently. Include activities that train several skills at once in that check.
+**Open.** Skill advancement, aging and causes of death remain undecided.
 
 **Confirmed world.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 
-**Generation direction.** Generate a world and competing factions for each campaign. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
+**Generation direction.** Generate competing factions when creating a new world. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
 **Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
 

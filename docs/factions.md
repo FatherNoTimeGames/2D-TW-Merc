@@ -7,3 +7,11 @@
 **Open.** Decide whether less common units remain available or are excluded for the campaign. Starting relationships, the effect of battlefield speed on overland travel and the milestone for playable fantasy rosters remain open.
 
 **Current build.** P1 uses fixed kingdoms, opening wars and contract policies. Faction forces use aggregate strength. See [campaign](campaign.md) for map direction.
+
+## Learning and population
+
+**Confirmed.** Humans get a general learning bonus across fields. Each other race learns faster in two or three fields. All skills remain learnable under the [lifetime mastery rule](campaign.md). Test the fastest combinations of racial bonuses, overlapping training and lifespan.
+
+Humans reproduce relatively easily. Birth rates generally decline as lifespan rises, so a shorter-lived population could have a higher rate than humans. Goblins are an example, with the final roster still open. These tendencies apply across generated cultures.
+
+**Proposed.** A leader of any race could prioritize raising the birth rate. Keep that goal separate from immediate military recruitment. Track births and the time to adulthood when checking long-term population balance. Specific policies, fields and rates are open.

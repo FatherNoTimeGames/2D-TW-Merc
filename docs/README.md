@@ -5,3 +5,4 @@
 - [Prototype plan and playtest](plan.md)
 - [Reputation and secrets](reputation.md)
 - [Generated factions and rosters](factions.md)
+- [Worlds, characters and succession](worlds.md)
