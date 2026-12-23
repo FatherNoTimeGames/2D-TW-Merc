@@ -24,7 +24,13 @@
 
 **Confirmed stances.** The player selects the company’s stance on the campaign map. This lets the player decide when speed, caution or concealment matters most.
 
-**Proposed controls.** Start with Normal, Forced March, Cautious and Stealth for travel. Treat Encamp and Ambush as explicit ways to wait under the [campaign clock](campaign.md). Stopping to review choices keeps time paused. Selecting a travel stance while paused updates the route estimate without starting movement. Test whether a merchant changes stance after spotting a distant army. Stance effects, switching costs and the initial set remain open.
+**Confirmed recovery.** Leaving Forced March does not immediately restore combat readiness. Deliberately waiting for about one campaign hour restores it. Paused time contributes nothing. Treat the hour as a tuning target. Recovery while moving and the effect of interrupted rest remain open.
+
+**Confirmed Stealth constraint.** Switching to Stealth cannot reliably shake an observer who has already spotted the company. Changing stance alone never erases a sighting.
+
+**Proposed test.** A patrol sees a merchant switch to Stealth on an open road. The patrol retains sight until the merchant rounds a ridge. Leave a last-known marker at the bend. The patrol gets no live updates behind cover. Test a short period of heightened alertness if the merchant reappears nearby. A second patrol that never saw the merchant uses ordinary detection rules.
+
+**Proposed controls.** Start with Normal, Forced March, Cautious and Stealth for travel. Treat Encamp and Ambush as explicit ways to wait under the [campaign clock](campaign.md). Stopping to review choices keeps time paused. Selecting a travel stance while paused updates the route estimate without starting movement. Test whether a merchant changes stance after spotting a distant army. Other stance effects, switching costs and the initial set remain open.
 
 **Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. Repeat the open-road approach with and without Scouts. Verify that Scouts spot movement earlier and recognize the banner farther away. Check that labels, colors and tooltips do not reveal allegiance prematurely.
 
