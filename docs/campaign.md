@@ -1,6 +1,10 @@
 # Campaign
 
-**Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. Personal combat controls, power, injury and succession remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
+**Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. Personal combat controls, power and injury remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
+
+**Confirmed lifetime and succession.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one lifetime. When the hero dies, the player chooses whom to play next in the same ongoing world.
+
+**Open.** Who qualifies as a successor, what transfers, how skills advance and how aging and death work remain undecided. Check the time required for mastery against the longest playable lifespan if races age differently. Include activities that train several skills at once in that check.
 
 **Confirmed world.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 
@@ -24,7 +28,7 @@
 
 **Provisional safeguards.** Test one order at a forge. Personal work advances campaign time and occupies the hero, so it cannot also earn P1 guard pay. Staff could work while the hero travels, subject to wages, supplies and workshop capacity. Count each item once, whether kept or sold. Owner income comes from actual business proceeds. Before expanding, check whether fulfilling the same order personally and through staff creates duplicate income or makes one approach always preferable.
 
-**Open scope.** Property ownership, delegation and profession progression remain open. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
+**Open scope.** Property ownership and delegation remain open. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
 
 **Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 
