@@ -2,7 +2,7 @@
 
 P2 • [Map design](map.md) underway. P1 remains available for [playtesting](plan.md). [Run instructions](../README.md)
 
-[Shared inventory locks and tooltips explaining automatic locks](campaign.md) are confirmed for future development. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
+[Variable magic and civilization depth](factions.md#civilization-depth-and-magic) and [dramatic news for major events](reputation.md#major-news) are confirmed design directions. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 

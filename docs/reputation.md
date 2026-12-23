@@ -19,6 +19,20 @@ A faction can judge what it observes independently of a secret. If Alder sees th
 
 **Confirmed discovery.** The company can actively challenge a claim. Factions can also uncover the truth independently. Either path can clear an innocent company. Independent discovery can also expose a real betrayal later. Discovery is never guaranteed.
 
+## Major news
+
+**Confirmed.** Give major events a short, dramatically written news pop-up when the report reaches the active hero. Draw details from the simulation. A report may describe a public disaster while its cause remains secret. Label unverified claims and preserve the distinction between the event date and the arrival of news.
+
+**Provisional presentation.** Use one headline, up to two sentences of narrative and a clear consequence or action. Group reports from a single crisis. Keep routine updates in history. A fallen capital, a realm splitting in two or a magical disaster changing a trade route could qualify. Reuse authored text with names and facts from each world.
+
+> **The Gates of Harrow Have Fallen**
+>
+> The siege is over. Where Alder’s banner flew, the colors of Kest now hang over the gates.
+>
+> **Your delivery to Harrow has been canceled.** View on map.
+
+Only mention a canceled delivery if the contract actually ended. The first test can use an existing conquest event without adding magic or new simulation systems.
+
 ## Campaign summary
 
 **Confirmed.** Keep the overall story short and obvious at a glance. Show what changed, why it matters and what the player can do. Respect what the player knows about an allegation.

@@ -2,6 +2,16 @@
 
 **Confirmed direction.** Recognizable fantasy races provide continuity across seeds. Dwarves are short, stocky and slow. Their culture and political priorities vary. A dwarven realm might be ruled by merchant lords, be an insular mountain society wary of diplomacy, or follow expansionist warlords. These examples illustrate possible combinations. The generator also determines which units the faction fields within its permitted roster. Players can learn a race's strengths and still need to scout each realm.
 
+## Civilization depth and magic
+
+**Confirmed direction.** Give each race comparable depth across population, politics, economy, warfare and magic. A single rule can affect several areas. Let players experience the consequences through prices, travel, conflicts and contracts even when they cannot administer the underlying institutions. Reuse shared resources, relationships, dependencies and information. Start with a small set of contrasting civilizations before expanding the roster.
+
+**Confirmed variable magic.** Set overall magical prevalence during [world generation](map.md). Within that world, civilizations can differ in access, acceptance and dependence on magic. A realm can outlaw magic while a neighbor relies on it for food. Whether individuals need innate aptitude remains open.
+
+**Design examples.** A druid sustaining farmland and a necromancer sustaining an army both create dependencies. If the druid dies, a harvest may fail. A population already short of grain may seek suppliers. Use [major news](reputation.md#major-news) when the consequences warrant it. Other candidate schools include geomancy, illusion, divination, enchantment, restoration, elemental and spatial magic. These examples carry no P2 or release commitment.
+
+## Military rosters
+
 **Provisional approach.** Start from a shared roster with a dependable core. Weight specialist choices by generated priorities. Merchant lords might favor crossbows for caravan escorts while warlords invest in assault infantry. Reuse the same units with different frequencies and roles to limit art demands.
 
 **Open.** Decide whether less common units remain available or are excluded for the campaign. See [terrain affinities](map.md) for campaign movement. Starting relationships and the milestone for playable fantasy rosters remain open.

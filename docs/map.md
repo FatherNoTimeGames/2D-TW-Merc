@@ -69,7 +69,7 @@
 
 **Example.** A mountain trail takes a human commander 12 hours and a dwarf commander 8. A dwarven Scout unit saves 2 hours and a dwarven Guide hero saves 4. Two dwarven Scout units still take 10 hours. A dwarven Guide with or without scouts takes 8. With a 9-hour valley road, only the guide makes the pass faster for the human commander. With an 11-hour valley road, a Scout also makes the trail the faster choice. Times are illustrative.
 
-**Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races and terrain. Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
+**Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races, terrain and [magical prevalence](factions.md#civilization-depth-and-magic). Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
 
 **Deferred underground world.** Revisit an optional underground layer accessible only to certain races. Include an option to disable it at world generation. Eligible races, access and visibility rules are undecided.
 
