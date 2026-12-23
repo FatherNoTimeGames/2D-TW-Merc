@@ -8,4 +8,6 @@ Known limits include a fixed 5 × 3 road grid with seeded terrain, holdings and 
 
 Next task is a ten-turn player test. Are cancellations creating useful changes of plan or wasted turns? Record examples before adjusting the rules or expanding scope.
 
-Audit baseline 554ddaf. Count commits with `git rev-list --count 554ddaf..HEAD`. Repeat at 20 commits or the next milestone.
+Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
+
+P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.
