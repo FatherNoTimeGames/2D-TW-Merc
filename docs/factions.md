@@ -10,8 +10,14 @@
 
 ## Learning and population
 
-**Confirmed.** Humans get a general learning bonus across fields. Each other race learns faster in two or three fields. All skills remain learnable under the [lifetime mastery rule](campaign.md). Test the fastest combinations of racial bonuses, overlapping training and lifespan.
+**Working roster.** Humans, dwarves, elves, orcs, goblins, ratfolk and undead. Specific affinities and starting availability remain open.
+
+**Confirmed.** Humans get a general learning bonus across fields. Each other living race learns faster in two or three fields. All skills remain learnable under the [lifetime mastery rule](campaign.md). Test the fastest combinations of racial bonuses, overlapping training and lifespan.
 
 Humans reproduce relatively easily. Birth rates generally decline as lifespan rises, so a shorter-lived population could have a higher rate than humans. Goblins are an example, with the final roster still open. These tendencies apply across generated cultures.
 
-**Proposed.** A leader of any race could prioritize raising the birth rate. Keep that goal separate from immediate military recruitment. Track births and the time to adulthood when checking long-term population balance. Specific policies, fields and rates are open.
+**Proposed.** A leader of any living race could prioritize raising the birth rate. Keep that goal separate from immediate military recruitment. Track births and the time to adulthood when checking long-term population balance. Specific policies, fields and rates are open.
+
+**Confirmed undead direction.** Undead are immortal, learn more slowly across all fields and raise the dead to grow their population. They have no births. Generated cultures and military choices can still vary.
+
+**Open.** Slower learning delays mastery but cannot enforce a finite lifetime. Decide whether sufficiently old undead can master every skill. Destruction, eligibility for raising, identity after raising and limits on population growth are undecided.

@@ -12,6 +12,8 @@
 
 **Provisional interface.** Show the world, timeline, date and hero together. Before switching, explain whether the former hero will age in the original world. On return, summarize major changes using the [campaign summary](reputation.md). A character entry points to a person in a timeline. A branch needs the full simulation state, including hidden information and active commitments.
 
-**Open.** How much direction can players give an inactive hero? Which existing characters are eligible, what passes to a successor, and how might a familiar character appear in an unrelated world?
+See [character traits and autonomy](characters.md) for how inactive heroes choose work and which decisions remain open.
+
+**Open.** Which existing characters are eligible, what passes to a successor, and how might a familiar character appear in an unrelated world?
 
 **Future verification.** Switch from a dwarf to a human and advance five campaign years. Verify the shared clock, death and successor selection in Persistent. Repeat with Branch and verify the original date, hero, inventory, wars and secrets are unchanged after saving and reopening both timelines. Check new world isolation separately. P1 has a single manual save only.

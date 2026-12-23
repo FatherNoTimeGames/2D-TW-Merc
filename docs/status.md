@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Recent decisions cover [persistent and branching worlds](worlds.md) and [racial learning and birth rates](factions.md). Both are future design. The [map experiment](plan.md) remains a proposal.
+Recent decisions cover [undead and the working roster](factions.md) and [autonomous heroes](characters.md). Point-buy and earned traits are proposals. The [map experiment](plan.md) remains a proposal.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is how much control players retain over [inactive heroes](worlds.md). Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is whether [immortal undead](factions.md) can eventually master every skill. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 

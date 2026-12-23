@@ -1,8 +1,8 @@
 # Campaign
 
-**Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. Personal combat controls, power and injury remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
+**Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. See [character traits and autonomy](characters.md) for behavior when control changes. Personal combat controls, power and injury remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
 
-**Confirmed lifetime.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one lifetime. See [learning and population](factions.md) for racial differences and [worlds and succession](worlds.md) for changing heroes during life or after death.
+**Confirmed lifetime.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one mortal lifetime. The immortal exception is open. See [learning and population](factions.md) for racial differences and [worlds and succession](worlds.md) for changing heroes during life or after death.
 
 **Open.** Skill advancement, aging and causes of death remain undecided.
 
