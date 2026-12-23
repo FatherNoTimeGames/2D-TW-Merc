@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Confirmed for future development are [undeath across races](factions.md#undeath) and [point-buy traits, earned traits and autonomous behavior](characters.md). The [map experiment](plan.md) remains a proposal.
+[Resurrection and bonds](factions.md#necromancy) are confirmed for future development. Specific undead stat penalties remain provisional. The [map experiment](plan.md) remains a proposal.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is what a [raised character](factions.md#undeath) remembers. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is whether a [conscious bound character](factions.md#necromancy) can refuse orders. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 
