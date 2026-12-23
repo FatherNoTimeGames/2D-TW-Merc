@@ -2,11 +2,11 @@
 
 P1 • [Playtesting](plan.md) underway. Next prototype in design. [Run instructions](../README.md)
 
-Recent decisions include [menu-based settlements, movement-driven time and independent trade](campaign.md). The [map experiment](plan.md) is a proposal. P1 still uses turns and has no goods market.
+[Campaign direction](campaign.md) includes menu-based settlements and independent trade. Supporting professions first is the preferred sequence. The [map experiment](plan.md) is a proposal. P1 still uses turns and has no goods market.
 
 Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
 
-Next decision is whether a [permanent base](campaign.md) should support an independent livelihood. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+Next decision is whether [profession skills](campaign.md) compete with the hero’s combat skills for advancement. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
 
 Audit baseline 8ae99b9. Count commits with `git rev-list --count 8ae99b9..HEAD`. Repeat at 20 commits or the next milestone.
 

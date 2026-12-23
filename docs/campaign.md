@@ -20,7 +20,11 @@
 
 **P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
 
-**Open scope.** Could the hero earn a living at a permanent base, perform services personally or delegate them while traveling? Test whether the same local demand can drive both jobs and trade before adding separate professions. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
+**Preferred profession sequence.** Build the shared work and payment rules first. Introduce everyday professions as supporting activities, then expand toward full careers if the economy can sustain them without overlapping rewards. Revisit the order if a career requires a different foundation. Independent traveling trade remains a core livelihood. Full profession playthroughs have no assigned release milestone.
+
+**Provisional safeguards.** Test one order at a forge. Personal work advances campaign time and occupies the hero, so it cannot also earn P1 guard pay. Staff could work while the hero travels, subject to wages, supplies and workshop capacity. Count each item once, whether kept or sold. Owner income comes from actual business proceeds. Before expanding, check whether fulfilling the same order personally and through staff creates duplicate income or makes one approach always preferable.
+
+**Open scope.** Property ownership, delegation and profession progression remain open. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
 
 **Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 
