@@ -4,7 +4,7 @@
 
 **Provisional approach.** Start from a shared roster with a dependable core. Weight specialist choices by generated priorities. Merchant lords might favor crossbows for caravan escorts while warlords invest in assault infantry. Reuse the same units with different frequencies and roles to limit art demands.
 
-**Open.** Decide whether less common units remain available or are excluded for the campaign. Starting relationships, the effect of battlefield speed on overland travel and the milestone for playable fantasy rosters remain open.
+**Open.** Decide whether less common units remain available or are excluded for the campaign. See [terrain affinities](map.md) for campaign movement. Starting relationships and the milestone for playable fantasy rosters remain open.
 
 **Current build.** P1 uses fixed kingdoms, opening wars and contract policies. Faction forces use aggregate strength. See [campaign](campaign.md) for map direction.
 

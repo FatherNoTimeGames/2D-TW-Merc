@@ -11,7 +11,9 @@
 
 Use placeholder art and aggregate forces throughout. No tactical engine in this experiment.
 
-## Proposed map experiment
+## Proposed merchant route experiment
+
+Use the [campaign map and setup](map.md) with a small repeatable preset.
 
 **Question.** Can changing conditions make a merchant reconsider a route without a scripted quest?
 

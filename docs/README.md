@@ -7,3 +7,4 @@
 - [Generated factions and rosters](factions.md)
 - [Worlds, characters and succession](worlds.md)
 - [Character traits and autonomy](characters.md)
+- [Campaign map and world setup](map.md)

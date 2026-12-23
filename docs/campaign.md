@@ -12,7 +12,7 @@
 
 **Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
 
-**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the map prototype.
+**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the [map prototype](map.md).
 
 **Confirmed settlements.** On arrival, the hero accesses local people and services through a settlement menu. Browsing while stopped keeps the campaign paused. Direct access keeps routine visits quick and avoids building walkable streets and interiors for every generated town.
 
