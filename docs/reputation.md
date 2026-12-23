@@ -15,7 +15,17 @@ A faction can judge what it observes independently of a secret. If Alder sees th
 | Suspected | Corroboration can put sensitive contracts out of reach. |
 | Confirmed | Proof triggers the full reputation consequences of the deed. |
 
-**Open.** How can the company clear its name? Rumor decay, proof requirements and exact contract effects remain undecided. Spread speed, disclosure triggers and the proposed distinction between renown, relations and company character are unsettled.
+**Confirmed discovery.** The company can actively challenge a claim. Factions can also uncover the truth independently. Either path can clear an innocent company. Independent discovery can also expose a real betrayal later. Discovery is never guaranteed.
+
+## Campaign summary
+
+**Confirmed.** Keep the overall story short and obvious at a glance. Show what changed, why it matters and what the player can do. Respect what the player knows about an allegation.
+
+**Provisional layout.** Lead with the most consequential change. Group related reports into one update and let the player tap for evidence and history. Fill in names and consequences from the current campaign.
+
+> **Alder cleared you of the raid.** The garrison confirmed your alibi. You can take guard contracts again.
+
+**Open.** Specific ways to contest a claim, rumor decay, proof requirements and exact contract effects remain undecided. Spread speed, disclosure triggers and the proposed distinction between renown, relations and company character are unsettled.
 
 **Provisional test.** Replay the same withdrawal with and without evidence reaching Alder. Can the player explain why the next offer differs? Use the existing map and contract terms. Track who knows each fact without simulating individual messengers.
 

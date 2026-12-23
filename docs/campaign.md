@@ -2,6 +2,8 @@
 
 **Confirmed.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 
+**Generation direction.** Generate a world and competing factions for each campaign. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. The degree of variation in faction identities, traits and starting relationships remains open.
+
 **Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
 
 **Confirmed travel.** March one holding per turn so a fortress can fall en route. Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
