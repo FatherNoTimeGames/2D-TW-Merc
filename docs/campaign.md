@@ -2,11 +2,13 @@
 
 **Confirmed.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 
-**Generation direction.** Generate a world and competing factions for each campaign. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. The degree of variation in faction identities, traits and starting relationships remains open.
+**Generation direction.** Generate a world and competing factions for each campaign. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
 **Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
 
-**Confirmed travel.** March one holding per turn so a fortress can fall en route. Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
+**Confirmed map direction.** Follow one independent mercenary band through a changing world, with Bannerlord as the campaign map reference. Distance should leave time for a fortress to fall en route. P1 moves one holding per turn. Future movement, time controls and the milestone for a map change are open. Crusader Kings is a reference to explore for relationships and intrigue.
+
+**Confirmed contracts.** Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
 
 **Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
 

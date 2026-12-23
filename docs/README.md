@@ -4,3 +4,4 @@
 - [Campaign decisions and release direction](campaign.md)
 - [Prototype plan and playtest](plan.md)
 - [Reputation and secrets](reputation.md)
+- [Generated factions and rosters](factions.md)
