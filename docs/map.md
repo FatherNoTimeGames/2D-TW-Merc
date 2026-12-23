@@ -18,6 +18,12 @@
 
 **Confirmed Scout vision.** Scout units extend both detection range and the distances at which parties can be identified. They still require line of sight. Exact distances, bonus percentages, terrain dependence and bonus stacking are open.
 
+**Confirmed last sighting.** When a party leaves sight, leave a fading marker at its last observed position. Show the age of the sighting, direction if observed and only details the hero identified. Keep the marker stationary until another sighting replaces it. This lets the player plan an interception without tracking hidden movement.
+
+**Confirmed physical tracks.** Parties leave traces along the route they actually travel. Larger forces leave clearer tracks, rain can wash them away and Scouts improve tracking. Finding tracks supplies local evidence about past movement. It does not update the sighting marker or reveal the party’s current position. Track lifetime, information quality and the Scout advantage remain open.
+
+**Proposed pursuit test.** A company heads east behind a ridge, then turns north at a fork. The marker stays at the ridge pointing east. At the fork, fresh tracks should let a pursuer infer the turn. Repeat after heavy rain to check that the player can lose the trail without losing the remembered sighting.
+
 **Proposed first test.** Use the same rules for player and AI parties. Compare a small patrol and a large army approaching along the same open road. The army should appear farther away. Repeat behind a ridge and verify that neither appears until the sight line clears, even with Scouts. Keep the road visible. Test forest depth as partial cover. Repeat the open-road approach with and without Scouts. Verify that Scouts spot movement earlier and recognize the banner farther away. Check that labels, colors and tooltips do not reveal allegiance prematurely.
 
 **Proposed route preview.** Plan with known routes. A hidden trail must not leak through an unexplained shortcut or arrival estimate. Show a dated last report for changing conditions such as a siege until [new information](reputation.md) reaches the hero.
