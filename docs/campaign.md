@@ -2,9 +2,9 @@
 
 **Confirmed player role.** Play as an individual hero who leads the company and appears on the field alongside regiments in future tactical battles. See [character traits and autonomy](characters.md) for behavior when control changes. Personal combat controls, power and injury remain open. The current direction is single-player. Multiplayer is deferred for future consideration. Campaign examples involving different players describe separate playthroughs.
 
-**Confirmed lifetime.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one mortal lifetime. The immortal exception is open. See [learning and population](factions.md) for racial differences and [worlds and succession](worlds.md) for changing heroes during life or after death.
+**Confirmed lifetime.** Every skill is open to mastery by the same hero. Time spent developing one skill leaves less of a finite life for others. Even with efficient training, mastering everything should take longer than one mortal lifetime. See [undeath](factions.md#undeath) for the exception. See [learning and population](factions.md) for racial differences and [worlds and succession](worlds.md) for changing heroes during life or after death.
 
-**Open.** Skill advancement, aging and causes of death remain undecided.
+**Open.** Detailed training, aging and mortality rules remain undecided.
 
 **Confirmed world.** Lead an independent company through wars between kingdoms. Each crown can wage war, make peace, take territory or collapse while the company sits out. The map creates work. A lost fort can prompt a reclamation offer while its new owner needs defenders. Both outcomes must affect the next decision. Track money, recruits, equipment, losses, experience and [standing with each employer](reputation.md) so a win can cost more than it pays.
 

@@ -10,7 +10,7 @@
 
 ## Learning and population
 
-**Working roster.** Humans, dwarves, elves, orcs, goblins, ratfolk and undead. Specific affinities and starting availability remain open.
+**Working roster.** Humans, dwarves, elves, orcs, goblins and ratfolk. Specific affinities and starting availability remain open.
 
 **Confirmed.** Humans get a general learning bonus across fields. Each other living race learns faster in two or three fields. All skills remain learnable under the [lifetime mastery rule](campaign.md). Test the fastest combinations of racial bonuses, overlapping training and lifespan.
 
@@ -18,6 +18,12 @@ Humans reproduce relatively easily. Birth rates generally decline as lifespan ri
 
 **Proposed.** A leader of any living race could prioritize raising the birth rate. Keep that goal separate from immediate military recruitment. Track births and the time to adulthood when checking long-term population balance. Specific policies, fields and rates are open.
 
-**Confirmed undead direction.** Undead are immortal, learn more slowly across all fields and raise the dead to grow their population. They have no births. Generated cultures and military choices can still vary.
+## Undeath
 
-**Open.** Slower learning delays mastery but cannot enforce a finite lifetime. Decide whether sufficiently old undead can master every skill. Destruction, eligibility for raising, identity after raising and limits on population growth are undecided.
+**Confirmed.** Any race can become undead. A raised dwarf retains dwarven physical characteristics and cultural heritage. Undead never die of old age but can be permanently destroyed. A learning penalty applies across all fields. Given enough time and practice, an undead character can master every skill.
+
+Undead raise the dead to grow their population and have no births. Undeath carries no inherent moral alignment. A peaceful realm could negotiate burial rights with its neighbors while another claims battlefield remains. These are examples of how access to remains can shape diplomacy.
+
+**Deferred.** Start without long-term decay. Only explore it if long campaigns show that undead consistently dominate despite slower learning. Check both individual mastery and population growth before choosing a remedy.
+
+**Open.** What memories and skills survive raising? How do racial learning bonuses interact with the penalty? Conditions for raising and permanent destruction, population limits and starting availability remain open.
