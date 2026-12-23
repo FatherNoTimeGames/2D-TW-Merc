@@ -1,4 +1,4 @@
-# First playable
+# P1 · Browser campaign
 
 **Question.** Does a changed front make the player reconsider the next contract even when battles are automatic?
 

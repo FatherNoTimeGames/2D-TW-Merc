@@ -1,8 +1,24 @@
-# 2D TW Merc
+# Brass Standard · 2D TW Merc
 
-A mercenary company for hire in a shifting, procedurally generated war. The first experiment is a touch-friendly browser campaign with simulated engagements.
+Lead an independent company in a shifting, procedurally generated fantasy world. [Status and next task](docs/status.md) · [Design index](docs/README.md)
 
-Start with the [design index](docs/README.md).
+## Explore P2.0
+
+Import [project.godot](godot/project.godot) from the godot folder in Godot 4.8 and press Play. For the standalone project ZIP, extract it to a writable folder first. Use landscape orientation on a tablet. GDScript and the Compatibility renderer are the only requirements.
+
+1. Keep seed **53** and the defaults. Tap **Explore world**. The traveler starts selected at Bellford.
+2. Tap **Stonewatch** in the southwest. Compare **Lowland** with **Woodland** using the terrain expertise button. Watch where the gold line crosses the forest, how much road it uses and the estimated arrival.
+3. Tap **Travel**. Try **Pause**, change speed or tap a different destination to replan. Tap the traveler to deselect or select. Drag to pan, pinch or scroll to zoom. **Find** follows the traveler and **Fit** restores the overview.
+4. Try **New world** to preview a different seed or change forest cover. **Back** keeps the old trip paused. **Start over** replaces it. There is no P2 save yet.
+
+**One adjustment.** Open [main.tscn](godot/main.tscn) and select Expedition. Change **Travel → Minutes Per Second** from 24 to 12 in the Inspector to watch the same trip at half speed. **Terrain Costs** changes route choices. [P2.0 test and limits](docs/exploration.md)
+
+Run both checks from the repository root with Godot 4.8 on the path.
+
+```sh
+godot --headless --path godot --script tests/world.gd
+godot --headless --path godot --script tests/screen.gd
+```
 
 ## Play P1
 
@@ -10,6 +26,6 @@ Download [index.html](index.html) and open it in a browser with JavaScript enabl
 
 Try New → seed 53 → Reserve & route on Take Cairn → Save → March → Fight. Load and try a different employer by releasing the job. Tap a holding to plan a route. Only the next step is taken each turn.
 
-## Develop
+## Develop P1
 
 Edit the files in [src](src) and run `node build.js --test` from the repository root with Node 22 or later. Commit the regenerated HTML alongside source changes. No packages required. Tune reservation scoring in [travel.js](src/travel.js) or terrain advantage in [battle.js](src/battle.js).

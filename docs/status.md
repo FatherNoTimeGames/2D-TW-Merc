@@ -1,13 +1,17 @@
 # Status
 
-P2 • [Map design](map.md) underway. P1 remains available for [playtesting](plan.md). [Run instructions](../README.md)
+**Current milestone.** [P2.0 exploration](exploration.md) is ready for a landscape tablet playtest. [Run instructions](../README.md) · [P1 campaign test](plan.md)
 
-[Magical aptitude](characters.md#magical-aptitude), [variable magic](factions.md#civilization-depth-and-magic) and [major news](reputation.md#major-news) are confirmed design directions. Physical tracking is deferred. Godot 4.8 and the [merchant route experiment](plan.md) remain proposals.
+**Confirmed.** Use [Godot 4.8 and GDScript](map.md) for the new map. Keep the browser campaign separate so we can test travel before combining systems. [Major news](reputation.md#major-news), [magical aptitude](characters.md#magical-aptitude) and [variable magic](factions.md#civilization-depth-and-magic) are confirmed for later work.
 
-Known limits include a fixed 5 × 3 road grid with seeded terrain, garrisons and borders, fixed faction identities and opening wars, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
+**Next task.** Try Bellford to Stonewatch, then a second seed. Can you predict the faster route and find another destination worth exploring? Check label readability and gesture comfort. Discuss the results before choosing the next phase. The [merchant experiment](plan.md#proposed-merchant-route-experiment) is provisional.
 
-Next decision is the smallest playable P2 test. Confirmed future mechanics are not all required for P2. Forced March fatigue buildup remains open. Merchant combat avoidance remains open. Initial player feedback was “feels okay.” The P1 playtest threshold and impact of cancellations remain unverified.
+**Open and deferred.** The profiles and terrain costs are provisional. See [P2 limits](exploration.md). Physical tracking is deferred. Fatigue buildup and merchant combat avoidance remain open. P1 feedback was “feels okay.” Its playtest threshold remains unverified. P1 uses a fixed 5 × 3 grid, fixed kingdoms, no upkeep and one browser save.
 
-Full audit through 6b1c777 plus this aptitude decision covered design consistency, local links, dependencies and P1 simulation tests. The rebuilt P1 HTML matched the committed file. Count from the audit commit with `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"`. Repeat at 20 commits or the next milestone.
+## Audits
+
+**P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
+
+The latest commit headed `Audit:` is the baseline, including this milestone. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
 
 P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.

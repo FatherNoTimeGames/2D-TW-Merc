@@ -1,0 +1,122 @@
+extends SceneTree
+
+const Gen = preload("res://world/generator.gd")
+const Settings = preload("res://world/settings.gd")
+const Journey = preload("res://world/journey.gd")
+const Region = preload("res://world/region.gd")
+const Atlas = preload("res://ui/atlas.gd")
+var failures := 0
+var shifts := 0
+
+func check(ok: bool, label: String) -> void:
+	if not ok:
+		push_error(label)
+		failures += 1
+
+func _initialize() -> void:
+	var gen := Gen.new()
+	var options := Settings.new()
+	var a := gen.generate(options)
+	var b := gen.generate(options)
+	check(a.towns == b.towns and a.terrain == b.terrain and a.paths == b.paths and a.lanes == b.lanes, "Seed replay")
+	check(Atlas.new().paint(a).get_data() == Atlas.new().paint(b).get_data(), "Pixel replay")
+	options = Settings.new()
+	options.world_seed = 54
+	check(gen.generate(options).terrain != a.terrain, "Other seed")
+	options.eligible.clear()
+	check(gen.generate(options) == null, "No peoples")
+	options = Settings.new()
+	options.realms = 7
+	check(gen.generate(options) == null, "Invalid realm count")
+	options = Settings.new()
+	options.mountains = 2
+	check(gen.generate(options).terrain.count(Region.MOUNTAIN) > a.terrain.count(Region.MOUNTAIN), "Mountain coverage")
+	options = Settings.new()
+	options.forest = 2
+	check(gen.generate(options).terrain.count(Region.FOREST) > a.terrain.count(Region.FOREST), "Forest coverage")
+	_reference_trip(a)
+	var count := 0
+	for s in 108:
+		options = Settings.new()
+		options.world_seed = s * 997
+		options.size_id = s % 3
+		options.mountains = (s / 3) % 3
+		options.forest = (s / 9) % 3
+		options.realms = 2 + (s % 5)
+		options.eligible = ["Dwarf"]
+		var world := gen.generate(options)
+		check(world != null, "Generation %d" % s)
+		if world:
+			_validate(world)
+			count += 1
+	check(shifts > 0, "Terrain should affect routes")
+	print("%d worlds, %d changed return routes, %d failures" % [count, shifts, failures])
+	quit(int(failures > 0))
+
+func _validate(w: Region) -> void:
+	var tag := "seed %d" % w.settings.world_seed
+	var trip := Journey.new(w, 6.0)
+	var seats := 0
+	var road_grid := w.grid()
+	for y in w.bounds.size.y:
+		for x in w.bounds.size.x:
+			var p := Vector2i(x, y)
+			if not w.roads.has(p):
+				road_grid.set_point_solid(p)
+	# Diagonal roads may have unpaved shoulders. Land clearance is tested below.
+	road_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ALWAYS
+	for town in w.towns:
+		check(town.people == "Dwarf", "Race exclusion " + tag)
+		seats += int(town.capital)
+		check(w.ground(town.pos) == Region.PLAIN, "Town site " + tag)
+		check(not road_grid.get_id_path(trip.cell, town.pos).is_empty(), "Road access " + tag)
+		check(trip.plan(town.pos), "Reachable " + tag)
+		var expected := trip.remaining
+		trip.moving = true
+		var start := trip.elapsed
+		trip.advance(expected + 1)
+		check(not trip.moving and trip.cell == town.pos and is_equal_approx(trip.elapsed - start, expected), "Arrival " + tag)
+	check(seats == w.settings.realms, "Realm count " + tag)
+	check(not w.trails.is_empty() and not w.rivers.is_empty(), "Routes and rivers " + tag)
+	for path in w.paths + w.lanes + w.rivers:
+		var prev: Vector2i = path.front()
+		for p in path:
+			check(w.ground(p) != Region.SEA and p.distance_to(prev) <= 1.415, "Continuous " + tag)
+			check(w.ground(Vector2i(p.x, prev.y)) != Region.SEA and w.ground(Vector2i(prev.x, p.y)) != Region.SEA, "No corner cutting " + tag)
+			prev = p
+	trip.plan(w.towns[0].pos)
+	var baseline := trip.steps.duplicate()
+	trip.set_profile(1)
+	if trip.steps != baseline:
+		shifts += 1
+
+func _reference_trip(w: Region) -> void:
+	var j := Journey.new(w, 6.0)
+	var target: Vector2i = w.towns[4].pos
+	check(w.towns[4].title == "Stonewatch", "Documented trip")
+	j.plan(target)
+	var first := j.steps.duplicate()
+	check(roundi(j.remaining) == 340 and "42% road" in j.surfaces(), "Lowland")
+	j.set_profile(1)
+	check(first != j.steps and roundi(j.remaining) == 284 and "70% road" in j.surfaces(), "Woodland")
+	for i in 3:
+		j.set_profile(i)
+		for p in w.roads:
+			check(j.factor(p) == 1.0, "Universal roads")
+		for p in w.trails:
+			check(is_finite(j.factor(p)), "Passable trail")
+	j.advance(200)
+	check(j.elapsed == 0, "Clock while paused")
+	j.moving = true
+	j.advance(17.5)
+	var before := j.position()
+	j.plan(w.towns[1].pos)
+	check(j.position() == before and not j.moving, "No jump on reroute")
+	j.set_profile(1)
+	check(j.position() == before, "No jump changing expertise")
+	check(not j.plan(Vector2i(-1, 5)) and not j.plan(Vector2i.ZERO), "Reject sea")
+	var arrival := j.elapsed + j.remaining
+	j.moving = true
+	while j.moving:
+		j.advance(0.7)
+	check(is_equal_approx(arrival, j.elapsed), "Fractional time and no overshoot")

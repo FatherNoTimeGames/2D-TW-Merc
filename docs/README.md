@@ -2,7 +2,8 @@
 
 - [Status and next task](status.md)
 - [Campaign decisions and release direction](campaign.md)
-- [Prototype plan and playtest](plan.md)
+- [P1 and proposed merchant test](plan.md)
+- [P2.0 exploration test](exploration.md)
 - [Reputation and secrets](reputation.md)
 - [Generated factions and rosters](factions.md)
 - [Worlds, characters and succession](worlds.md)
