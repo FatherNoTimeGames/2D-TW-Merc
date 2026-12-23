@@ -60,8 +60,12 @@ Level names are working labels. Absolute obedience extends the caster's will. Co
 
 If the body falls first, the phylactery sustains the lich. Destroying the phylactery before the body returns kills the lich permanently. Either order gives the surviving side a chance to respond. Only true death triggers [succession](worlds.md) and causes bound undead to revert to their previous state. Unbound undead persist.
 
-**Open.** How and where does the body return? Ritual costs and timing, the costs of unassisted severance and the ability to direct dependents while disembodied remain open.
+**Confirmed regeneration.** The lich reforms at the phylactery’s physical location when regeneration finishes, whoever holds it. Moving the item during recovery changes the return location, so allies can evacuate it and enemies can set a trap.
+
+**Open.** Regeneration time, ritual costs and timing, the costs of unassisted severance and the ability to direct dependents while disembodied remain open.
 
 **Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Destroy the lich’s body with the phylactery intact. Verify after save and reload that no succession occurred and both bonds persist.
 
 Repeat in both destruction orders. Save after the first loss, then test both recovery and a second loss before recovery. Verify that only the latter triggers succession and reversion, each exactly once.
+
+Move the phylactery from a vault to a merchant during recovery. Save and reload, then have the merchant travel. Verify that the lich reforms once at the merchant’s current position.
