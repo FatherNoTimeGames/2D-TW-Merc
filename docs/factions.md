@@ -62,14 +62,14 @@ If the body falls first, the phylactery sustains the lich. Destroying the phylac
 
 **Confirmed regeneration.** The lich reforms at the phylactery’s physical location when regeneration finishes, whoever holds it. Moving the item during recovery changes the return location, so allies can evacuate it and enemies can set a trap.
 
-**Confirmed disembodied play.** During regeneration, the lich can communicate with bonded undead, issue orders within the limits of [their autonomy](#necromancy) and temporarily possess a bonded servant. This gives the player a chance to rescue the phylactery. Possession ends when the lich reforms or truly dies. A fully restored character retains free will.
+**Confirmed baseline.** While regenerating, a lich can communicate with bonded undead and issue orders within the limits of [their autonomy](#necromancy). A fully restored character can refuse. Test whether orders alone let the player make meaningful choices about protecting the phylactery.
 
-**Open.** Which servants can host the lich, and when is consent required? Regeneration time, ritual costs and the costs of unassisted severance remain open.
+**Optional balance experiment.** Temporary possession may be dropped entirely. Only explore direct control if orders leave recovery too passive. Compare the same siege with orders alone and with control of a bonded skeleton. Drop possession if it trivializes bodily defeat or adds no distinct decision. If tested, possession ends at regeneration or true death and cannot override a fully restored character’s free will.
+
+**Open.** Regeneration time, ritual costs and timing, and the costs of unassisted severance remain open.
 
 **Provisional test.** Branch before a mortal master ascends. In both timelines the master has a bound soldier, a bound free-willed Borin and an unbound companion. In one timeline the mortal dies of old age and only the unbound companion persists. In the other the master ascends, all three persist and Borin remains free to refuse orders. Destroy the lich’s body with the phylactery intact. Verify after save and reload that no succession occurred and both bonds persist.
 
 Repeat in both destruction orders. Save after the first loss, then test both recovery and a second loss before recovery. Verify that only the latter triggers succession and reversion, each exactly once.
 
 Move the phylactery from a vault to a merchant during recovery. Save and reload, then have the merchant travel. Verify that the lich reforms once at the merchant’s current position.
-
-During a siege, possess a bonded skeleton and move the phylactery to safety. Verify that control returns to the lich when it reforms there. Repeat with the phylactery destroyed during possession and check that the host cannot prevent true death.
