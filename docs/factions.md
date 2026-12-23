@@ -6,7 +6,7 @@
 
 **Confirmed direction.** Give each race comparable depth across population, politics, economy, warfare and magic. A single rule can affect several areas. Let players experience the consequences through prices, travel, conflicts and contracts even when they cannot administer the underlying institutions. Reuse shared resources, relationships, dependencies and information. Start with a small set of contrasting civilizations before expanding the roster.
 
-**Confirmed variable magic.** Set overall magical prevalence during [world generation](map.md). Within that world, civilizations can differ in access, acceptance and dependence on magic. A realm can outlaw magic while a neighbor relies on it for food. Whether individuals need innate aptitude remains open.
+**Confirmed variable magic.** Set overall magical prevalence during [world generation](map.md). Within that world, civilizations can differ in access, acceptance and dependence on magic. A realm can outlaw magic while a neighbor relies on it for food. See [magical aptitude](characters.md#magical-aptitude) for how individuals learn.
 
 **Design examples.** A druid sustaining farmland and a necromancer sustaining an army both create dependencies. If the druid dies, a harvest may fail. A population already short of grain may seek suppliers. Use [major news](reputation.md#major-news) when the consequences warrant it. Other candidate schools include geomancy, illusion, divination, enchantment, restoration, elemental and spatial magic. These examples carry no P2 or release commitment.
 
