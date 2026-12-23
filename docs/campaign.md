@@ -28,7 +28,9 @@
 
 Only unlocked food contributes to the days remaining. When it runs out, pause and offer to release player-reserved food. This protects valuable cargo without requiring separate inventories.
 
-**Open.** Can the player deliberately release contract cargo in an emergency? Consumption priorities, rates, shortage consequences and undead food requirements remain undecided.
+**Confirmed override.** Players may deliberately unlock contract cargo after a warning that using it could leave the delivery short. Running out of food never overrides a lock automatically.
+
+**Open.** Consumption priorities, rates, shortage consequences and undead food requirements remain undecided.
 
 **P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
 
