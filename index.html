@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Standard • Campaign</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191e;color:#f4edda;font:15px/1.45 system-ui}main{max-width:1340px;margin:auto;padding:16px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:14px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-1px}h2{font-size:22px}h3{font-size:19px}
+small,.muted{color:#b9c8c9;font-size:13px}b,.gold{color:#fbd38b}button,input{font:inherit;color:inherit;border:1px solid #476068;background:#23343c;border-radius:6px;padding:9px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}button:hover{border-color:#fbd38b}button:disabled{opacity:.45;cursor:default}
+.active,.primary{color:#172229;background:#f6ce83;border-color:#f6ce83;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:16px;align-items:start}
+section,article,dialog{min-width:0;background:#19272e;border:1px solid #35484f;border-radius:10px;padding:13px;color:inherit}
+section>*+*,article>*+*,dialog>*+*{margin-top:10px}
+article{background:#203139;border-left:4px solid var(--c,#57707b);padding:12px}
+nav button{flex:1;padding:8px 5px;font-size:14px}nav{gap:5px}
+#atlas{position:relative;aspect-ratio:12/7;background:#10191e;border-radius:6px;overflow:hidden}canvas{width:100%;display:block;image-rendering:pixelated}
+.pin{position:absolute;transform:translate(-50%,-50%);background:transparent;border:none;padding:0;line-height:1.15;color:white;font-size:clamp(11px,1.25vw,16px);font-weight:bold;text-shadow:1px 1px 2px #09131a;min-width:46px}
+.pin span{display:block;background:#0b161dee;border-radius:4px;padding:3px 5px;margin-top:2px;font-size:.88em}
+.pin strong{font-size:1.25em;color:#ffe29b}.pin.selected{outline:2px solid #ffe29b;outline-offset:3px}
+#legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#legend div{border-top:3px solid var(--c);padding-top:5px}#legend small{display:block}
+#history{max-height:60vh;overflow:auto}#history p{padding:9px;border-bottom:1px solid #405058}dialog{width:min(390px,95%);background:#19272e;color:#fff}dialog::backdrop{background:#050d13be}input{width:100%}
+#report{border-left:3px solid #ebc47e;padding-left:10px}#notice{color:#fbd38b}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:9px}.pin{font-size:clamp(10px,2vw,16px)}}
+@media(max-width:520px){section{padding:9px}#scroll{overflow-x:auto}#atlas{min-width:490px}button{padding:8px}#legend small{font-size:11px}}
+</style>
+<main>
+<header><h1><span class="gold">⚑</span> The Brass Standard</h1><div class="row" id="stats"></div><div class="row"><button onclick="save()">Save</button><button onclick="restore()">Load</button><button onclick="openNew()">New</button></div></header>
+<div id="notice" role="status"></div>
+<div class="grid">
+<section>
+<div class="row"><h2>The Marches</h2><small id="seed"></small></div>
+<div id="legend"></div>
+<div id="scroll"><div id="atlas"></div></div>
+<div id="place"></div>
+<p id="report" aria-live="polite"></p>
+<div class="row"><small id="dip"></small><button onclick="act()">Wait · +8 gold</button></div>
+</section>
+<section><nav id="tabs"></nav><div id="body"></div></section>
+</div></main>
+<dialog id="newgame"><h2>New campaign</h2><p>Replace the current company. Your manual save will stay intact.</p><label>World seed<input type="number" id="number" min="0" max="4294967295"></label><div class="row"><button onclick="el('newgame').close()">Cancel</button><button class="primary" onclick="start()">Raise standard</button></div></dialog>
+<script>
+const crowns = ['Alder','Kest','Vesper']
+const colors = ['#83c8bc','#efa18c','#b5a3ef']
+const terrain = ['Fields','Forest','Fort']
+const types = ['Riders','Bows','Pikes']
+const pair = (a,b) => Math.min(a,b)*3+Math.max(a,b)
+const pairs = [[0,1],[0,2],[1,2]]
+function roll(s){
+  s.rng = (Math.imul(s.rng,1664525)+1013904223)>>>0
+  return s.rng/4294967296
+}
+const pick = (s,list) => list[Math.floor(roll(s)*list.length)]
+const owned = (s,k) => s.map.filter(t=>t.k===k)
+const adjacent = (s,t) => s.map.filter(u=>Math.abs(u.i%5-t.i%5)+Math.abs(Math.floor(u.i/5)-Math.floor(t.i/5))===1)
+function note(s,msg){
+  s.log.unshift({turn:s.turn,msg})
+  s.log.length=Math.min(180,s.log.length)
+}
+function generate(seed){
+  const s={seed,rng:seed>>>0,turn:1,pos:7,log:[],map:[],gold:105,rep:[0,0,0],
+    units:types.map(()=>({n:8,xp:0,gear:false})),cash:[100,100,100],war:{1:true,2:false,5:true},age:{1:0,2:0,5:0}}
+  const names='Harrow Tarn Briar Flint Redwick Wold Mossgate Cairn Dunlin Ashfell Merrow Harth Rook Westmere Bell'.split(' ')
+  const layout=pick(s,[[0,0,1,2,2,0,0,1,2,2,0,1,1,1,2],[0,0,0,1,1,0,0,2,1,1,2,2,2,2,1],[0,0,1,1,1,0,0,1,1,2,0,2,2,2,2]])
+  const offset=Math.floor(roll(s)*3)
+  for(let i=0;i<15;i++){
+    const k=(layout[i]+offset)%3
+    s.map.push({i,k,name:names.splice(Math.floor(roll(s)*names.length),1)[0],
+      land:Math.floor(roll(s)*3),g:9+Math.floor(roll(s)*10),old:null,
+      x:72+144*(i%5)+Math.round(roll(s)*28-14),y:70+140*Math.floor(i/5)+Math.round(roll(s)*26-13)})
+  }
+  note(s,'Kest is at war with Alder and Vesper. Choose a border to influence, or let the crowns fight.')
+  return s
+}
+const income=t=>[8,6,4][t.land]
+const defense=t=>t.g+[0,2,5][t.land]
+function fronts(s,k){
+  return owned(s,k).flatMap(a=>adjacent(s,a).filter(b=>s.war[pair(k,b.k)]).map(b=>({a,b})))
+}
+function capture(s,t,k,g){
+  const old=t.k
+  t.old=old
+  t.k=k
+  t.g=g
+  note(s,crowns[k]+' took '+t.name+' from '+crowns[old]+'.')
+  if(!owned(s,old).length) {
+    note(s,crowns[old]+' lost its last holding and fell.')
+    for(const other of [0,1,2])s.war[pair(old,other)]=false
+  }
+}
+function advance(s,protectedId){
+  for(const [a,b] of pairs){
+    if(!owned(s,a).length||!owned(s,b).length)continue
+    const p=pair(a,b)
+    const border=owned(s,a).some(t=>adjacent(s,t).some(u=>u.k===b))
+    const tired=Math.min(s.cash[a],s.cash[b])<35
+    if(++s.age[p]>=4 && (s.war[p]? !border||roll(s)<(tired?.38:.12):border&&roll(s)<.24)){
+      s.war[p]=!s.war[p]
+      s.age[p]=0
+      note(s,crowns[a]+' and '+crowns[b]+(s.war[p]?' went to war.':' signed a truce.'))
+    }
+  }
+  const busy=new Set([protectedId])
+  for(let j=0;j<3;j++){
+    const k=(s.turn+j)%3, lands=owned(s,k)
+    if(!lands.length)continue
+    s.cash[k]=Math.min(260,s.cash[k]+lands.reduce((x,t)=>x+income(t),0))
+    const edges=fronts(s,k)
+    for(const t of lands.sort((a,b)=>a.g-b.g)){
+      const n=Math.min(19-t.g,Math.floor(s.cash[k]/4),edges.some(e=>e.a===t)?2:1)
+      t.g+=n
+      s.cash[k]-=4*n
+    }
+    const score=({a,b})=>a.g-defense(b)+income(b)+(b.old===k?4:0)
+    const e=edges.filter(({a,b})=>!busy.has(a.i)&&!busy.has(b.i)&&a.g>=10).sort((a,b)=>score(b)-score(a))[0]
+    if(!e||roll(s)>.55||s.cash[k]<8)continue
+    const {a,b}=e
+    busy.add(a.i); busy.add(b.i)
+    s.cash[k]-=8
+    if(roll(s)<Math.max(.12,Math.min(.8,.38+(a.g-defense(b))*.035))){
+      a.g-=8
+      capture(s,b,k,6)
+    }else{
+      a.g-=5
+      b.g=Math.max(2,b.g-3)
+      note(s,crowns[k]+' failed to take '+b.name+'.')
+    }
+  }
+  s.turn++
+}
+
+// Pure resolver. No treasury, map or faction references.
+function forecast({units,land,enemy,support}){
+  const power=units.reduce((v,u,i)=>v+u.n*(1+(land===i?.65:0)+u.xp*.06+(u.gear?.25:0)),0)
+  return Math.round(Math.max(10,Math.min(95,50+(power+support-enemy)*3)))
+}
+function resolveBattle(input,random){
+  const won=random()*100<forecast(input)
+  const losses=input.units.map((u,i)=>Math.min(u.n,Math.floor(random()*(won?2.2:3.7)*(i===input.land?.65:1))))
+  return {won,losses}
+}
+
+const headcount=s=>s.units.reduce((n,u)=>n+u.n,0)
+function offers(s){
+  const jobs=[]
+  for(let k=0;k<3;k++){
+    const edges=fronts(s,k)
+    for(const defend of [false,true]){
+      const rank=({a,b})=>defend?b.g-defense(a)+income(a):a.g-defense(b)+(b.old===k?14:0)+income(b)
+      const edge=edges.sort((a,b)=>rank(b)-rank(a))[0]
+      if(!edge)continue
+      const {a,b}=edge,t=defend?a:b
+      const verb=defend?'Hold':b.old===k?'Reclaim':'Take'
+      const pay=Math.min(s.cash[k],Math.max(14,(defend?16:22)+b.g+3*s.rep[k]+(verb==='Reclaim'?10:0)))
+      if(pay<10)continue
+      jobs.push({k,enemy:b.k,defend,verb,pay,id:t.i,from:a.i,foe:b.i,
+        battle:forces(s,a,b,defend)})
+    }
+  }
+  return jobs
+}
+function purchase(s,i,gear){
+  const unit=s.units[i],cost=gear?55:12
+  if(s.gold<cost||(gear?unit.gear:unit.n>=12))return
+  if(gear)unit.gear=true
+  else unit.n=Math.min(12,unit.n+3)
+  s.gold-=cost
+  note(s,(gear?'Equipped ':'Recruited for ')+types[i]+' for '+cost+' gold.')
+}
+function turn(s,job,destination){
+  let report='Stood down. Earned 8 gold on local guard duty.'
+  if(job){
+    if(job.id!==s.pos || (s.contract && job!==s.contract))return
+    if(s.contract){ s.cash[job.k]+=job.pay; s.contract=null }
+    const {k,enemy,defend,id,pay,battle,from,foe}=job
+    const {won,losses}=resolveBattle(battle,()=>roll(s))
+    s.units.forEach((u,i)=>{
+      u.n-=losses[i]
+      u.xp=u.n?Math.min(5,u.xp+Number(won)):0
+    })
+    const a=s.map[from],b=s.map[foe]
+    if(won){
+      s.gold+=pay
+      s.cash[k]-=pay
+      s.rep[enemy]=Math.max(-5,s.rep[enemy]-1)
+      if(defend){
+        a.g=Math.min(19,a.g+4)
+        b.g=Math.max(2,b.g-6)
+      }else capture(s,b,k,8)
+    }else if(defend)capture(s,a,enemy,7)
+    else a.g=Math.max(2,a.g-5)
+    s.rep[k]=Math.max(-5,Math.min(5,s.rep[k]+(won?1:-1)))
+    const result=defend?(won?a.name+' reinforced, '+b.name+' weakened.':a.name+' fell to '+crowns[enemy]+'.'):
+      (won?b.name+' seized for '+crowns[k]+'.':a.name+' lost 5 garrison.')
+    report=(won?'Victory':'Defeat')+' • '+result+' '+(won?'+'+pay:'0')+' gold. Losses '+losses.map((n,i)=>n+' '+types[i]).join(', ')+'.'
+  }else if(destination!==undefined){
+    if(!adjacent(s,s.map[s.pos]).some(t=>t.i===destination))return
+    s.pos=destination
+    report="Marched to "+s.map[destination].name+"."
+  }else s.gold+=8
+  note(s,report)
+  advance(s,job?.id)
+  s.report=report
+  refresh(s)
+}
+
+function route(s,id){
+  const queue=[[s.pos]],seen=new Set([s.pos])
+  for(const path of queue){
+    const here=path[path.length-1]
+    if(here===id)return path.slice(1)
+    for(const t of adjacent(s,s.map[here])){
+      if(!seen.has(t.i)){
+        seen.add(t.i)
+        queue.push([...path,t.i])
+      }
+    }
+  }
+}
+function refresh(s){
+  const job=s.contract
+  if(!job)return
+  const {k,enemy,defend,id}=job
+  const edge=fronts(s,k).filter(({a,b})=>b.k===enemy&&(defend?a:b).i===id)
+    .sort((x,y)=>defend?y.b.g-x.b.g:y.a.g-x.a.g)[0]
+  if(!edge){
+    s.cash[k]+=job.pay
+    s.contract=null
+    const msg='Released from '+job.verb+' '+s.map[id].name+' because the border or war changed. No penalty.'
+    s.report+=' '+msg
+    note(s,msg)
+    return
+  }
+  const {a,b}=edge
+  job.from=a.i
+  job.foe=b.i
+  job.battle=forces(s,a,b,defend)
+}
+function forces(s,a,b,defend){
+  return {units:s.units,land:(defend?a:b).land,enemy:20+(defend?b.g:defense(b)),support:Math.floor((defend?defense(a):a.g)/2)}
+}
+function reserve(s,job){
+  if(s.contract||!eligible(s,job))return
+  s.contract=job
+  s.cash[job.k]-=job.pay
+  note(s,crowns[job.k]+' set aside '+job.pay+' gold for '+job.verb+' '+s.map[job.id].name+'.')
+}
+function release(s){
+  const j=s.contract
+  s.cash[j.k]+=j.pay
+  note(s,'Released '+j.verb+' '+s.map[j.id].name+'.')
+  s.contract=null
+}
+// A positive score means the employer will commit funds before arrival.
+function terms(s,j){
+  const urgent=j.defend||j.verb==='Reclaim'
+  const danger=s.map[j.foe].g>=s.map[j.from].g
+  const solvent=s.cash[j.k]-j.pay>=35
+  const policy=[1,0,-1][j.k]
+  const score=policy+Number(urgent)+Number(danger)+Number(solvent)+s.rep[j.k]
+  return {allow:score>=2,why:[['Flexible','Pragmatic','Strict'][j.k],urgent?'urgent':'routine',danger?'high threat':'low threat',solvent?'funded':'tight funds','rep '+s.rep[j.k]].join(' · ')}
+}
+const eligible=(s,j)=>terms(s,j).allow
+
+function atlas(){
+  const path=route(s,focusId)
+  el('atlas').innerHTML='<canvas width="360" height="210"></canvas>'+s.map.map(t=>
+    '<button class="pin '+(focusId===t.i?'selected':'')+'" style="left:'+t.x/7.2+'%;top:'+t.y/4.2+'%" onclick="selectPlace('+t.i+')">'+
+    (t.i===s.pos?'<strong>⚑</strong> ':'')+t.name+'<span style="color:'+colors[t.k]+'">'+crowns[t.k][0]+' · '+t.g+'</span></button>').join('')
+  const c=document.querySelector('canvas').getContext('2d')
+  const img=c.createImageData(360,210)
+  const cells=[]
+  for(let y=0;y<210;y++)for(let x=0;x<360;x++){
+    const i=y*360+x
+    const col=Math.max(0,Math.min(4,Math.floor((x+5*Math.sin(y*.12+s.seed)+2*Math.sin(y*.41))/72)))
+    const row=Math.max(0,Math.min(2,Math.floor((y+4*Math.sin(x*.09+s.seed)+2*Math.sin(x*.33))/70)))
+    const id=col+row*5,t=s.map[id]
+    cells[i]=id
+    const edge=(x&&cells[i-1]!==id)||(y&&cells[i-360]!==id)
+    const shade=(id===focusId?.68:.48)+((x*13^y*73)%17)/270
+    const rgb=colors[t.k].slice(1).match(/../g).map(v=>parseInt(v,16)*shade)
+    img.data.set(edge?[15,30,33,255]:[...rgb,255],i*4)
+  }
+  c.putImageData(img,0,0)
+  const sprites=[
+    ['00100100','10100101','01100110','00111100','00100100'],
+    ['00100010','01110111','00100010','01110111','11111111','00100010'],
+    ['10100101','11111111','01111110','01100110','01100110']]
+  for(const t of s.map){
+    c.fillStyle=colors[t.k]
+    sprites[t.land].forEach((line,y)=>[...line].forEach((v,x)=>{
+      if(v==='1')c.fillRect((t.i%5)*72+28+x*2,Math.floor(t.i/5)*70+5+y*2,2,2)
+    }))
+  }
+  c.strokeStyle='#ffdf91'
+  c.lineWidth=1.6
+  c.setLineDash([3,3])
+  c.beginPath()
+  for(const i of [s.pos,...path])c.lineTo(s.map[i].x/2,s.map[i].y/2)
+  c.stroke()
+  const t=s.map[focusId]
+  el('place').innerHTML='<div class="row"><div><h3>'+t.name+' · '+terrain[t.land]+'</h3><small>'+crowns[t.k]+' · '+t.g+' troops · +'+income(t)+' gold/turn · favors '+types[t.land]+'</small></div>'+
+    (path.length?'<button class="primary" onclick="act('+path[0]+')">March to '+s.map[path[0]].name+' · 1 turn</button>':'<b>⚑ Camp here</b>')+'</div>'
+}
+
+const el=id=>document.getElementById(id)
+const newSeed=()=>Math.floor(Math.random()*4294967296)
+let s=generate(newSeed()),focusId=s.pos,tab=0,jobs=[]
+function selectPlace(i){focusId=i;render();showMap()}
+function switchTab(i){tab=i;render()}
+function act(dest,job){
+  turn(s,job,dest)
+  if(job||dest===undefined)focusId=s.contract?.id??s.pos
+  render()
+}
+function sign(i){reserve(s,jobs[i]);focusId=s.contract.id;render();showMap()}
+function save(){
+  try{
+    localStorage.setItem('brass1',JSON.stringify(s))
+    el('notice').textContent='Saved turn '+s.turn+' in this browser.'
+  }catch{el('notice').textContent='Browser storage unavailable. Allow local storage to save.'}
+}
+function restore(){
+  try{
+    const data=localStorage.getItem('brass1')
+    if(!data){el('notice').textContent='No save yet in this browser.';return}
+    if(!confirm('Replace this campaign with your manual save?'))return
+    s=JSON.parse(data)
+    refresh(s)
+    focusId=s.contract?.id??s.pos
+    tab=0
+    render()
+    el('notice').textContent='Loaded turn '+s.turn+'.'
+  }catch{el('notice').textContent='Could not read the save in this browser.'}
+}
+function openNew(){el('number').value=newSeed();el('newgame').showModal()}
+function start(){
+  if(!el('number').reportValidity())return
+  s=generate(Number(el('number').value)>>>0)
+  focusId=s.pos
+  tab=0
+  el('newgame').close()
+  render()
+}
+function card(j,i){
+  const t=s.map[j.id],a=s.map[j.from],b=s.map[j.foe]
+  const d=route(s,j.id).length
+  const info=terms(s,j)
+  const atRisk=j.defend?'Win reinforces '+a.name+' and weakens '+b.name+'. Lose the holding on defeat.':
+    'Win transfers '+b.name+' to '+crowns[j.k]+'. Defeat costs '+a.name+' 5 troops.'
+  const marked=s.contract===j
+  const action=!d?'<button class="primary" '+(!headcount(s)?'disabled':'')+' onclick="act(undefined,jobs['+i+'])">Fight · 1 turn</button>':
+    !marked&&info.allow?'<button class="primary" onclick="sign('+i+')">Reserve &amp; route</button>':''
+  return '<article style="--c:'+colors[j.k]+'"><div class="row"><small style="color:'+colors[j.k]+'">'+crowns[j.k]+' vs '+crowns[j.enemy]+'</small><b>+'+j.pay+' gold</b></div>'+
+    '<h3>'+j.verb+' '+t.name+' · '+forecast(j.battle)+'% now</h3>'+
+    '<p>'+atRisk+'</p><small style="display:block">'+(marked?'Reserved · price locked':(info.allow?'Reservable':'Sign on arrival')+' · '+info.why)+'</small>'+
+    '<div class="row"><button onclick="selectPlace('+j.id+')">'+(d?'Route · '+d+(d===1?' move':' moves'):'Locate camp')+'</button>'+action+
+    (marked?'<button onclick="release(s);render()">Release</button>':'')+'</div></article>'
+}
+function board(){
+  if(!jobs.length)return '<h2>'+([0,1,2].filter(k=>owned(s,k).length).length===1?'One crown remains. Start a new campaign.':'No funded border jobs. Wait or refit while the crowns regroup.')+'</h2>'
+  return '<p class="muted">'+(s.contract?'One reservation at a time. Release freely. A truce or changed front can cancel the job.':'Select a route, then march one holding per turn. Reserve to lock pay or risk a changing offer.')+' Odds change as troops move.</p>'+jobs.map(card).join('')
+}
+function company(){
+  return '<p class="muted">All regiments deploy. Matching terrain adds 65% base strength, each veteran rank adds 6%, and gear adds 25%. Wiped units lose ranks.</p>'+
+  s.units.map((u,i)=>'<article><div class="row"><h3>'+types[i]+' · '+u.n+'/12</h3><b>Rank '+u.xp+'/5</b></div><p>'+terrain[i]+' specialist</p><div class="row"><button '+(s.gold<12||u.n===12?'disabled':'')+' onclick="purchase(s,'+i+',false);render()">Hire '+Math.min(3,12-u.n)+' · 12 gold</button><button '+(s.gold<55||u.gear?'disabled':'')+' onclick="purchase(s,'+i+',true);render()">'+(u.gear?'Equipped':'Equip · 55 gold')+'</button></div></article>').join('')+
+  '<p class="muted">Victory earns one rank for survivors, +1 employer reputation and −1 with their enemy. Defeat costs 1 employer reputation. Standing affects pay and reservations.</p>'
+}
+function render(){
+  el('notice').textContent=''
+  jobs=s.contract?[s.contract]:offers(s).sort((a,b)=>route(s,a.id).length-route(s,b.id).length)
+  el('stats').innerHTML='<b>Turn '+s.turn+'</b> • '+headcount(s)+' troops • <b>'+s.gold+' gold</b>'
+  el('seed').textContent='Seed '+s.seed
+  el('legend').innerHTML=crowns.map((name,k)=>{
+    const lands=owned(s,k)
+    return '<div style="--c:'+colors[k]+'"><strong style="color:'+colors[k]+'">'+name+'</strong><small>'+(lands.length?lands.length+' lands · '+lands.reduce((n,t)=>n+t.g,0)+' troops<br>'+s.cash[k]+' gold · Rep '+s.rep[k]:'Fallen')+'</small></div>'
+  }).join('')
+  el('dip').textContent='At war • '+(pairs.filter(([a,b])=>s.war[pair(a,b)]).map(([a,b])=>crowns[a]+' / '+crowns[b]).join(' · ')||'None')
+  el('report').textContent=s.report||s.log[s.log.length-1].msg
+  el('tabs').innerHTML=['Contracts','Company','History'].map((name,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+name+'</button>').join('')
+  el('body').innerHTML=tab===0?board():tab===1?company():'<div id="history">'+s.log.map(e=>'<p><b>T'+e.turn+'</b> '+e.msg+'</p>').join('')+'</div>'
+  atlas()
+}
+render()
+function showMap(){
+  el('place').scrollIntoView({block:'nearest'})
+  el('scroll').scrollLeft=s.map[focusId].x/720*el('atlas').offsetWidth-el('scroll').offsetWidth/2
+}
+
+</script></html>

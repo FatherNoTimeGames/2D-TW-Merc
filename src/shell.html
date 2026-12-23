@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Standard • Campaign</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191e;color:#f4edda;font:15px/1.45 system-ui}main{max-width:1340px;margin:auto;padding:16px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:14px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-1px}h2{font-size:22px}h3{font-size:19px}
+small,.muted{color:#b9c8c9;font-size:13px}b,.gold{color:#fbd38b}button,input{font:inherit;color:inherit;border:1px solid #476068;background:#23343c;border-radius:6px;padding:9px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}button:hover{border-color:#fbd38b}button:disabled{opacity:.45;cursor:default}
+.active,.primary{color:#172229;background:#f6ce83;border-color:#f6ce83;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:16px;align-items:start}
+section,article,dialog{min-width:0;background:#19272e;border:1px solid #35484f;border-radius:10px;padding:13px;color:inherit}
+section>*+*,article>*+*,dialog>*+*{margin-top:10px}
+article{background:#203139;border-left:4px solid var(--c,#57707b);padding:12px}
+nav button{flex:1;padding:8px 5px;font-size:14px}nav{gap:5px}
+#atlas{position:relative;aspect-ratio:12/7;background:#10191e;border-radius:6px;overflow:hidden}canvas{width:100%;display:block;image-rendering:pixelated}
+.pin{position:absolute;transform:translate(-50%,-50%);background:transparent;border:none;padding:0;line-height:1.15;color:white;font-size:clamp(11px,1.25vw,16px);font-weight:bold;text-shadow:1px 1px 2px #09131a;min-width:46px}
+.pin span{display:block;background:#0b161dee;border-radius:4px;padding:3px 5px;margin-top:2px;font-size:.88em}
+.pin strong{font-size:1.25em;color:#ffe29b}.pin.selected{outline:2px solid #ffe29b;outline-offset:3px}
+#legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#legend div{border-top:3px solid var(--c);padding-top:5px}#legend small{display:block}
+#history{max-height:60vh;overflow:auto}#history p{padding:9px;border-bottom:1px solid #405058}dialog{width:min(390px,95%);background:#19272e;color:#fff}dialog::backdrop{background:#050d13be}input{width:100%}
+#report{border-left:3px solid #ebc47e;padding-left:10px}#notice{color:#fbd38b}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:9px}.pin{font-size:clamp(10px,2vw,16px)}}
+@media(max-width:520px){section{padding:9px}#scroll{overflow-x:auto}#atlas{min-width:490px}button{padding:8px}#legend small{font-size:11px}}
+</style>
+<main>
+<header><h1><span class="gold">⚑</span> The Brass Standard</h1><div class="row" id="stats"></div><div class="row"><button onclick="save()">Save</button><button onclick="restore()">Load</button><button onclick="openNew()">New</button></div></header>
+<div id="notice" role="status"></div>
+<div class="grid">
+<section>
+<div class="row"><h2>The Marches</h2><small id="seed"></small></div>
+<div id="legend"></div>
+<div id="scroll"><div id="atlas"></div></div>
+<div id="place"></div>
+<p id="report" aria-live="polite"></p>
+<div class="row"><small id="dip"></small><button onclick="act()">Wait · +8 gold</button></div>
+</section>
+<section><nav id="tabs"></nav><div id="body"></div></section>
+</div></main>
+<dialog id="newgame"><h2>New campaign</h2><p>Replace the current company. Your manual save will stay intact.</p><label>World seed<input type="number" id="number" min="0" max="4294967295"></label><div class="row"><button onclick="el('newgame').close()">Cancel</button><button class="primary" onclick="start()">Raise standard</button></div></dialog>
+<script>
+<!--SOURCE-->
+</script></html>

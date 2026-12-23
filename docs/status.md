@@ -1,7 +1,11 @@
 # Status
 
-Milestone P1 • Design baseline. [Plan](plan.md)
+P1 • Browser campaign ready for [playtesting](plan.md). [Run instructions](../README.md)
 
-Confirmed the independent company and simulation-driven contracts in [campaign decisions](campaign.md). Distance is the first open question. No prior code or known inherited issues. Next task is the seeded simulation.
+Recent decisions are [territory travel and conditional contracts](campaign.md). The working title, crown names, costs and balance are placeholders. No tactical battles.
 
-Initial audit covers the opening README at 1b221bf. Count subsequent commits with `git rev-list --count 1b221bf..HEAD`. Audit at each milestone or 20 commits, whichever comes first.
+Known limits include a fixed 5 × 3 road grid with seeded terrain, holdings and borders, no upkeep, and one manual browser save. Travel can invalidate jobs. Local file storage depends on browser support.
+
+Next task is a ten-turn player test. Are cancellations creating useful changes of plan or wasted turns? Record examples before adjusting the rules or expanding scope.
+
+Audit baseline 554ddaf. Count commits with `git rev-list --count 554ddaf..HEAD`. Repeat at 20 commits or the next milestone.

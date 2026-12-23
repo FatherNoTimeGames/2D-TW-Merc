@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+const read=name=>fs.readFileSync('src/'+name,'utf8')
+const core=['world','battle','company','travel'].map(n=>read(n+'.js')).join('\n')
+const code=[core,read('map.js'),read('ui.js')].join('\n')
+fs.writeFileSync('index.html',read('shell.html').replace('<!--SOURCE-->',()=>code))
+if(process.argv.includes('--test')) new Function('assert',core+fs.readFileSync('tests/world.js','utf8'))(require('node:assert/strict'))
