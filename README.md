@@ -2,7 +2,7 @@
 
 Lead an independent company in a shifting, procedurally generated fantasy world. [Status and next task](docs/status.md) · [Design index](docs/README.md)
 
-## Explore P2.2
+## Explore P2.3
 
 Import [project.godot](godot/project.godot) from the godot folder in Godot 4.8 and press Play. For the standalone project ZIP, extract it to a writable folder first. Use landscape orientation on a tablet. GDScript and the Compatibility renderer are the only requirements.
 
@@ -11,16 +11,19 @@ Import [project.godot](godot/project.godot) from the godot folder in Godot 4.8 a
 3. Tap **Travel**, watch the current ground and speed, then pause partway. Tap another spot on a hillside to redirect. Switching expertise also pauses and recalculates. The ring at the traveler's feet toggles selection.
 4. **New world** shows the size dropdown and sliders for realms, mountains and forest. **Back** keeps the old trip paused. **Start over** replaces it. There is no P2 save yet.
 
+**Check the terrain.** On seed 53, look south of Bellford. Follow the stream from the pool on the right, then compare that rock basin with the snow peak west of the trees. Try both ends of the tilt slider.
+
 **Replace a sprite.** Edit [oak.png](godot/art/oak.png), let Godot import it and restart Play. The [art guide](godot/art/README.md) gives every template size, flag mask and palette swatch.
 
-**Tune the view.** Select Expedition in [main.tscn](godot/main.tscn). Adjust **Camera → Starting Tilt**. For slower tablets, change **Landscape → Terrain Detail** from 2 to 1. [P2.2 test and limits](docs/exploration.md)
+**Tune the view.** Select Expedition in [main.tscn](godot/main.tscn). Adjust **Camera → Starting Tilt**. For slower tablets, change **Landscape → Terrain Detail** from 2 to 1. [P2.3 test and limits](docs/exploration.md)
 
-Run all three checks from the repository root with Godot 4.8 on the path.
+Run all four checks from the repository root with Godot 4.8 on the path.
 
 ```sh
 godot --headless --path godot --script tests/world.gd
 godot --headless --path godot --script tests/screen.gd
 godot --headless --path godot --script tests/art.gd
+godot --headless --path godot --script tests/landforms.gd
 ```
 
 ## Play P1

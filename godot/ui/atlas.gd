@@ -3,6 +3,7 @@ extends RefCounted
 # Paint the terrain texture without upright props. Scenery uses separate cutouts.
 const Region = preload("res://world/region.gd")
 const TILE := Region.TILE
+const Waterways = preload("res://ui/waterways.gd")
 const Art = preload("res://view/map_art.gd")
 const PERIOD := 64
 
@@ -23,7 +24,7 @@ func _repeat(tile: Image, size: Vector2i) -> Image:
 	return sheet
 
 func _ground(at: Vector2i, sheet: Image) -> void:
-	for patch in [Rect2i(-5,-2,11,6), Rect2i(-2,-5,6,11), Rect2i(-4,-4,9,9)]:
+	for patch in [Rect2i(-5, -2, 11, 6), Rect2i(-2, -5, 6, 11), Rect2i(-4, -4, 9, 9)]:
 		var dst: Vector2i = at + patch.position
 		image.blit_rect(sheet, Rect2i(dst % PERIOD, patch.size), dst)
 
@@ -33,17 +34,59 @@ func _stamp(p: Vector2i, r: int, color: Color) -> void:
 	var inner := roundi(0.77 * r)
 	image.fill_rect(Rect2i(p.x - inner, p.y - inner, inner * 2 + 1, inner * 2 + 1), color)
 
-func _line(path: Array, radius: int, color: Color, dotted := false) -> void:
+func _line(path: Array, radius: int, color: Color) -> void:
 	for j in range(1, path.size()):
-		var a: Vector2i = path[j-1] * TILE + Vector2i(4, 4)
+		var a: Vector2i = path[j - 1] * TILE + Vector2i(4, 4)
 		var b: Vector2i = path[j] * TILE + Vector2i(4, 4)
 		for i in TILE + 1:
-			if dotted and i % 4 != 0:
-				continue
 			var point := a + (b - a) * i / TILE
 			image.fill_rect(Rect2i(point - Vector2i.ONE * radius, Vector2i.ONE * (radius * 2 + 1)), color)
 
-func paint(region: Region, heights: PackedFloat32Array, art: Art) -> Image:
+func _mountain(p: Vector2i, elevation: Callable, tiles: Dictionary, weather: FastNoiseLite) -> void:
+	# Sample the actual relief instead of whitening a whole square at once.
+	var origin := p * TILE
+	var climate := weather.get_noise_2dv(Vector2(origin) * 0.18)
+	var geology := weather.get_noise_2dv(Vector2(origin) * 0.054)
+	var stone := Color("e9eefc").lerp(Color("ffbe88"), smoothstep(-0.45, 0.38, geology))
+	for y in TILE:
+		for x in TILE:
+			var pixel := origin + Vector2i(x, y)
+			var point := (Vector2(pixel) + Vector2(0.5, 0.5)) / TILE - Vector2(0.5, 0.5)
+			var h: float = elevation.call(point)
+			var fleck := weather.get_noise_2dv(pixel)
+			var uv := pixel % PERIOD
+			var rock: Color = tiles.rock.get_pixelv(uv)
+			var frost := h - 3.24 + climate * 0.8 + fleck * 0.78
+			if frost > 0:
+				var snow: Color = tiles.snow.get_pixelv(uv)
+				rock = rock.lerp(snow, clampf(0.55 + frost, 0, 1))
+			else:
+				var band := fposmod(h * 1.64 + fleck * 0.18, 1.0)
+				rock *= stone.lerp(Color("d3e9ff"), smoothstep(1.4, 3.6, h))
+				if band < 0.16:
+					rock = rock.darkened(0.10)
+				if h + fleck * 0.55 < 1.02:
+					rock = rock.lerp(tiles.grass.get_pixelv(uv), 0.40)
+			image.set_pixelv(pixel, rock)
+
+func _trail(points: PackedVector2Array, elevation: Callable) -> void:
+	var spacing := 0.0
+	for i in range(1, points.size()):
+		var length := points[i - 1].distance_to(points[i])
+		while spacing < length:
+			var dot := Vector2i(points[i - 1].lerp(points[i], spacing / length).round())
+			var p := Vector2(dot) / TILE - Vector2(0.5, 0.5)
+			var drop: float = elevation.call(p - Vector2(0, 0.25)) - elevation.call(p + Vector2(0, 0.25))
+			# Steep south-facing rock stretches the texture vertically.
+			if drop > 0.14:
+				image.fill_rect(Rect2i(dot - Vector2i.RIGHT, Vector2i(3, 1)), _ink(2, 0))
+			else:
+				image.fill_rect(Rect2i(dot - Vector2i.ONE, Vector2i(3, 3)), _ink(2, 0))
+			image.set_pixelv(dot, _ink(2, 1))
+			spacing += clampf(4.5 - drop * 3.0, 3.2, 5.5)
+		spacing -= length
+
+func paint(region: Region, elevation: Callable, art: Art) -> Image:
 	rng.seed = region.settings.world_seed + 28451
 	var size := region.bounds.size * TILE
 	image = _repeat(art.pixels("ocean"), size)
@@ -73,8 +116,15 @@ func paint(region: Region, heights: PackedFloat32Array, art: Art) -> Image:
 		if region.ground(p) == Region.FOREST:
 			key = "forest"
 		elif region.ground(p) == Region.MOUNTAIN:
-			key = "snow" if heights[region.index(p)] > 3.0 else "rock"
+			key = "rock"
 		_ground(p * TILE + Vector2i(4, 4), ground[key])
+	var weather := FastNoiseLite.new()
+	weather.seed = region.settings.world_seed + 200
+	weather.frequency = 0.16
+	for p in land:
+		var stream := region.ground(p) == Region.RIVER
+		if region.ground(p) == Region.MOUNTAIN or (stream and elevation.call(Vector2(p)) > 0.55):
+			_mountain(p, elevation, ground, weather)
 	# Small ground shadows under foliage and the settlement buildings.
 	for p in land:
 		if region.ground(p) == Region.FOREST and not region.trails.has(p):
@@ -84,13 +134,10 @@ func paint(region: Region, heights: PackedFloat32Array, art: Art) -> Image:
 		_stamp(town.pos * TILE + Vector2i(6, 4), 11, _ink(2, 4))
 		_stamp(town.pos * TILE + Vector2i(6, 4), 9, _ink(2, 5))
 		_stamp(town.pos * TILE + Vector2i(9, 6), 6, _ink(2, 6))
-	for path in region.rivers:
-		_line(path, 3, _ink(1, 0))
-		_line(path, 2, _ink(1, 1))
-		_line(path, 1, _ink(1, 2))
+	var water := Waterways.new()
+	water.paint(region, image, [_ink(1, 0), _ink(1, 1), _ink(1, 2)])
 	for path in region.lanes:
-		_line(path, 1, _ink(2, 0), true)
-		_line(path, 0, _ink(2, 1), true)
+		_trail(water.trail_points(path), elevation)
 	for path in region.paths:
 		_line(path, 2, _ink(1, 3))
 	for path in region.paths:

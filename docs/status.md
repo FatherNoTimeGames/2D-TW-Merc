@@ -1,14 +1,16 @@
 # Status
 
-**Current milestone.** [P2.2 landscape and art](exploration.md) is ready for a tablet check. [Run instructions](../README.md) · [Art guide](../godot/art/README.md) · [P1 campaign](plan.md)
+**Current milestone.** [P2.3 mountain and river visuals](exploration.md) is ready for a tablet check. [Run instructions](../README.md) · [Art guide](../godot/art/README.md) · [P1 campaign](plan.md)
 
-**Confirmed.** Use replaceable PNGs, limited camera tilt and finer terrain without changing route costs. The [faction overlay](exploration.md) is deferred until the simulation has borders.
+**Confirmed.** Vary mountain silhouettes and make river sources easier to read. Keep replaceable PNGs, camera tilt and travel rules. The [faction overlay](exploration.md) is deferred until the simulation has borders.
 
-**Next task.** Swap a tree and tilt above the forest southwest of Bellford on seed 53. Check sprite placement, tapping behind a ridge and frame rate on tablet. Compare terrain detail 1 and 2 if needed.
+**Next task.** Compare the peak and spring south of Bellford on seed 53 at both tilt limits. Check a second seed for repeated shapes. On tablet, check frame rate and follow a trip along a riverbank to see if the trail markings line up closely enough.
 
 **Open.** Pitch limits, relief and expertise profiles remain provisional. The next experiment is undecided. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal.
 
 ## Audits
+
+**P2.3 milestone.** Reviewed the changes since ec3e573 against the design, project references, links, art imports and P1 rebuild. Godot 4.8 headless checks cover 54 river courses at both detail levels, 108 generated worlds, camera projection, input, travel and art overrides. Compared software views of seed 53 and inspected a second region. Live GPU output, physical touch and Android performance remain unverified.
 
 **P2.2 milestone.** Reviewed changes since ca439dd against the design, project references, links, asset imports, P1 rebuild and automated tests. Headless checks covered 44,622 projected points at three pitches, 108 worlds, three viewport sizes and art overrides. Software previews used the mesh and sprite data. Physical touch, GPU output and tablet performance remain unverified.
 

@@ -1,4 +1,4 @@
-# P2.2 · Exploring a generated world
+# P2.3 · Exploring a generated world
 
 **Confirmed milestone.** Build a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
 
@@ -22,6 +22,12 @@
 
 **Terrain detail.** At detail 2 the renderer inserts half-cell samples with small seeded variations in relief. This quadruples the surface triangle count. Detail 1 uses one sample per grid point. The generation grid and travel costs are identical in both modes.
 
+**P2.3 visual test.** The seed 53 headwater beside the eastern peak looked square. Neighboring mountains had nearly identical outlines and snow caps. Vary the landforms, carve the stream into the display mesh and make a trail sharing its course visible along the bank. Keep the same travel grid, settlement sites, editable textures and exact ground picking. Compare the two peaks from the same camera position at both pitch limits.
+
+**Implemented in P2.3.** A separate seeded pass shapes pointed summits, curving ridges and broad shelves on the existing heightmap. Elevation and local variation control snow and exposed rock. The riverbed cuts through the mesh from a pool at the source. Each centerline sample stays level or descends toward the coast. Soft bends and varying widths break up the grid in the water texture.
+
+**Provisional.** Where a trail and river shared five cells on seed 53, their markings obscured each other. Draw the trail dots along one bank when they overlap a stream. The offset can reach about one cell near a pool. The trip and terrain cost still use the original cells. Check whether the gold route line and trail are easy to follow together.
+
 **Deferred overlays.** The first requested overlay is faction territory. Revisit after the simulation owns actual borders. Current town affiliations alone cannot establish a border.
 
 **Provisional test.** Replace one tree, change pitch above a mountain pass, and tap the same destination at each angle. The replacement should stay grounded and retain its proportions. Directions, terrain costs and arrival times must agree across views.
@@ -30,7 +36,7 @@
 
 ## Playtest notes
 
-**Implemented.** [Run the map](../README.md#explore-p22). Generator version 1 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
+**Implemented.** [Run the map](../README.md#explore-p23). Generator version 1 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
 
 **Provisional.** Keep one connected mainland. Mountain runoff follows low-cost routes to shore. Rivers can be forded slowly or crossed by road at full speed. Towns favor open ground. Roads penalize slope, mountains, water and long forest crossings. Dotted trails weight directness more heavily. All land is traversable. No boats or hidden trail knowledge in this test.
 
@@ -49,6 +55,6 @@ Times vary with the exact point tapped. Woodland expertise makes a forest crossi
 ## Code guide
 
 - [Settings](../godot/world/settings.gd), [generator](../godot/world/generator.gd) and [region](../godot/world/region.gd) remain independent of presentation. [Travel costs](../godot/world/travel_rules.gd) are editable on Expedition. [Terrain path](../godot/world/terrain_path.gd) measures individual crossings. [Journey](../godot/world/journey.gd) owns position, ETA and clock.
-- [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, two batches of tree cutouts, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) paints the ground using the art tiles. Terrain shading is baked. [Pitch](../godot/view/pitch.gd) handles the camera angle. [Map art](../godot/view/map_art.gd) resolves the source PNGs and overrides.
+- [Landforms](../godot/view/landforms.gd) shapes the relief. [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, two batches of tree cutouts, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) paints the ground using the art tiles. [Waterways](../godot/ui/waterways.gd) draws springs and channels and positions trail markings. Terrain shading is baked. [Pitch](../godot/view/pitch.gd) handles the camera angle. [Map art](../godot/view/map_art.gd) resolves the source PNGs and overrides.
 - [Setup](../godot/ui/setup.gd) previews the region. [Chart](../godot/ui/chart.gd) handles map input and overlays. [Main](../godot/main.gd) connects them.
-- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback. [Art checks](../godot/tests/art.gd) exercise transparent sprites, texture replacement, tree proportions and recoloring.
+- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback. [Art checks](../godot/tests/art.gd) exercise transparent sprites, texture replacement, tree proportions and recoloring. [Landform checks](../godot/tests/landforms.gd) cover relief, river gradients, slopes and the spring on seed 53.

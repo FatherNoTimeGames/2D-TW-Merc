@@ -1,6 +1,6 @@
 # Brass Standard · Map art
 
-These are the source PNGs for P2.2. They work in both the world preview and the campaign.
+These are the source PNGs for P2.2 and P2.3. They work in both the world preview and the campaign.
 
 ## First swap
 
@@ -27,6 +27,8 @@ In `keep.png`, opaque magenta (#FF00FF) becomes the realm color. Other pixels ke
 ## Ground and paths
 
 Use opaque, seamless 64 × 64 tiles for `grass.png`, `forest.png`, `rock.png`, `snow.png` and `ocean.png`. Larger tiles are resampled to this size with nearest filtering. The ocean's top-left pixel also colors the area beyond the mesh.
+
+The terrain renderer tints rock by region and elevation. Snow coverage follows the surface height and varies locally. Check replacements on a high peak and near a river source.
 
 The map paints roads, water courses, coastal strips and shadows along generated shapes. Recolor them in `details.png`, a 112 × 48 palette with seven columns of 16 × 16 squares. The renderer samples the center of each swatch.
 

@@ -27,7 +27,7 @@ func _ready() -> void:
 	var panel := Ui.panel(self, Ui.NIGHT, 24)
 	panel.custom_minimum_size.x = 436
 	var form := Ui.column(panel, 12)
-	Ui.label(form, "BRASS STANDARD    /    P2.2", 15, Ui.GOLD)
+	Ui.label(form, "BRASS STANDARD    /    P2.3", 15, Ui.GOLD)
 	Ui.label(form, "Create a world", 34)
 	var seed_row := Ui.row(form)
 	Ui.label(seed_row, "Seed", 18, Ui.MUTED)
