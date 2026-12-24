@@ -1,6 +1,6 @@
 # P2.4 · Exploring a generated world
 
-**Prototype scope.** P2 is a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
+**Prototype scope.** This page describes the preserved P2 experiments. See [map orders](map.md#map-orders) for intended interactions and [the rebuild plan](plan.md#selective-rebuild) for proposed work. P2 is a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
 
 **Question.** Does the landscape make you want to explore and give you a reason to change your route?
 
@@ -38,7 +38,7 @@
 
 **Confirmed direction.** Extend terrain variety and refine the heightmap together. Build the ridges and drainage first so the same high ground can shape a pass, a river valley and a dry basin. Retain the seed 53 landmarks as a comparison. Keep the underground layer and impassable hazards deferred.
 
-**Provisional test.** Can a player spot a low way through the mountains and a slow stretch of wet or dry ground before asking for a route? Try one short crossing and one detour on two seeds. Expand if the landmarks are distinct at travel zoom, the time differences make sense and the map stays responsive on Steam Deck and other test devices. The [current assessment](status.md) precedes any expansion.
+**Provisional test.** Can a player spot a low way through the mountains and a slow stretch of wet or dry ground before asking for a route? Try one short crossing and one detour on two seeds. Expand if the landmarks are distinct at travel zoom, the time differences make sense and the map stays responsive on Steam Deck and other test devices. See [status](status.md) for the review findings.
 
 **Implemented in generator 2.** Retain the coastline, river courses and settlement sites before connecting nearby peaks with curved ridges. Low saddles in sufficiently long ridges become passes. A seeded rainfall field favors wetlands near water and dries out behind ridges to the east. Reserve town sites as open ground. Survey roads and trails after assigning the biomes, so a swamp can move a road while the towns stay put. Regenerating a P2.3 seed can change routes and travel times.
 

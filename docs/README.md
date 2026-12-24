@@ -1,13 +1,15 @@
 # Design index
 
-- [Status, review gate and implementation gaps](status.md)
+- [Status, current builds and known gaps](status.md)
+- [Selective rebuild and proposed first playtest](plan.md#selective-rebuild)
 - [Campaign decisions and release direction](campaign.md)
 - [Platforms and controls](campaign.md#platform-and-controls)
-- [P1 and proposed merchant test](plan.md)
+- [P1 campaign experiment](plan.md#p1--browser-campaign) and [merchant proposal](plan.md#proposed-merchant-route-experiment)
 - [P2.4 ranges, biomes and movement](exploration.md)
 - [Map art replacement guide](../godot/art/README.md)
 - [Reputation and secrets](reputation.md)
 - [Generated factions and rosters](factions.md)
 - [Worlds, characters and succession](worlds.md)
 - [Character traits and autonomy](characters.md)
-- [Campaign map and world setup](map.md)
+- [Campaign map, orders and route choice](map.md)
+- [Hero, regiments and inventory](campaign.md#company-management)

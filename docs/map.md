@@ -1,6 +1,22 @@
 # Campaign map and world setup
 
-**Confirmed movement.** Tap any reachable destination. The company moves smoothly across a hidden grid with the [campaign clock](campaign.md). Roads influence route choice while off-road travel lets a company evade danger or take a shortcut.
+## Map orders
+
+**Confirmed movement.** Choose any reachable point. The company travels continuously over a hidden grid under the [campaign clock](campaign.md#travel-and-livelihoods). Preserve precise off-road destinations for detours and evasion.
+
+**Confirmed settlement order.** Selecting a settlement sends the company there in one order. On arrival, enter the settlement, stop time and open its [local menu](campaign.md#travel-and-livelihoods). There is no second Travel confirmation or separate Enter action. Selecting the current settlement opens it immediately. Only an active order to enter that settlement can open its menu on arrival.
+
+**Confirmed hero selection.** Selecting the player character opens the [character menu](campaign.md#company-management). The interface will eventually offer a second way to open that same menu. The player should be able to inspect the hero without accidentally issuing a ground order.
+
+**Proposed targeting.** Give the hero sprite and the settlement name independent targets even when the hero stands in town. The visible main building and name select the same settlement. Keep adjacent ground selectable without an invisible attraction radius. Give controller focus, pointer hover and touch feedback the same target name. Treat panning and pinching as camera actions only.
+
+## Route choice
+
+**Confirmed goal.** Automatically choose the fastest known route for this company, accounting for [the strongest applicable affinity on each segment](#terrain-and-specialists). Longer journeys should favor roads. Keep the ability to choose an off-road destination. The [P2.4 route planner](exploration.md#playtest-notes) uses a heuristic and may miss a faster path.
+
+**Proposed road preference.** Count the time to join and leave a road. Full speed over a long road can repay the detour, while a short trip may be quicker across fields. Prefer more road travel when arrival times tie on a long journey. A genuinely faster specialist shortcut should still win. Use the same costs for selection, the displayed arrival estimate and actual travel. Compare against known alternatives before considering any further bias.
+
+## Knowledge and sight
 
 **Confirmed visibility.** Show the generated surface geography and major roads from the start so players can orient themselves in an unfamiliar world. Shade areas outside current sight with a translucent shadow that leaves terrain and major roads readable. Show additional details according to the active character’s knowledge. Switching heroes changes the information available on the same map.
 
@@ -21,6 +37,8 @@
 **Confirmed last sighting.** When a party leaves sight, leave a fading marker at its last observed position. Show the age of the sighting, direction if observed and only details the hero identified. Keep the marker stationary until another sighting replaces it. This lets the player plan an interception without tracking hidden movement.
 
 **Deferred physical tracking.** Leave footprints, trail reading, weather effects on tracks and Scout tracking bonuses out of P2. Keep last sightings. If an enemy turns after passing behind a ridge, its marker retains the last observed heading.
+
+## Stances and fatigue
 
 **Confirmed stances.** The player selects the company’s stance on the campaign map. This lets the player decide when speed, caution or concealment matters most.
 
@@ -51,6 +69,8 @@
 
 **Proposed route preview.** Plan with known routes. A hidden trail must not leak through an unexplained shortcut or arrival estimate. Show a dated last report for changing conditions such as a siege until [new information](reputation.md) reaches the hero.
 
+## Terrain and specialists
+
 **Confirmed roads.** Every race has road affinity and travels at its full normal speed along roads. Terrain imposes no penalty and expertise adds no further speed. Place roads along practical corridors such as the gentlest saddle between peaks or the narrowest crossing of dense forest or swamp.
 
 **Confirmed trails.** Anyone can use a trail. A matching commander, Guide or Scout reduces travel time substantially under the rules below. Trails can take more direct routes across rough country and vary more between seeds. Specialists change which route is fastest while leaving both routes available.
@@ -68,6 +88,8 @@
 **Proposed calculation.** Measure how much time a specialist’s race would save over the commander on that segment. A Scout saves half that difference. Keep the commander’s time if no specialist improves it.
 
 **Example.** A mountain trail takes a human commander 12 hours and a dwarf commander 8. A dwarven Scout unit saves 2 hours and a dwarven Guide hero saves 4. Two dwarven Scout units still take 10 hours. A dwarven Guide with or without scouts takes 8. With a 9-hour valley road, only the guide makes the pass faster for the human commander. With an 11-hour valley road, a Scout also makes the trail the faster choice. Times are illustrative.
+
+## World setup
 
 **Confirmed generation direction.** Before starting a world, let players adjust generation, including faction count, excluded races, terrain and [magical prevalence](factions.md#civilization-depth-and-magic). Extend the menu as new generation systems arrive. Apply the settings to new worlds and preserve the generated state for [persistent and branching play](worlds.md).
 

@@ -1,4 +1,36 @@
-# P1 · Browser campaign
+# Prototype plan
+
+## Selective rebuild
+
+**Confirmed direction.** Rebuild the weak parts of P2 in stages, give the interface its own pass and reserve the integrated player test for the final stage. Keep P1, P2.4, their assets, tests and history available. The [review](status.md#review-findings) traced incorrect destinations to target selection. The travel model reached the coordinates it received. This makes a focused rebuild less risky than discarding the travel model or carrying forward every prototype interaction.
+
+**Scope of approval.** The direction is settled. The sequence below is a proposal for discussion before implementation. The [1.0 target](campaign.md#release-direction) stays provisional.
+
+## First playable proposal
+
+**One question.** Can a player go from inspecting their hero to entering the intended settlement without having to learn where to click or correct an unexpected order?
+
+**Smallest trip.** Start at Bellford on seed 53. Select the hero to inspect terrain affinity, then return to the map. Choose Hawkford by name or building. Watch the route, destination and arrival estimate. On arrival, time stops and the town menu opens. Leave the menu and select the hero while still in town.
+
+| Stage | Proposed work |
+| --- | --- |
+| 1. Map orders | Use the same [target rules](map.md#map-orders) across controller, mouse and keyboard, and touch. Separate hero, settlement, open ground and camera gestures. Give the two menus useful identifying details and a way back. |
+| 2. Travel | Apply [affinity and route choice](map.md#route-choice). Show the intended destination and estimated arrival. Preserve position through pause and redirection. Canceling or replacing an order clears its arrival action. |
+| 3. Interface and camera | Give setup, travel and menus a dedicated layout pass. Keep several towns visible, reveal detail on zoom and size the terrain view independently of text. Make focus, pause, speed, cancel and back easy to find. Move prototype tuning controls out of ordinary play. |
+| 4. Integrated playtest | Play the trip and the variations below. Check device behavior and performance, then discuss results and remaining costs before expanding. |
+
+**Placeholders and limits.** Reuse current geography and sprites. Give the hero a fixed affinity per trial. Show a small, clearly labeled sample roster with read-only [regiment cards](campaign.md#company-management). The town needs only its name, affiliation and a way to leave. Keep hiring, wage deductions, inventory transactions, live wars, contracts, trade, persistent saves, tactical combat and final art outside this test.
+
+**Success criteria for the final stage**
+
+- Without coaching, reach the correct town using either its name or building. Open the town menu exactly once on arrival. Selecting the hero opens the character menu without issuing a move. When the hero is in town, selecting its name reopens the town menu without advancing time. Closing either menu restores usable map focus.
+- On a repeat trip, redirect into open ground, then cancel. No abandoned destination opens a menu. Pan, zoom and tilt without issuing orders. Paused time stays fixed.
+- Compare a short crossing with a long journey and repeat with a different affinity. Check against routes with independently known travel times. The player can explain the choice and arrival matches the estimate to the displayed minute under unchanged conditions.
+- Complete setup through departure with each [input method](campaign.md#platform-and-controls). Check Deck at 1280 × 800, desktop at 1920 × 1080 and an ultrawide aspect, and a 4:3 tablet layout. Check legibility, target overlap, scaling, focus recovery and frame pacing in motion. Record simulated coverage separately from physical device results.
+
+**Rollback proposal.** Start future implementation on a separate branch from the approved planning commit. Keep changes separable by stage. Return to the last working stage if a regression blocks play. The [preserved builds at 3e9ac97](https://github.com/FatherNoTimeGames/2D-TW-Merc/tree/3e9ac9774d6d475f41f396fee3085b9076346ff6) remain available for comparison.
+
+## P1 · Browser campaign
 
 **Question.** Does a changed front make the player reconsider the next contract even when battles are automatic?
 
@@ -23,8 +55,8 @@ Use three settlements, one good and two routes. Show dated prices. Buy grain thr
 
 **Proposed provisions check.** Once [automatic consumption](campaign.md) is available, compare grain remaining after two routes of different duration. Verify that the player can predict how much will be left to sell and that opening a menu while paused consumes nothing. Carry both contract grain and unlocked grain. Check that only unlocked grain feeds the party, the lock reason is readable by touch and the campaign pauses when available grain runs out.
 
-## References for review
+## Design references
 
-Use Bannerlord for independent party travel and trade, Crusader Kings III for legibility of political change, succession and landless play, and Total War and Tabletop Tavern for future regiment command. Compare specific decisions, controls and feedback. Preserve original content and assess the cost of each idea for a solo developer.
+Use Bannerlord for independent party travel and trade, Crusader Kings III for political change, succession and landless play, and Total War and Tabletop Tavern for future regiment command. See [company management](campaign.md#company-management) for the campaign roster and logistics references. Compare specific decisions, controls and feedback. Preserve original content and assess the cost of each idea for a solo developer.
 
 **Reference leads.** Bannerlord [party speed](https://www.taleworlds.com/en/Games/Bannerlord/Blog/102) connects travel to cargo and terrain. Player reports about [trade rumors](https://www.reddit.com/r/Bannerlord/comments/1ekycn4/) and [relationships](https://www.reddit.com/r/Bannerlord/comments/pyvt89/) suggest testing dated information and practical favors. [Roads to Power](https://www.paradoxinteractive.com/games/crusader-kings-iii/add-ons/crusader-kings-iii-roads-to-power) offers a reference for landless adventuring. Keep the focus on a traveling company.

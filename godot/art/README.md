@@ -12,7 +12,7 @@ To test alternatives, import a texture under a new name. Open `main.tscn`, selec
 
 ## Sprites
 
-Use one transparent RGBA PNG per object. The bottom center sits on the terrain. Trim transparent padding below the feet or foundation. Height in the world is fixed per object, and width follows the image aspect ratio. A 2× canvas gives finer pixels at the same world height.
+Use one transparent RGBA PNG per object. The bottom center sits on the terrain. Trim transparent padding below the feet or foundation. Buildings use fixed world heights. Tree height varies by placement. The traveler scales with zoom between 28 and 56 pixels in the map viewport before display scaling. Width follows the image aspect ratio. Increasing the source resolution preserves placement, but the viewport limits how much detail reaches the screen. Each slot currently displays a single static image. See the [presentation goal](../../docs/campaign.md).
 
 | File | Template pixels | Purpose |
 | --- | ---: | --- |

@@ -10,7 +10,7 @@
 
 **Generation direction.** Generate competing factions when creating a new world. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
-**Confirmed presentation.** Original pixel art. The [campaign map](exploration.md) combines a raised 3D landscape with pixel-art scenery and characters viewed from above. The future battlefield remains a separate 2D design.
+**Confirmed presentation.** The [campaign map](map.md) combines real 3D terrain with original, replaceable pixel-art scenery and characters. Use Mega Man X as a reference for sprite fidelity and Octopath Traveler for combining sprites with a 3D setting. Frame several towns and their routes during ordinary travel. Zooming closer should reveal the hero's details. [P2.4 template sizes](../godot/art/README.md) are placeholders. The future battlefield remains a separate 2D design.
 
 ## Platform and controls
 
@@ -22,9 +22,9 @@
 
 ## Travel and livelihoods
 
-**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The full campaign clock remains unimplemented.
+**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md#p1--browser-campaign) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The full campaign clock remains unimplemented.
 
-**Confirmed settlements.** On arrival, the hero accesses local people and services through a settlement menu. Browsing while stopped keeps the campaign paused. Direct access keeps routine visits quick and avoids building walkable streets and interiors for every generated town.
+**Confirmed settlements.** The [settlement order](map.md#map-orders) opens a local menu on arrival. Browsing keeps time paused. A preliminary menu is enough for early tests. Direct access to local people and services will keep visits quick without requiring walkable streets and interiors in every town.
 
 **Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. Switching roles, the risk of forced combat and the depth of trade simulation remain open.
 
@@ -32,9 +32,17 @@
 
 **P1 experiment only.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. [Reservation terms](../src/travel.js) use this score. [The board](../src/ui.js) shows distance, which affects exposure to changes during travel. The P1 score has no direct distance term. Review how distance should influence commitment when moving to continuous time.
 
+## Company management
+
+**Confirmed direction.** Manage the hero's company on the campaign map. Use [Total War's army panel and unit cards](https://www.feralinteractive.com/en/manuals/medieval2/latest/steam/) as the reference for seeing and managing regiments. Use Bannerlord as the reference for recurring troop wages, equipment and [shared supplies](https://www.taleworlds.com/en/Games/Bannerlord/Blog/109). A player considering another regiment should be able to understand what it adds and what it costs to keep in the field.
+
+**Proposed interface.** [Selecting the hero](map.md#map-orders) opens a character panel with the map still visible. Show the commander and terrain affinity first. Let the player inspect regiment cards for strength, experience, equipment and upkeep. Put inventory within reach of this panel. Collapse the panel during ordinary travel to keep routes visible.
+
+**Open.** Exact roster actions, wage timing and rates, effects of missed pay, and the first playable management task remain open. See the [proposed first test](plan.md#first-playable-proposal) for the placeholder boundary.
+
 **Confirmed provisions.** The company automatically eats unlocked food items from the shared inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
 
-**Confirmed inventory locks.** Keep supplies and merchandise together. Players can lock a stack or an entire item type. Contract cargo locks automatically. Every automatic lock must explain its reason in a tooltip accessible by tap or hover. For example, “Reserved for the Harrow relief contract. Deliver 20 sacks of grain.” Inspecting a lock should never release it.
+**Confirmed inventory locks.** Keep supplies and merchandise together. Players can lock a stack or an entire item type. Contract cargo locks automatically. Every automatic lock must explain its reason on tap, hover or controller focus. For example, “Reserved for the Harrow relief contract. Deliver 20 sacks of grain.” Inspecting a lock should never release it.
 
 Only unlocked food contributes to the days remaining. When it runs out, pause and offer to release player-reserved food. This protects valuable cargo without requiring separate inventories.
 
@@ -42,7 +50,9 @@ Only unlocked food contributes to the days remaining. When it runs out, pause an
 
 **Open.** Consumption priorities, rates, shortage consequences and undead food requirements remain undecided.
 
-**P1 economy.** Waiting earns guard pay. No upkeep yet. Equipment and experience belong to regiments. This limits bookkeeping while testing travel. Revisit if waiting or repeated hiring trivializes losses.
+**Historical P1 economy.** Waiting earns guard pay and the company pays no upkeep. Equipment and experience belong to regiments. These shortcuts limited bookkeeping during the browser test. Carrying free guard income into a campaign with wages could make waiting a substitute for taking work.
+
+## Professions
 
 **Preferred profession sequence.** Build the shared work and payment rules first. Introduce everyday professions as supporting activities, then expand toward full careers if the economy can sustain them without overlapping rewards. Revisit the order if a career requires a different foundation. Independent traveling trade remains a core livelihood. Full profession playthroughs have no assigned release milestone.
 
