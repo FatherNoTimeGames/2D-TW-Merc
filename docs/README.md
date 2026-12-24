@@ -1,6 +1,6 @@
 # Design index
 
-- [Status, current builds and known gaps](status.md) · [Run the trip](../README.md#play-the-first-trip) · [Checks](../README.md#godot-checks)
+- [Status, current builds and known gaps](status.md) · [Run the trip](../README.md#play-the-first-trip) · [Checks](../README.md#godot-checks) · [Audits](status.md#audits)
 - [Selective rebuild](plan.md#selective-rebuild) and [first playable trip](plan.md#first-playable-trip)
 - [Campaign decisions and release direction](campaign.md)
 - [Platforms and controls](campaign.md#platform-and-controls)

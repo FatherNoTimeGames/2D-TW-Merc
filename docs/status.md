@@ -14,7 +14,7 @@
 
 **Recent decisions.** [One selection starts or redirects travel](map.md#map-orders), including automatic departure from town. The hero disappears during visits. [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
 
-## What exists
+## Preserved experiments
 
 | Project | Implemented at 3e9ac97 | Limits |
 | --- | --- | --- |
@@ -24,6 +24,8 @@
 **Integration gap.** Only P1 has functional contracts and regiments. The new Godot trip demonstrates menus and travel. It shares no campaign state with P1.
 
 ## Review findings
+
+These observations describe P2.4 before the selective rebuild. See the [first trip](../README.md#play-the-first-trip) for the new interactions.
 
 - **Selection.** On seed 53 at Fit zoom, [ground picking](../godot/ui/chart.gd) sent clicks on Hawkford's name to a trail and its building center to forest. Only the base selected the town in that comparison. Clicking the middle of the traveler planned a move. [P2.1](https://github.com/FatherNoTimeGames/2D-TW-Merc/commit/ca439dd) removed broad town capture to permit precise off-road selection.
 - **Travel.** Across seeds 53 and 199 (Mountains 8 on 199), all 900 route plans across five profiles ended at the requested town centers. Auto never took longer than a legal straight crossing in that sample. This does not prove it finds the fastest route among all detours.
@@ -40,6 +42,8 @@
 
 ## Audits
 
+**First playable milestone.** Audited [80010f9](https://github.com/FatherNoTimeGames/2D-TW-Merc/commit/80010f9d6e0a2a166bf4d00bf0a577b2d79e12e9) across eight commits since [3e9ac97](https://github.com/FatherNoTimeGames/2D-TW-Merc/commit/3e9ac9774d6d475f41f396fee3085b9076346ff6). Checked all 12 Markdown files, local links, anchors, Godot references, script IDs, art imports and the original test files. All six [Godot checks](../README.md#godot-checks) passed headless. The route fixtures and 90 generated trips passed. Wider, higher-resolution traveler and keep replacements remained selectable at three zoom levels. P1 passed and its regenerated HTML matched byte for byte. The [device checks](#known-gaps-and-questions) and Tanner's verdict on the trip remain open.
+
 **P2.4 milestone.** Reviewed changes since 194a510 against the design, links, imports, dependencies and P1 rebuild. Godot 4.8 headless tests cover both climate sliders, expertise and road costs, 108 regions, 54 river courses at two detail levels, 44,622 projected points and three screen sizes. Reviewed software previews on seeds 53 and 199. Physical controls, live GPU rendering and Android performance remain unverified.
 
 **P2.3 milestone.** Reviewed the changes since ec3e573 against the design, project references, links, art imports and P1 rebuild. Godot 4.8 headless checks cover 54 river courses at both detail levels, 108 generated worlds, camera projection, input, travel and art overrides. Compared software views of seed 53 and inspected a second region. Live GPU output, physical touch and Android performance remain unverified.
@@ -50,6 +54,6 @@
 
 **P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
 
-The last full audit was 3e9ac97 (P2.4). Through the integrated checks, eight commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
+The latest full audit covers [80010f9](https://github.com/FatherNoTimeGames/2D-TW-Merc/commit/80010f9d6e0a2a166bf4d00bf0a577b2d79e12e9). Count new work from the commit headed `Audit: Verify the first playable trip`. Run `git log -1 --format=%h --grep='^Audit:'` for the latest marker and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
 
 P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.
