@@ -1,6 +1,6 @@
 # Brass Standard · Map art
 
-These are the source PNGs for P2.4. They work in both the world preview and the campaign.
+P2.4 and the [company trip](../trip.tscn) share these source PNGs. They work in both the world preview and the campaign.
 
 ## First swap
 
@@ -8,11 +8,11 @@ These are the source PNGs for P2.4. They work in both the world preview and the 
 2. Save your version as `art/oak.png` beside the other PNGs in the Godot project. Preserve the filename and its lowercase extension. The project root contains `project.godot`.
 3. Return to Godot 4.8, let the import finish and restart Play. On seed 53, check the forest southwest of Bellford. Drag Tilt and confirm the roots stay on the slope.
 
-To test alternatives, import a texture under a new name. Open `main.tscn`, select **Expedition** and expand **Landscape → Map Art** in the Inspector. Assign a texture in the corresponding slot. Clear that slot to return to the matching PNG. Restart Play after changes.
+To test alternatives, import a texture under a new name. Open `trip.tscn`, select **Company** (or **Expedition** in `main.tscn`) and expand **Landscape → Map Art** in the Inspector. Assign a texture in the corresponding slot. Clear that slot to return to the matching PNG. Restart Play after changes.
 
 ## Sprites
 
-Use one transparent RGBA PNG per object. The bottom center sits on the terrain. Trim transparent padding below the feet or foundation. Buildings use fixed world heights. Tree height varies by placement. The traveler scales with zoom between 28 and 56 pixels in the map viewport before display scaling. Width follows the image aspect ratio. Increasing the source resolution preserves placement, but the viewport limits how much detail reaches the screen. Each slot currently displays a single static image. See the [presentation goal](../../docs/campaign.md).
+Use one transparent RGBA PNG per object. The bottom center sits on the terrain. Trim transparent padding below the feet or foundation. Buildings use fixed world heights. Tree height varies by placement. The traveler scales with zoom between 28 and 112 logical pixels on the trip, or 28 and 56 in P2.4. The new map draws at display resolution up to **Camera → Terrain Megapixels**. The interface scales independently. Width follows the image aspect ratio. Increasing the source resolution preserves placement, but the viewport limits how much detail reaches the screen. Each slot currently displays a single static image. See the [presentation goal](../../docs/campaign.md).
 
 | File | Template pixels | Purpose |
 | --- | ---: | --- |

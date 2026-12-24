@@ -23,13 +23,15 @@ var preview: Chart
 var start: Button
 var back: Button
 var debounce: Timer
+var affinities: Array = []
+var commander: OptionButton
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 0)
 	var panel := Ui.panel(self, Ui.NIGHT, 16)
 	panel.custom_minimum_size.x = 436
 	var form := Ui.column(panel, 6)
-	Ui.label(form, "BRASS STANDARD    /    P2.4", 15, Ui.GOLD)
+	Ui.label(form, "BRASS STANDARD    /    P2.4" if affinities.is_empty() else "BRASS STANDARD", 15, Ui.GOLD)
 	Ui.label(form, "Create a world", 34)
 	var seed_row := Ui.row(form)
 	Ui.label(seed_row, "Seed", 18, Ui.MUTED)
@@ -83,7 +85,16 @@ func _ready() -> void:
 	Ui.grow(side)
 	var head := Ui.row(Ui.panel(side, Ui.SLATE))
 	Ui.grow(Ui.label(head, "WORLD PREVIEW", 16, Ui.GOLD))
-	Ui.label(head, "Flags mark starting realms", 16, Ui.MUTED)
+	if affinities.is_empty():
+		Ui.label(head, "Flags mark starting realms", 16, Ui.MUTED)
+	else:
+		Ui.label(head, "Commander affinity", 17, Ui.MUTED)
+		commander = OptionButton.new()
+		commander.custom_minimum_size = Vector2(170, 50)
+		for title in affinities:
+			commander.add_item(title)
+		head.add_child(commander)
+		start.text = "Begin journey"
 	preview = Chart.new()
 	preview.size_flags_vertical = SIZE_EXPAND_FILL
 	side.add_child(preview)

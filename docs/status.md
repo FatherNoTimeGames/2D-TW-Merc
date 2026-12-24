@@ -2,11 +2,13 @@
 
 **Current phase · First playable.** Tanner approved the [Bellford to Hawkford trip](plan.md#first-playable-trip) on `playable/bellford-hawkford`. Keep P2.4 available as a separate scene.
 
-**Stage 1.** [Map targets](../godot/ui/travel_map.gd) distinguish settlements, the hero and open ground. The [trip](../godot/world/company_trip.gd) keeps visits separate from passing through town. These scripts are awaiting the new interface. P2.4 still opens by default.
+**Stage 1.** [Map targets](../godot/ui/travel_map.gd) distinguish settlements, the hero and open ground. The [trip](../godot/world/company_trip.gd) keeps visits separate from passing through town.
 
 **Stage 2.** The new [route comparison](map.md#route-choice) measures travel time across each surface and uses road distance to break ties. The five affinities are stand-ins, with one chosen per trip.
 
-**Next task.** Build the interface and run the integrated checks. Keep the [release target](campaign.md#release-direction) revisable.
+**Stage 3.** [Run the new trip](../README.md#play-the-first-trip). It has [shared map controls](../godot/ui/map_cursor.gd), a separate [town and company panel](../godot/ui/visit_panel.gd) and a commander affinity in setup. Local controls appear during a visit. P2.4 remains playable via Run Current Scene.
+
+**Next task.** Run the [integrated playtest](plan.md#success-criteria-for-the-final-stage). Keep the [release target](campaign.md#release-direction) revisable.
 
 **Recent decisions.** [One selection starts or redirects travel](map.md#map-orders), including automatic departure from town. The hero disappears during visits. [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
 
@@ -17,7 +19,7 @@
 | [P1 browser campaign](plan.md#p1--browser-campaign) · [Run](../README.md#play-p1) | Seeded 15-holding map, three fixed crowns, autonomous wars, truces, conquest, collapse, border jobs, reservations, Riders, Bows, Pikes, hiring, equipment, automatic battles, standing, history and one local save | One holding per turn. Waiting pays guard money. No upkeep. Direct standing changes. These are historical test rules. |
 | [P2.4 Godot 4.8](exploration.md) · [Run](../README.md#explore-p24) | Seeded regions, biome controls, starting affiliations, roads and trails, continuous travel over a hidden grid, route estimates, five expertise profiles, camera tilt and replaceable art | One traveler and a travel clock. No advancing faction simulation, company economy, contracts, battles, settlement services, deliberate waiting or saves. |
 
-**Integration gap.** Only the browser build has the Contracts and Company tabs. The Godot map has no regiments, character menu or settlement menu. The two prototypes are independent.
+**Integration gap.** Only P1 has functional contracts and regiments. The new Godot trip demonstrates menus and travel. It shares no campaign state with P1.
 
 ## Review findings
 
@@ -27,7 +29,7 @@
 
 ## Known gaps and questions
 
-- **Input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
+- **P2.4 input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
 - **Travel.** [Trail markings](exploration.md#a-3d-landscape-with-pixel-art-scenery) can shift beside water while the route follows the original cells. The five profiles stand in for [company expertise](map.md#terrain-and-specialists). The precise long-distance road preference remains open pending playtesting.
 - **World.** Starting colors are affiliations. P2 has no territorial borders. The [territory overlay](exploration.md) awaits meaningful ownership. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
 - **Scope.** Combat implementation, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
@@ -44,6 +46,6 @@
 
 **P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
 
-The last full audit was 3e9ac97 (P2.4). Through the travel stage, six commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
+The last full audit was 3e9ac97 (P2.4). Through the interface stage, seven commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
 
 P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.

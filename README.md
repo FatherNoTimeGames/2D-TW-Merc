@@ -2,11 +2,34 @@
 
 Lead an independent company in a shifting, procedurally generated fantasy world. [Status and next task](docs/status.md) · [Design index](docs/README.md)
 
-P1 and P2.4 are separate experiments. P1 tests a campaign in the browser. P2.4 tests a traveler in a generated landscape in Godot. The [selective rebuild](docs/plan.md#selective-rebuild) is underway on a [separate branch](docs/plan.md#first-playable-trip). The run instructions below describe the existing builds. See [platform and control targets](docs/campaign.md#platform-and-controls) for the Steam Deck direction and current gaps.
+## Play the first trip
+
+On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.godot) in Godot 4.8 and press Play (F5). The [company trip](godot/trip.tscn) is the default scene. P1 and P2.4 remain available below.
+
+1. Leave seed **53** and choose **Begin journey**. Select the hero outside Bellford and check the commander's terrain affinity. Choose Back.
+2. Select **Hawkford** to the northwest by its name or main building. Travel starts immediately. Watch the arrival estimate, pause, change speed or redirect by choosing another destination.
+3. At the gate, time pauses, the hero disappears and the settlement menu opens. Try **Local info**, **Character**, **Army** and **Inventory**. The company panels show sample data. No goods, troops or wages change.
+4. Select the town on the map or use its gold button to reopen the menu. Select open land once to depart. On the next trip, try another commander affinity in setup.
+
+| Action | Mouse or touch | Keyboard | Controller |
+| --- | --- | --- | --- |
+| Aim and select | Click or tap | Arrows and Enter | Left stick or D-pad and A |
+| Cycle towns | Select the name | Q / E | LB / RB |
+| Pan | Drag | WASD | Right stick |
+| Zoom | Scroll or pinch | − / + | LT / RT |
+| Find company | Find | F | Left stick click |
+| Map or interface | Select directly | Tab | Y |
+| Navigate buttons | Click or tap | Arrows and Enter | D-pad and A |
+| Pause or resume | On-screen button | Space on map | X |
+| Close panel or cancel route | Back or Cancel | Esc | B |
+
+**Tune travel.** Select Company in [trip.tscn](godot/trip.tscn). Lower **Travel → Minutes Per Second** from 16 to 8 to double the time you have to watch a trip. The arrival estimate in game time stays the same.
+
+[Trip scope and checks](docs/plan.md#first-playable-trip) · [Device coverage](docs/status.md#known-gaps-and-questions)
 
 ## Explore P2.4
 
-Import [project.godot](godot/project.godot) from the godot folder in Godot 4.8 and press Play. For the standalone project ZIP, extract it to a writable folder first. Use landscape orientation on a tablet. GDScript and the Compatibility renderer are the only requirements.
+Open [main.tscn](godot/main.tscn) in Godot 4.8 and use Run Current Scene (F6) to play the original terrain experiment. For the standalone project ZIP, extract it to a writable folder first. Use landscape orientation on a tablet. GDScript and the Compatibility renderer are the only requirements.
 
 1. Keep seed **53** and tap **Explore world**. The camera starts near Bellford. Drag to pan, pinch or scroll to zoom and use the **Tilt** slider in the header. **Fit** shows the full landscape. **Find** centers the traveler.
 2. Tap an unmarked spot in the woods southwest of Bellford. The gold line previews travel. **Auto** weighs terrain and roads. Tap the route button to try **Straight** over the same land. The sea blocks straight crossings. Tap the ground at the foot of a town to target its location.

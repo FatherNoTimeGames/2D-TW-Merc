@@ -16,7 +16,7 @@
 
 **Input safeguards.** A single input can trigger only one action. A button press must never reach the map beneath it. Panning, zooming, tilting, moving focus and hovering never issue orders.
 
-**Proposed targeting.** The visible main building and name select the same settlement. Keep adjacent ground selectable without an invisible attraction radius. Give controller focus, pointer hover and touch feedback the same target name.
+**First playable targeting.** The visible main building and name select the same settlement. Keep adjacent ground selectable without an invisible attraction radius. Give controller focus, pointer hover and touch feedback the same target name.
 
 ## Route choice
 
