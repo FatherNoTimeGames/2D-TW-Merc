@@ -1,6 +1,16 @@
 # P4 · Regiment combat
 
-**Design discussion only.** The [P3 playtest](foundation.md#playtest) is pending. Agree on the first combat test before implementation. Keep the [battlefield and campaign responsibilities](campaign.md#release-direction) separate.
+**Design discussion only.** The [P3 playtest](foundation.md#playtest) is pending. Keep the [battlefield and campaign responsibilities](campaign.md#release-direction) separate.
+
+## First playable sandbox
+
+**Confirmed.** Command both opposing regiments on flat ground, with 48 standard infantry against 12 cavalry. Free control lets one person repeat a charge, change the angle or try a flank without building tactical AI. Keep the sandbox independent of the campaign so it can serve as a test scene for future units.
+
+**Test question.** Can players predict how [formation depth and automatic bracing](#formation-and-contact) affect a charge?
+
+**Proposed trial.** Set the infantry line, select the cavalry and order a charge. Reset and repeat from the same position against a deeper line. Keep both lines braced. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Expand if players can explain the results and dense contact stays responsive with [each input method on target devices](campaign.md#platform-and-controls).
+
+**Open.** Should the first build cover impact and displacement alone or continue into sustained melee?
 
 ## Companies and armies
 
@@ -26,7 +36,7 @@
 
 **Confirmed direction.** Companies march independently on the campaign map. A kingdom can coordinate several companies without merging them into one traveling army. [Military employment](campaign.md#military-service) leaves the player in command of their own company.
 
-**Provisional P4 test.** Deploy one company per side. This keeps the battle focused on the company the player commands. Revisit deployment after testing whether an independent company can compete with a kingdom whose commanders travel together.
+**Provisional company battles.** When expanding beyond the [sandbox](#first-playable-sandbox), deploy one company per side. This keeps the battle focused on the company the player commands. Revisit deployment after testing whether an independent company can compete with a kingdom whose commanders travel together.
 
 **Deferred.** No reinforcements enter after battle begins. This keeps the forces fixed during the engagement and avoids having to manage arrivals.
 
@@ -45,5 +55,3 @@
 **Confirmed charge outcomes.** A formation can hold, suffer local displacement or allow a breakthrough. Relative mass, speed, depth and bracing should affect the outcome.
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Soldiers have positions, collisions, health, attack cooldowns and local targets. This allows local disruption without requiring independent paths or tactical decisions for each soldier.
-
-**Proposed first test.** Can players predict the result of a charge by changing formation depth and bracing? Repeat the same charge with placeholder art. Compare two braced lines of different depths. Then keep depth and facing fixed and time the charge to hit just before or just after the line settles. Show when the infantry are braced so players can judge readiness before impact. Expand if the difference is visible and explainable and dense contact stays responsive on [target devices](campaign.md#platform-and-controls).
