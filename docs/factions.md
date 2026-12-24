@@ -24,7 +24,9 @@
 
 **Proposed examples.** A bonus while fighting at low health, an advantage at low average faction reputation, or healing after battle. These are separate ideas. No effects or thresholds are set.
 
-**Open.** Decide which effects belong to the commander, the company or individual regiments. Some may be player-only for balance. Check what happens on [changing commanders](worlds.md) and how healing interacts with [automatic replenishment](campaign.md#military-service).
+**Confirmed.** Racial bonuses apply on [equal terms](campaign.md#player-and-ai-balance) under player and AI control.
+
+**Deferred.** Choose effects, recipients and values when designing passives. Leave them out of P4.
 
 ## Learning and population
 

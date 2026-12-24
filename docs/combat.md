@@ -44,4 +44,4 @@
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Soldiers have positions, collisions, health, attack cooldowns and local targets. This allows local disruption without requiring independent paths or tactical decisions for each soldier.
 
-**Proposed first test.** Can players predict the result of a charge by changing formation depth and bracing? Repeat the same charge against a thin moving line and a deep braced line with placeholder art. Expand if the difference is visible and explainable and dense contact stays responsive on [target devices](campaign.md#platform-and-controls).
+**Proposed first test.** Can players predict the result of a charge by changing formation depth and bracing? Repeat the same charge with placeholder art. Compare shallow and deep lines with the same bracing, then compare braced and unbraced lines at the same depth. Expand if the difference is visible and explainable and dense contact stays responsive on [target devices](campaign.md#platform-and-controls).

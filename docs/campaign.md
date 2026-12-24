@@ -12,6 +12,10 @@
 
 **Confirmed presentation.** The [campaign map](map.md) combines real 3D terrain with original, replaceable pixel-art scenery and characters. Use Mega Man X as a reference for sprite fidelity and Octopath Traveler for combining sprites with a 3D setting. Frame several towns and their routes during ordinary travel. Zooming closer should reveal the hero's details. [P2.4 template sizes](../godot/art/README.md) are placeholders. The future battlefield remains a separate 2D design.
 
+## Player and AI balance
+
+**Confirmed baseline.** Use the same campaign and combat rules for player and AI commanders. Start without advantages tied to who controls a company. This keeps outcomes understandable and lets playtests reveal balance problems. [Changing control](worlds.md) alone should leave a company's strengths and weaknesses intact.
+
 ## Platform and controls
 
 **Confirmed target.** Steam Deck is the primary platform. Throughout development the playable game must work with a controller, mouse and keyboard, and touch. Tanner tests on whichever device is convenient. Scale the interface across resolutions and aspect ratios so text stays readable and essential actions remain reachable. Check setup, selection, navigation, orders, pause, cancellation and recovery from menus with each input method. See [current coverage](status.md#known-gaps-and-questions).
