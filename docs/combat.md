@@ -6,11 +6,19 @@
 
 **Confirmed.** Command both opposing regiments on flat ground, with 48 standard infantry against 12 cavalry. Free control lets one person repeat a charge, change the angle or try a flank without building tactical AI. Keep the sandbox independent of the campaign so it can serve as a test scene for future units.
 
-**Test question.** Can players predict how [formation depth and automatic bracing](#formation-and-contact) affect a charge?
+## Playable progression
 
-**Proposed trial.** Set the infantry line, select the cavalry and order a charge. Reset and repeat from the same position against a deeper line. Keep both lines braced. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Expand if players can explain the results and dense contact stays responsive with [each input method on target devices](campaign.md#platform-and-controls).
+**Confirmed sequence.** Build each step on the same sandbox. Test movement and contact in isolation so damage and morale cannot obscure problems with collisions or regrouping.
 
-**Open.** Should the first build cover impact and displacement alone or continue into sustained melee?
+| Step | Playable scope | Proposed playtest question | Proposed reason to advance |
+| --- | --- | --- | --- |
+| P4A · Physical simulation | Movement, formations, collisions, charges, displacement and regrouping. No damage. | Can players predict how [depth and bracing](#formation-and-contact) affect a charge? | Players can explain the impact, issue orders during contact and regroup for another pass without resetting. |
+| P4B · Basic combat | Add individual attacks, health and casualties. | Can players tell why soldiers take losses during sustained contact? | Players can trace losses to exposed positions and adjust the next engagement. |
+| P4C · Complete engagement | Add morale, routing and victory conditions. | Can players explain why a regiment broke and the battle ended? | A battle reaches a clear result that players can connect to their orders and the state of the regiments. |
+
+**Proposed P4A trial.** Charge a braced line, withdraw the cavalry and watch the infantry regroup. Repeat from the same position against a deeper braced line. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Check responsiveness during dense contact with [each input method on target devices](campaign.md#platform-and-controls).
+
+**Open for P4A.** Where should displaced infantry regroup once the cavalry withdraws?
 
 ## Companies and armies
 
