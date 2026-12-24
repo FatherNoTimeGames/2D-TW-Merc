@@ -40,8 +40,10 @@
 
 **Confirmed direction.** Drag to set frontage and facing. Ranks become shallower as the line widens. Only after reaching maximum frontage in soldiers does further dragging increase spacing, up to a limit. Keep both adjustments in one gesture.
 
+**Confirmed automatic bracing.** Stationary infantry facing an incoming charge brace automatically once their formation settles. [Player and AI regiments](campaign.md#player-and-ai-balance) follow the same rule. Timing and positioning matter without a separate brace order.
+
 **Confirmed charge outcomes.** A formation can hold, suffer local displacement or allow a breakthrough. Relative mass, speed, depth and bracing should affect the outcome.
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Soldiers have positions, collisions, health, attack cooldowns and local targets. This allows local disruption without requiring independent paths or tactical decisions for each soldier.
 
-**Proposed first test.** Can players predict the result of a charge by changing formation depth and bracing? Repeat the same charge with placeholder art. Compare shallow and deep lines with the same bracing, then compare braced and unbraced lines at the same depth. Expand if the difference is visible and explainable and dense contact stays responsive on [target devices](campaign.md#platform-and-controls).
+**Proposed first test.** Can players predict the result of a charge by changing formation depth and bracing? Repeat the same charge with placeholder art. Compare two braced lines of different depths. Then keep depth and facing fixed and time the charge to hit just before or just after the line settles. Show when the infantry are braced so players can judge readiness before impact. Expand if the difference is visible and explainable and dense contact stays responsive on [target devices](campaign.md#platform-and-controls).

@@ -2,7 +2,7 @@
 
 **Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next design question.** How should infantry brace for a charge in the [first P4 formation test](combat.md#formation-and-contact)? Use [the same rules for player and AI](campaign.md#player-and-ai-balance). [Racial and faction passives](factions.md#racial-and-faction-passives) are deferred.
+**Next design question.** With [automatic bracing](combat.md#formation-and-contact) confirmed, should the first P4 test focus on defending against a repeatable cavalry charge or also let players command the attackers? [Racial and faction passives](factions.md#racial-and-faction-passives) are deferred.
 
 **Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 
