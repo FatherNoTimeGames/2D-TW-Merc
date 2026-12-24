@@ -22,7 +22,7 @@
 
 **Confirmed goal.** Automatically choose the fastest known route for this company, accounting for [the strongest applicable affinity on each segment](#terrain-and-specialists). Longer journeys should favor roads. Keep the ability to choose an off-road destination. The [P2.4 route planner](exploration.md#playtest-notes) uses a heuristic and may miss a faster path.
 
-**Proposed road preference.** Count the time to join and leave a road. Full speed over a long road can repay the detour, while a short trip may be quicker across fields. Prefer more road travel when arrival times tie on a long journey. A genuinely faster specialist shortcut should still win. Use the same costs for selection, the displayed arrival estimate and actual travel. Compare against known alternatives before considering any further bias.
+**First playable experiment.** Count the time to join and leave a road. Full speed over a long road can repay the detour, while a short trip may be quicker across fields. Prefer more road travel when arrival times tie. The [trip planner](../godot/world/travel_path.gd) checks every forward shortcut along the terrain-weighted A* corridor, including a direct crossing. A fast route outside that corridor can still be missed. A genuinely faster specialist shortcut should still win. Use the same costs for selection, the displayed arrival estimate and actual travel. Compare against known alternatives before considering any further bias.
 
 ## Knowledge and sight
 

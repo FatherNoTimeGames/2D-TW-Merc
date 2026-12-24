@@ -2,12 +2,14 @@ extends "res://world/journey.gd"
 
 # Town IDs reference this trip's generated region. Never infer a visit from
 # the cell under the traveler. A road can pass through a town.
+const TravelPath = preload("res://world/travel_path.gd")
 const OUTSIDE := -1
 var inside := OUTSIDE
 var bound_for := OUTSIDE
 
 func _init(world: Region, pace: float, tuning: Rules, affinity: int) -> void:
 	super(world, pace, tuning)
+	path = TravelPath.new(graph, pace, region.roads)
 	if affinity != profile:
 		set_profile(affinity)
 	# Start a little way out on the first road, clear of the keep and label.
