@@ -10,7 +10,7 @@
 
 **Generation direction.** Generate competing factions when creating a new world. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
-**Confirmed presentation.** The [campaign map](map.md) combines real 3D terrain with original, replaceable pixel-art scenery and characters. Use Mega Man X as a reference for sprite fidelity and Octopath Traveler for combining sprites with a 3D setting. Frame several towns and their routes during ordinary travel. Zooming closer should reveal the hero's details. [P2.4 template sizes](../godot/art/README.md) are placeholders. The future battlefield remains a separate 2D design.
+**Confirmed presentation.** The [campaign map](map.md) combines real 3D terrain with original, replaceable pixel-art scenery and characters. Use Mega Man X as a reference for sprite fidelity and Octopath Traveler for combining sprites with a 3D setting. Frame several towns and their routes during ordinary travel. Zooming closer should reveal the hero's details. [P2.4 template sizes](../godot/art/README.md) are placeholders. The [battlefield](combat.md) uses a separate 2D simulation with replaceable sprites.
 
 ## Player and AI balance
 

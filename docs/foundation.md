@@ -18,7 +18,7 @@
 
 Start seed 53 and save partway to Hawkford. Arrive, wait in town through a date change, stop and use Save As. Reload the earlier journey, resume and check the original arrival time. Return to the copy and check location, date and the hidden traveler. Repeat from a fresh launch. Verify pause, independent autosaves, menu focus and no accidental movement with each input method.
 
-**Expand when** both saves are easy to distinguish and resume, waiting never issues a move, and revisiting either timeline leaves the other untouched. Discuss the result before starting combat.
+**Expand when** both saves are easy to distinguish and resume, waiting never issues a move, and revisiting either timeline leaves the other untouched. The [P4A sandbox](combat.md#first-playable-sandbox) can be tested independently while this playtest is pending.
 
 ## Implementation and limits
 

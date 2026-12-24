@@ -2,7 +2,7 @@
 
 - [Status, current builds and known gaps](status.md) · [Run the trip](../README.md#play-the-first-trip) · [Checks](../README.md#godot-checks) · [Audits](status.md#audits)
 - [Roadmap](plan.md#roadmap) and [P3 · Campaign foundation](foundation.md)
-- [P4 · Regiment combat, company sizes and formations](combat.md)
+- [P4 · Regiment combat, company sizes and formations](combat.md) · [Run the P4A sandbox](../README.md#play-p4a)
 - [Selective rebuild](plan.md#selective-rebuild) and [first playable trip](plan.md#first-playable-trip)
 - [Campaign decisions and release direction](campaign.md)
 - [Platforms and controls](campaign.md#platform-and-controls)

@@ -2,6 +2,32 @@
 
 Lead an independent company in a shifting, procedurally generated fantasy world. [Status and next task](docs/status.md) · [Design index](docs/README.md)
 
+## Play P4A
+
+Open [project.godot](godot/project.godot) in Godot 4.8. Open [battle.tscn](godot/battle.tscn) and choose **Run Current Scene** (F6). F5 still starts the campaign. The drill runs independently and leaves your saves alone.
+
+1. Select **Start battle**. The cavalry start selected. Wait for **Braced** on the infantry card, then click or tap the blue infantry. Watch the impact report in the top left. With default settings, the four ranks should hold.
+2. With cavalry selected, order a withdrawal by choosing ground to the right. Let the infantry recover. Try pausing, changing orders, then resuming in slow motion.
+3. Choose **Reset**. Select **Infantry** and drag a vertical line **downward** across their original position until the preview reads **24 × 2**. The triangle points toward the cavalry. Select **Cavalry**, start and attack again. Watch for a breakthrough and automatic return.
+4. Reset again to keep that deployment. This time target open ground well beyond the infantry on the left. The riders should continue to the destination if they break through. Compare the results at different speeds.
+
+| Action | Mouse or touch | Keyboard | Controller |
+| --- | --- | --- | --- |
+| Select infantry / cavalry | Unit cards below field | Q / E | LB / RB |
+| Aim and place, move or attack | Click or tap | Arrows, Enter | Left stick or D-pad, A |
+| Set frontage and facing | Drag from one end of the line to the other | Hold Enter while aiming | Hold A while aiming |
+| Start, pause or resume | Gold button | Space | X |
+| Slow, normal, fast | Speed buttons | 1 / 2 / 3 | Y cycles |
+| Cancel a drag | Release outside the field | Esc | B |
+| Halt selected unit | Halt | H | B |
+| Reset to deployment | Reset | R | Start |
+
+While deploying, tapping either unit selects it. During battle, aim at an enemy to attack it. Switch sides using the cards or shortcuts. Drag farther once the line is a single rank to widen spacing. Try landscape orientation on a tablet.
+
+**Tune the charge.** Select **DrillGround** in the scene, expand **Rules** and reduce **Cavalry Mass** from 4 to 1.5. Repeat the two-rank charge. For replacement art, assign right-facing transparent textures under **Miniatures**. Feet anchor at bottom center. The projection and sprites leave collision sizes unchanged.
+
+[P4A test question and limits](docs/combat.md#playable-progression) · [Device coverage](docs/status.md#known-gaps-and-questions)
+
 ## Play the first trip
 
 On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.godot) in Godot 4.8 and press Play (F5). The [company trip](godot/trip.tscn) is the default scene. P3 adds [waiting and checkpoints](#campaign-checkpoints). P1 and P2.4 remain available below.
@@ -60,10 +86,12 @@ Open [main.tscn](godot/main.tscn) in Godot 4.8 and use Run Current Scene (F6) to
 
 ## Godot checks
 
-From the repository root, use Godot 4.8 on the path. The first three checks cover P3 and travel. The other four retain the terrain experiment's regression coverage.
+From the repository root, use Godot 4.8 on the path. The first two scripts check P4A. The next three cover P3 and travel. The last four retain the terrain experiment's regression coverage.
 
 ```sh
 godot --headless --path godot --import
+godot --headless --path godot --script tests/drill.gd
+godot --headless --path godot --script tests/drill_screen.gd
 godot --headless --path godot --script tests/campaign.gd
 godot --headless --path godot --script tests/trip.gd
 godot --headless --path godot --script tests/trip_screen.gd

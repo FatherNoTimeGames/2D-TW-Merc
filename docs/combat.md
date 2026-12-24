@@ -1,6 +1,6 @@
 # P4 · Regiment combat
 
-**Design discussion only.** The [P3 playtest](foundation.md#playtest) is pending. Keep the [battlefield and campaign responsibilities](campaign.md#release-direction) separate.
+**P4A playable.** [Run the sandbox](../README.md#play-p4a) independently of the pending [P3 playtest](foundation.md#playtest). P4B and P4C remain design work. Keep the [battlefield and campaign responsibilities](campaign.md#release-direction) separate.
 
 ## First playable sandbox
 
@@ -10,13 +10,13 @@
 
 **Confirmed for P4A.** Before battle, freely place both regiments on the flat field. Reuse the [formation controls](#formation-and-contact) to adjust facing, frontage and spacing. This makes it easy to vary charge distance and angle without marching into place.
 
-**Proposed flow.** Start with time stopped in deployment. Placement takes effect immediately. After Start Battle, the same controls issue movement orders, including during [tactical pause](#battle-time-controls). Reset returns to deployment with the positions and formations chosen at the last battle start. This lets the player repeat a charge or change one variable.
+**Implemented, provisional.** Start with time stopped in deployment. Placement takes effect immediately. After Start Battle, the same controls issue movement orders, including during [tactical pause](#battle-time-controls). Reset returns to deployment with the positions and formations chosen at the last battle start. This lets the player repeat a charge or change one variable.
 
 ## Battle time controls
 
 **Confirmed from P4A onward.** Include pause, slow motion, normal speed and fast-forward in the first sandbox. Players can issue and revise orders while paused. Units act on those orders when play resumes. Keep paused orders in the finished game so players can plan with [any supported input method](campaign.md#platform-and-controls). Slow motion helps inspect impacts, and fast-forward shortens the wait between passes.
 
-**Proposed test speeds.** Start with 0.25×, 1× and 2×. Keep the simulation step fixed across speeds so fast-forward preserves collision checks.
+**Implemented, provisional.** At 0.25×, 1× and 2× the simulation advances in fixed 1/60-second steps. Each step checks for collisions.
 
 **Proposed check.** Pause, order both regiments and revise one order. Verify that movement and bracing stay frozen until play resumes. Repeat the same charge at each speed and switch speeds just before impact. Compare contact, displacement and recovery at equal battle times. Check input responsiveness on Steam Deck during fast-forward.
 
@@ -37,6 +37,14 @@
 **Proposed recovery check.** Charge only the left flank. Check that the [whole infantry regiment stays engaged](#formation-and-contact) and the right flank never starts a separate recovery. Test both a withdrawal and a breakthrough. Leave one rider behind and check that the infantry can reform and brace again without a new order.
 
 **Proposed P4B check.** In a separate test, place an attacking regiment on each flank. Check that both can take damage, then withdraw them one at a time and verify when recovery begins. Keep the [first sandbox](#first-playable-sandbox) at two regiments.
+
+## P4A implementation and limits
+
+The [sandbox controls](../godot/battle/sandbox.gd) pass orders to the [fixed-step drill](../godot/battle/drill.gd). Each [regiment](../godot/battle/regiment.gd) carries a [formation](../godot/battle/formation.gd) and individual model positions. The [field view](../godot/battle/field.gd) projects those positions onto a flat practice ground. Replace the [placeholder miniatures](../godot/battle/miniatures.gd) or adjust the [rules](../godot/battle/rules.gd) from the scene Inspector.
+
+**Provisional approximation.** Nearby bodies collide in a spatial grid. First contact compares cavalry mass and approach speed against the infantry depth along the approach and any frontal brace. That comparison sets resistance for the pass. Individual models can move aside or overlap briefly while crossing ranks. Regiment footprints determine separation so a lone straggler cannot prevent recovery. The impact report shows the initial result and relative speed in field units per battle second.
+
+**Limits.** This test has one opposing pair, a fixed field and no campaign effects. Verify the readability of flank hits, tight turns near boundaries and recovery on hardware before expanding. The two-regiment test cannot validate company-scale performance or simultaneous engagements. [Simulation](../godot/tests/drill.gd) and [input checks](../godot/tests/drill_screen.gd) run separately.
 
 ## Companies and armies
 

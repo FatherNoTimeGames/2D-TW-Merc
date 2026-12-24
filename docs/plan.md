@@ -2,9 +2,9 @@
 
 ## Roadmap
 
-**Current.** P1 tested the mercenary loop. P2 and the selective rebuild established the map and controls. Tanner played the trip and found movement and interactions felt good. Preserve that foundation for [P3 · Campaign foundation](foundation.md).
+**Current.** P1 tested the mercenary loop. P2 and the selective rebuild established the map and controls. Tanner played the trip and found movement and interactions felt good. Both [P3 · Campaign foundation](foundation.md) and [P4A · Physical simulation](combat.md#playable-progression) are ready for independent playtests.
 
-**Proposed sequence after P3.** Test regiment combat early to judge its cost and feel before building a full campaign around it. Each milestone needs a separate playable target and decision.
+**Roadmap direction.** Test regiment combat early to judge its cost and feel before building a full campaign around it. Each milestone needs a separate playable target and decision.
 
 | Phase | Focus |
 | --- | --- |

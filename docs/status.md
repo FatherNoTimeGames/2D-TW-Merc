@@ -1,10 +1,10 @@
 # Status
 
-**Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
+**Current phase · P3 and P4A awaiting playtest.** On `playable/bellford-hawkford`, F5 starts the [campaign trip](../README.md#play-the-first-trip). Open the [drill scene](../godot/battle.tscn) and use F6 for the [standalone sandbox](../README.md#play-p4a). The campaign and drill share no state.
 
-**Next step.** [Free deployment](combat.md#free-deployment) is confirmed for the P4A sandbox. The reset behavior is provisional. Review the [P3 playtest](foundation.md#playtest) before starting combat implementation.
+**Next step.** Review each test when Tanner is ready. In [P4A](combat.md#playable-progression), compare four ranks with two. Can you predict when the line holds, explain a breakthrough and reform for another pass? Review feel, input and performance before P4B adds attacks and casualties.
 
-**Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
+**P3 test.** [Try two saves](../README.md#campaign-checkpoints). Wait inside Hawkford and return to both checkpoints. Check the date, location, arrival estimate, selected save and pacing.
 
 **Recent decisions.** The [clock](foundation.md#clock-and-waiting) has a 168-day year with no end date. Preserve [company leadership and automatic replenishment](campaign.md#military-service), [simple trait priorities](characters.md) and [returning to living commanders](worlds.md) for later milestones. Character switching is outside P3.
 
@@ -17,7 +17,7 @@
 | [P1 browser campaign](plan.md#p1--browser-campaign) · [Run](../README.md#play-p1) | Seeded 15-holding map, three fixed crowns, autonomous wars, truces, conquest, collapse, border jobs, reservations, Riders, Bows, Pikes, hiring, equipment, automatic battles, standing, history and one local save | One holding per turn. Waiting pays guard money. No upkeep. Direct standing changes. These are historical test rules. |
 | [P2.4 Godot 4.8](exploration.md) · [Run](../README.md#explore-p24) | Seeded regions, biome controls, starting affiliations, roads and trails, continuous travel over a hidden grid, route estimates, five expertise profiles, camera tilt and replaceable art | One traveler and a travel clock. No advancing faction simulation, company economy, contracts, battles, settlement services, deliberate waiting or saves. |
 
-**Integration gap.** Only P1 has functional contracts and regiments. The Godot campaign supports travel, waiting and independent checkpoints. It shares no campaign state with P1.
+**Integration gap.** Only P1 has contracts tied to a playable company. P4A tests regiments in isolation. The Godot campaign supports travel, waiting and independent checkpoints. It shares no campaign state with P1.
 
 ## Review findings
 
@@ -29,12 +29,14 @@ These observations describe P2.4 before the selective rebuild. See the [first tr
 
 ## Known gaps and questions
 
+- **P4A.** [Contact and recovery](combat.md#p4a-implementation-and-limits) are provisional. Test physical Deck controls, touch, sprite readability and frame pacing at 2×. No live GPU check was available.
+
 - **P3 input and layout.** Mouse, keyboard, controller buttons and touch were simulated. The five headless window sizes were 1280 × 800, 1920 × 1080, 2560 × 1080, 1600 × 1200 and 3840 × 2160. The 3D view now scales with display size up to the Inspector limit. Check physical Deck controls, sticks and triggers, touch accuracy, text size, frame pacing and GPU performance on hardware.
 - **Route cost.** A single slow order can still delay input. The [planner](map.md#route-choice) skips candidates when even full speed cannot beat the current best. On this headless host the slowest of 90 plans took 63 ms in the final run, down from 196 ms in the first. Measure responsiveness again on the Deck.
 - **P2.4 input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
 - **Travel.** [Trail markings](exploration.md#a-3d-landscape-with-pixel-art-scenery) can shift beside water while the route follows the original cells. The five profiles stand in for [company expertise](map.md#terrain-and-specialists). The precise long-distance road preference remains open pending playtesting.
 - **World.** Town flags reflect saved owners in P3. The [territory overlay](exploration.md) awaits actual borders. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
-- **Scope.** Combat implementation, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
+- **Scope.** Combat beyond P4A, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
 
 ## Audits
 
