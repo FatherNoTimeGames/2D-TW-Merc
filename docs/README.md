@@ -12,4 +12,5 @@
 - [Worlds, characters and succession](worlds.md)
 - [Character traits and autonomy](characters.md)
 - [Campaign map, orders and route choice](map.md)
-- [Hero, regiments and inventory](campaign.md#company-management)
+- [Settlement and company controls](campaign.md#settlement-and-company-controls)
+- [Hero, regiments and inventory](campaign.md#company-management) and [visual demo](plan.md#company-demonstration)

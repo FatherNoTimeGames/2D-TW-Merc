@@ -4,26 +4,32 @@
 
 **Confirmed direction.** Rebuild the weak parts of P2 in stages, give the interface its own pass and reserve the integrated player test for the final stage. Keep P1, P2.4, their assets, tests and history available. The [review](status.md#review-findings) traced incorrect destinations to target selection. The travel model reached the coordinates it received. This makes a focused rebuild less risky than discarding the travel model or carrying forward every prototype interaction.
 
-**Scope of approval.** The direction is settled. The sequence below is a proposal for discussion before implementation. The [1.0 target](campaign.md#release-direction) stays provisional.
+**Scope of approval.** The rebuild direction and [company demonstration](#company-demonstration) are settled. The sequence below remains a proposal for discussion before implementation. The [1.0 target](campaign.md#release-direction) stays provisional.
 
 ## First playable proposal
 
-**One question.** Can a player go from inspecting their hero to entering the intended settlement without having to learn where to click or correct an unexpected order?
+**One question.** Can a player travel to the intended town, inspect the company and return to local actions without losing track of where the hero is or issuing an unintended order?
 
-**Smallest trip.** Start at Bellford on seed 53. Select the hero to inspect terrain affinity, then return to the map. Choose Hawkford by name or building. Watch the route, destination and arrival estimate. On arrival, time stops and the town menu opens. Leave the menu and select the hero while still in town.
+**Smallest trip.** Start just outside Bellford on seed 53. Select the visible hero to inspect terrain affinity. Choose Hawkford by name or building. Watch the route and estimated arrival. Once inside, close the town menu, inspect the company through the [campaign controls](campaign.md#settlement-and-company-controls), then reopen Hawkford from the map and from the interface. Depart for another destination.
 
 | Stage | Proposed work |
 | --- | --- |
-| 1. Map orders | Use the same [target rules](map.md#map-orders) across controller, mouse and keyboard, and touch. Separate hero, settlement, open ground and camera gestures. Give the two menus useful identifying details and a way back. |
+| 1. Map orders | Apply the [map and settlement rules](map.md#map-orders) across controller, mouse and keyboard, and touch. Keep entering or leaving a settlement separate from opening or closing its menu. |
 | 2. Travel | Apply [affinity and route choice](map.md#route-choice). Show the intended destination and estimated arrival. Preserve position through pause and redirection. Canceling or replacing an order clears its arrival action. |
-| 3. Interface and camera | Give setup, travel and menus a dedicated layout pass. Keep several towns visible, reveal detail on zoom and size the terrain view independently of text. Make focus, pause, speed, cancel and back easy to find. Move prototype tuning controls out of ordinary play. |
+| 3. Interface and camera | Give setup, travel and menus a dedicated layout pass. Include the [company demonstration](#company-demonstration) and local controls. Keep several towns visible, reveal detail on zoom and size the map independently of text. Keep focus, pause, speed, cancel and back easy to find. Move prototype tuning controls out of ordinary play. |
 | 4. Integrated playtest | Play the trip and the variations below. Check device behavior and performance, then discuss results and remaining costs before expanding. |
 
-**Placeholders and limits.** Reuse current geography and sprites. Give the hero a fixed affinity per trial. Show a small, clearly labeled sample roster with read-only [regiment cards](campaign.md#company-management). The town needs only its name, affiliation and a way to leave. Keep hiring, wage deductions, inventory transactions, live wars, contracts, trade, persistent saves, tactical combat and final art outside this test.
+### Company demonstration
 
-**Success criteria for the final stage**
+**Confirmed scope.** Company management is a visual demonstration only. The player can open, inspect, switch and close the [three panels](campaign.md#company-management) to judge the layout. Use clearly labeled sample regiment cards and inventory. Inspecting these examples cannot recruit troops, deduct wages, equip items, move cargo or change travel costs. Travel, settlement entry and menu navigation are the playable part of this test.
 
-- Without coaching, reach the correct town using either its name or building. Open the town menu exactly once on arrival. Selecting the hero opens the character menu without issuing a move. When the hero is in town, selecting its name reopens the town menu without advancing time. Closing either menu restores usable map focus.
+**Proposed placeholders.** Reuse the current geography and sprites. Give the hero a fixed affinity per trial and show that same affinity in Character. A preliminary settlement menu needs only the town name, affiliation and a way back to the map. Use a local information button to demonstrate access from the campaign interface. Keep live wars, contracts, trade, persistent saves, tactical combat and final art outside this test.
+
+### Success criteria for the final stage
+
+- Outside town, selecting the hero or the Character button opens the same panel without issuing an order. Reach Hawkford without coaching, using its name on one trip and its building on another.
+- Arrival opens the correct town menu once and pauses time. The hero, ring and selectable hero target disappear. Close the menu, inspect all three company panels and return to town actions using either the settlement or the interface. Verify that browsing preserves location, time and resources.
+- Check controller focus after each transition. A hidden hero must never capture input or focus. Departure restores the hero and removes the local controls while keeping company access available.
 - On a repeat trip, redirect into open ground, then cancel. No abandoned destination opens a menu. Pan, zoom and tilt without issuing orders. Paused time stays fixed.
 - Compare a short crossing with a long journey and repeat with a different affinity. Check against routes with independently known travel times. The player can explain the choice and arrival matches the estimate to the displayed minute under unchanged conditions.
 - Complete setup through departure with each [input method](campaign.md#platform-and-controls). Check Deck at 1280 × 800, desktop at 1920 × 1080 and an ultrawide aspect, and a 4:3 tablet layout. Check legibility, target overlap, scaling, focus recovery and frame pacing in motion. Record simulated coverage separately from physical device results.

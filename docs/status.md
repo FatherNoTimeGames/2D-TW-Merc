@@ -2,9 +2,9 @@
 
 **Current phase · Stage 5, planning.** Tanner chose a [staged selective rebuild](plan.md#selective-rebuild). The latest playable map is still P2.4. No implementation has been approved.
 
-**Next discussion.** Agree on the [first playable trip](plan.md#first-playable-proposal) and whether a read-only sample roster is enough. Keep the [release target](campaign.md#release-direction) revisable.
+**Next discussion.** Decide [how a company leaves town](map.md#map-orders) and confirm the [first playable trip](plan.md#first-playable-proposal) before implementation. Keep the [release target](campaign.md#release-direction) revisable.
 
-**Recent decisions.** [Settlement and hero selection](map.md#map-orders), [automatic routing](map.md#route-choice), [regional camera and close-up art](campaign.md), and [campaign army management](campaign.md#company-management). [Steam Deck and input priorities](campaign.md#platform-and-controls) still apply throughout development.
+**Recent decisions.** [The hero disappears inside a settlement](map.md#map-orders). [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
 
 ## What exists
 
@@ -26,7 +26,7 @@
 - **Input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
 - **Travel.** [Trail markings](exploration.md#a-3d-landscape-with-pixel-art-scenery) can shift beside water while the route follows the original cells. The five profiles stand in for [company expertise](map.md#terrain-and-specialists). The precise long-distance road preference remains open.
 - **World.** Starting colors are affiliations. P2 has no territorial borders. The [territory overlay](exploration.md) awaits meaningful ownership. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
-- **Scope.** The [merchant test](plan.md#proposed-merchant-route-experiment) is a proposal. The first playable scope, combat implementation, final balance, minimum display size and performance budget remain open. [Seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) remain useful evidence for review.
+- **Scope.** The exact first trip, combat implementation, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
 
 ## Audits
 
@@ -40,6 +40,6 @@
 
 **P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
 
-The last full audit was 3e9ac97 (P2.4). At the selective rebuild planning update, two documentation commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
+The last full audit was 3e9ac97 (P2.4). Through the settlement controls decision, three documentation commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
 
 P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.

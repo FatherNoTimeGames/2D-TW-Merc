@@ -24,7 +24,7 @@
 
 **Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md#p1--browser-campaign) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The full campaign clock remains unimplemented.
 
-**Confirmed settlements.** The [settlement order](map.md#map-orders) opens a local menu on arrival. Browsing keeps time paused. A preliminary menu is enough for early tests. Direct access to local people and services will keep visits quick without requiring walkable streets and interiors in every town.
+**Confirmed settlements.** Reach local people and services through the [settlement menu](#settlement-and-company-controls). Browsing keeps time paused. Direct access keeps visits quick without requiring walkable streets and interiors for every town.
 
 **Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. Switching roles, the risk of forced combat and the depth of trade simulation remain open.
 
@@ -32,13 +32,19 @@
 
 **P1 experiment only.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. [Reservation terms](../src/travel.js) use this score. [The board](../src/ui.js) shows distance, which affects exposure to changes during travel. The P1 score has no direct distance term. Review how distance should influence commitment when moving to continuous time.
 
+## Settlement and company controls
+
+**Confirmed.** Character, Army and Inventory each have a button on the campaign interface. Keep all three accessible on the road and [inside a settlement](map.md#map-orders), including when the hero is hidden. While in town, also provide buttons for reopening the settlement menu and accessing its local actions. Remove these local controls on departure. Both the town on the map and its interface button open the same menu.
+
+**Proposed layout.** Keep the three company buttons in the same positions throughout the trip. Add the settlement name beside them during a visit, with the available local actions alongside it. The name doubles as a way back to the town menu and a reminder of where the company is staying. See the [first playable scope](plan.md#company-demonstration) for what the buttons do in the demonstration.
+
 ## Company management
 
 **Confirmed direction.** Manage the hero's company on the campaign map. Use [Total War's army panel and unit cards](https://www.feralinteractive.com/en/manuals/medieval2/latest/steam/) as the reference for seeing and managing regiments. Use Bannerlord as the reference for recurring troop wages, equipment and [shared supplies](https://www.taleworlds.com/en/Games/Bannerlord/Blog/109). A player considering another regiment should be able to understand what it adds and what it costs to keep in the field.
 
-**Proposed interface.** [Selecting the hero](map.md#map-orders) opens a character panel with the map still visible. Show the commander and terrain affinity first. Let the player inspect regiment cards for strength, experience, equipment and upkeep. Put inventory within reach of this panel. Collapse the panel during ordinary travel to keep routes visible.
+**Proposed panels.** Character shows the commander and terrain affinity. Army shows regiment cards with strength, experience, equipment and upkeep. Inventory shows equipment, provisions and cargo. Keep the map visible when space permits and collapse the panels during ordinary travel.
 
-**Open.** Exact roster actions, wage timing and rates, effects of missed pay, and the first playable management task remain open. See the [proposed first test](plan.md#first-playable-proposal) for the placeholder boundary.
+**Open.** Exact roster actions, wage timing and rates, effects of missed pay, and the first management action after the [visual demonstration](plan.md#company-demonstration) remain open.
 
 **Confirmed provisions.** The company automatically eats unlocked food items from the shared inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
 
