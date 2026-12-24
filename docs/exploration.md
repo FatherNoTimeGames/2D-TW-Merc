@@ -1,6 +1,6 @@
 # P2.4 · Exploring a generated world
 
-**Prototype scope.** This page describes the preserved P2 experiments. See [map orders](map.md#map-orders) for intended interactions and [the rebuild plan](plan.md#selective-rebuild) for proposed work. P2 is a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
+**Prototype scope.** This page describes the preserved P2 experiments. See [map orders](map.md#map-orders) for intended interactions and [the new trip](../README.md#play-the-first-trip) for the playable rebuild. P2 is a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
 
 **Question.** Does the landscape make you want to explore and give you a reason to change your route?
 

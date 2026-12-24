@@ -125,10 +125,11 @@ func _card(parent: Control, title: String, count: int, total: int, rank: String,
 	var box := Ui.panel(parent, Ui.SLATE, 6)
 	Ui.grow(box)
 	var card := Ui.column(box, 8)
-	var stripe := ColorRect.new()
-	stripe.custom_minimum_size.y = 5
-	stripe.color = color
-	card.add_child(stripe)
+	var badge := Control.new()
+	badge.custom_minimum_size.y = 74
+	badge.mouse_filter = MOUSE_FILTER_IGNORE
+	badge.draw.connect(_badge.bind(badge, weapon, color))
+	card.add_child(badge)
 	Ui.label(card, title, 22)
 	Ui.label(card, "%d / %d" % [count, total], 18)
 	var strength := ProgressBar.new()
@@ -141,3 +142,24 @@ func _card(parent: Control, title: String, count: int, total: int, rank: String,
 	Ui.label(card, rank, 16, Ui.MUTED)
 	Ui.label(card, weapon, 16)
 	Ui.label(card, "%d g / day" % wage, 16, Ui.GOLD)
+
+# These are UI symbols for sample cards. No regiment art or unit data is required.
+func _badge(canvas: Control, weapon: String, color: Color) -> void:
+	canvas.draw_set_transform(Vector2(floorf(canvas.size.x / 2), 0))
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-30, 0), Vector2(30, 0), Vector2(30, 57), Vector2(0, 73), Vector2(-30, 57)
+	]), color.darkened(0.56))
+	canvas.draw_rect(Rect2(-30, 0, 60, 5), color)
+	if weapon == "Longbow":
+		canvas.draw_arc(Vector2(-16, 35), 22, -PI / 2, PI / 2, 12, Ui.CREAM, 3)
+		canvas.draw_line(Vector2(-16, 13), Vector2(-16, 57), color, 2)
+		canvas.draw_line(Vector2(-21, 35), Vector2(18, 35), Ui.CREAM, 3)
+		canvas.draw_colored_polygon(PackedVector2Array([Vector2(22, 35), Vector2(12, 29), Vector2(12, 41)]), Ui.CREAM)
+	else:
+		for x in ([-12, 0, 12] if weapon == "Pike" else [-9]):
+			canvas.draw_line(Vector2(x, 21), Vector2(x, 56), Ui.CREAM, 3)
+			canvas.draw_colored_polygon(PackedVector2Array([
+				Vector2(x, 10), Vector2(x + 5, 23), Vector2(x - 5, 23)
+			]), Ui.CREAM)
+		if weapon == "Lance":
+			canvas.draw_colored_polygon(PackedVector2Array([Vector2(-7, 22), Vector2(24, 29), Vector2(-7, 40)]), color)

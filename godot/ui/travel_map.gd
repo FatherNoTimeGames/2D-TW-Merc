@@ -14,6 +14,7 @@ var hero_mask := BitMap.new()
 
 func _ready() -> void:
 	super()
+	get_viewport().size_changed.connect(queue_redraw)
 	max_zoom = 8.0
 	scene.traveler_limit = 112.0
 	mouse_exited.connect(func(): highlight(GROUND))
@@ -36,7 +37,7 @@ func _mask(mask: BitMap, texture: Texture2D) -> void:
 
 func _render_scale() -> float:
 	# The UI uses logical units. The map viewport can use the display's pixels.
-	var native_scale := get_screen_transform().get_scale().x
+	var native_scale := get_viewport().get_stretch_transform().get_scale().x
 	return minf(native_scale, sqrt(terrain_pixel_budget / (size.x * size.y)))
 
 func sync_visit() -> void:

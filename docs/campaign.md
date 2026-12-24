@@ -36,13 +36,13 @@
 
 **Confirmed.** Character, Army and Inventory each have a button on the campaign interface. Keep all three accessible on the road and [inside a settlement](map.md#map-orders), including when the hero is hidden. While in town, also provide buttons for reopening the settlement menu and accessing its local actions. Remove these local controls on departure. Both the town on the map and its interface button open the same menu.
 
-**Proposed layout.** Keep the three company buttons in the same positions throughout the trip. Add the settlement name beside them during a visit, with the available local actions alongside it. The name doubles as a way back to the town menu and a reminder of where the company is staying. See the [first playable scope](plan.md#company-demonstration) for what the buttons do in the demonstration.
+**First playable layout.** Keep the three company buttons in the same positions throughout the trip. Add the settlement name beside them during a visit, with the available local actions alongside it. The name doubles as a way back to the town menu and a reminder of where the company is staying. See the [first playable scope](plan.md#company-demonstration) for what the buttons do in the demonstration.
 
 ## Company management
 
 **Confirmed direction.** Manage the hero's company on the campaign map. Use [Total War's army panel and unit cards](https://www.feralinteractive.com/en/manuals/medieval2/latest/steam/) as the reference for seeing and managing regiments. Use Bannerlord as the reference for recurring troop wages, equipment and [shared supplies](https://www.taleworlds.com/en/Games/Bannerlord/Blog/109). A player considering another regiment should be able to understand what it adds and what it costs to keep in the field.
 
-**Proposed panels.** Character shows the commander and terrain affinity. Army shows regiment cards with strength, experience, equipment and upkeep. Inventory shows equipment, provisions and cargo. Keep the map visible when space permits and collapse the panels during ordinary travel.
+**First playable panels.** Character shows the commander and terrain affinity. Army shows regiment cards with strength, experience, equipment and upkeep. Inventory shows equipment, provisions and cargo. Keep the map visible when space permits and collapse the panels during ordinary travel.
 
 **Open.** Exact roster actions, wage timing and rates, effects of missed pay, and the first management action after the [visual demonstration](plan.md#company-demonstration) remain open.
 

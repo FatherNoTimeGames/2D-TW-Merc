@@ -47,7 +47,20 @@ var speed_id := 0
 var warning := 0.0
 var aiming := false
 
+func _bind_controller() -> void:
+	# Some Godot builds ship keyboard-only defaults for menu navigation.
+	var buttons := {"ui_accept": JOY_BUTTON_A, "ui_cancel": JOY_BUTTON_B,
+		"ui_left": JOY_BUTTON_DPAD_LEFT, "ui_right": JOY_BUTTON_DPAD_RIGHT,
+		"ui_up": JOY_BUTTON_DPAD_UP, "ui_down": JOY_BUTTON_DPAD_DOWN}
+	for action in buttons:
+		var event := InputEventJoypadButton.new()
+		event.device = -1
+		event.button_index = buttons[action]
+		if not InputMap.action_has_event(action, event):
+			InputMap.action_add_event(action, event)
+
 func _ready() -> void:
+	_bind_controller()
 	theme = Ui.skin()
 	# Contrast on the gold primary button and a distinct keyboard focus ring.
 	var ring := Ui.box(Color.TRANSPARENT, Color("fff9de"))
@@ -59,7 +72,9 @@ func _ready() -> void:
 	var area := Ui.row(campaign)
 	area.size_flags_vertical = SIZE_EXPAND_FILL
 	area.add_theme_constant_override("separation", 0)
-	chart.focus_mode = FOCUS_ALL
+	# Explicit map focus keeps the map from trapping D-pad navigation
+	# between the two rows of controls.
+	chart.focus_mode = FOCUS_CLICK
 	chart.terrain_pixel_budget = terrain_megapixels * 1000000
 	Ui.grow(chart)
 	area.add_child(chart)
@@ -100,6 +115,8 @@ func _header() -> void:
 	Ui.button(tools, "+", _zoom.bind(1.25))
 	Ui.button(tools, "Fit", chart.fit)
 	Ui.button(tools, "Find", _find)
+	Ui.button(bar, "Controls", _show.bind(Pages.CONTROLS))
+	Ui.button(bar, "World", _setup)
 	Ui.label(bar, "Tilt", 16, Ui.MUTED)
 	tilt_slider = HSlider.new()
 	tilt_slider.custom_minimum_size = Vector2(115, 50)
@@ -108,8 +125,6 @@ func _header() -> void:
 	tilt_slider.value = starting_tilt
 	tilt_slider.value_changed.connect(func(value): chart.tilt(roundi(value)))
 	bar.add_child(tilt_slider)
-	Ui.button(bar, "Controls", _show.bind(Pages.CONTROLS))
-	Ui.button(bar, "World", _setup)
 
 func _footer() -> void:
 	var bar := Ui.row(Ui.panel(campaign, Ui.NIGHT, 11))
@@ -242,6 +257,12 @@ func _input(event: InputEvent) -> void:
 	var button: int = event.button_index if event is InputEventJoypadButton else JOY_BUTTON_INVALID
 	var pressed := event.is_pressed() and not event.is_echo()
 	var go_back := key == KEY_ESCAPE or button == JOY_BUTTON_B
+	if pressed and button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		var slider := get_viewport().gui_get_focus_owner() as HSlider
+		if slider:
+			slider.value += slider.step * (1 if button == JOY_BUTTON_DPAD_RIGHT else -1)
+			get_viewport().set_input_as_handled()
+			return
 	if setup.visible:
 		if pressed and (event is InputEventKey or event is InputEventJoypadButton):
 			aiming = true
@@ -256,6 +277,10 @@ func _input(event: InputEvent) -> void:
 			character.grab_focus()
 		else:
 			_focus_map()
+	elif pressed and button == JOY_BUTTON_START:
+		_setup()
+	elif pressed and (button == JOY_BUTTON_BACK or key == KEY_F1):
+		_show(Pages.CONTROLS)
 	elif pressed and go_back:
 		_back()
 	elif pressed and (button == JOY_BUTTON_X or (chart.has_focus() and key == KEY_SPACE)):
@@ -313,7 +338,7 @@ func _refresh() -> void:
 		var left := roundi(trip.elapsed + trip.remaining) - roundi(trip.elapsed)
 		title.text = "To %s    ·    %dh %02dm" % [target, left / 60, left % 60]
 		var here: Vector2i = trip.steps.front().cell
-		detail.text = "Arrival %s    ·    %s    ·    %d%% speed" % [
+		detail.text = "ETA %s   ·   %s   ·   %d%%" % [
 			_time(trip.elapsed + trip.remaining), trip.region.describe(here), roundi(100.0 / trip.factor(here))]
 	else:
 		title.text = "%s    ·    %s affinity" % [trip.region.describe(trip.cell), Trip.PROFILES[trip.profile]]

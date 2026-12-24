@@ -27,7 +27,7 @@ func _open(p: Vector2i) -> bool:
 
 # Walk the line in order of vertical and horizontal grid crossings. For a
 # corner crossing both shoulders must be land, just as for the A* search.
-func trace(a: Vector2, b: Vector2, record: Variant = null) -> float:
+func trace(a: Vector2, b: Vector2, record: Variant = null, budget := INF) -> float:
 	var cell := cell_at(a)
 	var goal := cell_at(b)
 	if not _open(cell) or not _open(goal):
@@ -44,6 +44,10 @@ func trace(a: Vector2, b: Vector2, record: Variant = null) -> float:
 		if next > t and length > 0.0:
 			var duration := (next - t) * length * graph.get_point_weight_scale(cell) * pace
 			total += duration
+			# All travel factors are at least one. Stop timing a candidate
+			# once even full speed for the rest of the line would lose.
+			if total + (1.0 - next) * length * pace > budget:
+				return INF
 			if record != null:
 				record.append(Leg.new(b if next == 1.0 else a.lerp(b, next), cell, duration))
 		if cell == goal:

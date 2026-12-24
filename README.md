@@ -22,6 +22,10 @@ On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.g
 | Navigate buttons | Click or tap | Arrows and Enter | D-pad and A |
 | Pause or resume | On-screen button | Space on map | X |
 | Close panel or cancel route | Back or Cancel | Esc | B |
+| Open controls | Controls | F1 | View |
+| Open world setup | World | Select World in the header | Start |
+
+**On Steam Deck.** Use a gamepad layout. Y moves focus between the map and the buttons. From Character, press Up to reach camera tools. Press B to return to the map. LB and RB focus towns without issuing a travel order. Press A to commit.
 
 **Tune travel.** Select Company in [trip.tscn](godot/trip.tscn). Lower **Travel → Minutes Per Second** from 16 to 8 to double the time you have to watch a trip. The arrival estimate in game time stays the same.
 
@@ -40,13 +44,17 @@ Open [main.tscn](godot/main.tscn) in Godot 4.8 and use Run Current Scene (F6) to
 
 **Try a pass and a shortcut.** With seed 53 and default settings, tap **Fit**. Plan a trip from Bellford to Hawkford in the northwest. Look for the road between the ridges. Before traveling, tap Valewick in the southeast. Cycle Terrain Expertise between **Wetland** and **Dryland** and watch where the gold line crosses the marsh. Set Wetlands or Drylands to zero in New world to see the same region without those biomes.
 
-**Replace a sprite.** Edit [oak.png](godot/art/oak.png), let Godot import it and restart Play. The [art guide](godot/art/README.md) gives every template size, flag mask and palette swatch.
+**Replace a sprite.** Edit [oak.png](godot/art/oak.png), let Godot import it and rerun the scene. The [art guide](godot/art/README.md) gives every template size, flag mask and palette swatch.
 
 **Tune the view.** Select Expedition in [main.tscn](godot/main.tscn). Adjust **Camera → Starting Tilt**. For slower tablets, change **Landscape → Terrain Detail** from 2 to 1. [P2.4 test and limits](docs/exploration.md)
 
-Run all four checks from the repository root with Godot 4.8 on the path.
+## Godot checks
+
+From the repository root, use Godot 4.8 on the path. The first two checks cover the new trip. The other four retain the terrain experiment's regression coverage.
 
 ```sh
+godot --headless --path godot --script tests/trip.gd
+godot --headless --path godot --script tests/trip_screen.gd
 godot --headless --path godot --script tests/world.gd
 godot --headless --path godot --script tests/screen.gd
 godot --headless --path godot --script tests/art.gd

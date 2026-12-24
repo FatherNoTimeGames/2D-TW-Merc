@@ -35,16 +35,25 @@ func route(a: Vector2, b: Vector2, straight: bool) -> Array[Leg]:
 			# Even a full-speed road cannot beat this lower bound.
 			if times[start] + points[start].distance_to(points[end]) * pace > best + EPS:
 				continue
-			var cost := times[start] + trace(points[start], points[end])
+			var cost := times[start] + trace(points[start], points[end], null, best - times[start] + EPS)
 			if not is_finite(cost) or cost > best + EPS:
 				continue
-			var road := paved[start] + _road_length(points[start], points[end])
-			if cost < best - EPS or road > best_road + EPS:
+			if cost < best - EPS:
 				best = cost
-				best_road = road
 				via = start
+				best_road = -1.0
+			elif absf(cost - best) <= EPS:
+				if best_road < 0:
+					best_road = paved[via] + _road_length(points[via], points[end])
+				var road := paved[start] + _road_length(points[start], points[end])
+				if road > best_road + EPS:
+					best = cost
+					best_road = road
+					via = start
 		if via == -1:
 			return result
+		if best_road < 0:
+			best_road = paved[via] + _road_length(points[via], points[end])
 		previous.append(via)
 		times.append(best)
 		paved.append(best_road)

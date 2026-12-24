@@ -101,6 +101,8 @@ func _process(delta: float) -> void:
 		int(Input.is_key_pressed(KEY_S)) - int(Input.is_key_pressed(KEY_W)))
 	var zoom := 0.0
 	if using_pad:
+		if motion == Vector2.ZERO:
+			motion = _stick(JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
 		pan += _stick(JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y)
 		zoom = Input.get_joy_axis(device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(device, JOY_AXIS_TRIGGER_LEFT)
 	if motion == Vector2.ZERO and pan == Vector2.ZERO and absf(zoom) < 0.1:
