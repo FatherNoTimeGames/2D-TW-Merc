@@ -2,7 +2,7 @@
 
 **Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next design question.** [Battle time controls](combat.md#battle-time-controls) are confirmed for P4A. Should the [sandbox](combat.md#first-playable-sandbox) start and reset paused with both regiments in fixed starting positions?
+**Next step.** [Free deployment](combat.md#free-deployment) is confirmed for the P4A sandbox. The reset behavior is provisional. Review the [P3 playtest](foundation.md#playtest) before starting combat implementation.
 
 **Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 

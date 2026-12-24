@@ -6,6 +6,12 @@
 
 **Confirmed.** Command both opposing regiments on flat ground, with 48 standard infantry against 12 cavalry. Free control lets one person repeat a charge, change the angle or try a flank without building tactical AI. Keep the sandbox independent of the campaign so it can serve as a test scene for future units.
 
+## Free deployment
+
+**Confirmed for P4A.** Before battle, freely place both regiments on the flat field. Reuse the [formation controls](#formation-and-contact) to adjust facing, frontage and spacing. This makes it easy to vary charge distance and angle without marching into place.
+
+**Proposed flow.** Start with time stopped in deployment. Placement takes effect immediately. After Start Battle, the same controls issue movement orders, including during [tactical pause](#battle-time-controls). Reset returns to deployment with the positions and formations chosen at the last battle start. This lets the player repeat a charge or change one variable.
+
 ## Battle time controls
 
 **Confirmed from P4A onward.** Include pause, slow motion, normal speed and fast-forward in the first sandbox. Players can issue and revise orders while paused. Units act on those orders when play resumes. Keep paused orders in the finished game so players can plan with [any supported input method](campaign.md#platform-and-controls). Slow motion helps inspect impacts, and fast-forward shortens the wait between passes.
