@@ -19,6 +19,7 @@ var scene := TerrainView.new()
 var pitch := Pitch.new()
 var center: Vector2
 var zoom := 1.0
+var max_zoom := 5.0
 var pointers := {}
 var first: Vector2
 var dragged := false
@@ -85,7 +86,7 @@ func _clamp_camera() -> void:
 func magnify(ratio: float, anchor: Vector2) -> void:
 	var offset := anchor - size * 0.5
 	var before := offset / scale_per_tile()
-	zoom = clampf(zoom * ratio, 1.0, 5.0)
+	zoom = clampf(zoom * ratio, 1.0, max_zoom)
 	center += before - offset / scale_per_tile()
 	follow = false
 	_clamp_camera()
@@ -193,15 +194,20 @@ func _route() -> void:
 	draw_circle(target, 4, DARK)
 	draw_circle(target, 2, CREAM)
 
+func _render_scale() -> float:
+	return 1.0
+
 func _draw() -> void:
 	if not landscape or size.x < 2 or size.y < 2:
 		return
 	var point := Vector2.ZERO if preview else journey.position()
-	scene.frame(size, center, scale_per_tile(), point, pitch)
+	scene.frame(size, center, scale_per_tile(), point, pitch, _render_scale())
 	draw_texture_rect(scene.get_texture(), Rect2(Vector2.ZERO, size), false)
 	if not preview:
 		_route()
 		_towns()
+		if not scene.traveler.visible:
+			return
 		var at := screen(point)
 		draw_arc(at, 8, 0, TAU, 32, DARK, 5)
 		draw_arc(at, 8, 0, TAU, 32, GOLD if active else CREAM, 2)

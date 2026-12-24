@@ -4,15 +4,15 @@
 
 **Confirmed direction.** Rebuild the weak parts of P2 in stages, give the interface its own pass and reserve the integrated player test for the final stage. Keep P1, P2.4, their assets, tests and history available. The [review](status.md#review-findings) traced incorrect destinations to target selection. The travel model reached the coordinates it received. This makes a focused rebuild less risky than discarding the travel model or carrying forward every prototype interaction.
 
-**Scope of approval.** The rebuild direction and [company demonstration](#company-demonstration) are settled. The sequence below remains a proposal for discussion before implementation. The [1.0 target](campaign.md#release-direction) stays provisional.
+**Approved scope.** Tanner approved the trip below on a separate branch, with the [company demonstration](#company-demonstration) limited to sample data. The [1.0 target](campaign.md#release-direction) stays provisional.
 
-## First playable proposal
+## First playable trip
 
 **One question.** Can a player travel to the intended town, inspect the company and return to local actions without losing track of where the hero is or issuing an unintended order?
 
 **Smallest trip.** Start just outside Bellford on seed 53. Select the visible hero to inspect terrain affinity. Select Hawkford's name or building with a single action. Watch the route and estimated arrival. Once inside, close the town menu, inspect the company through the [campaign controls](campaign.md#settlement-and-company-controls), then reopen Hawkford from the map and from the interface. With the town menu open, select a visible patch of reachable ground outside town and watch the hero depart.
 
-| Stage | Proposed work |
+| Stage | Work |
 | --- | --- |
 | 1. Map orders | Apply the [map and settlement rules](map.md#map-orders) across controller, mouse and keyboard, and touch. Keep entering or leaving a settlement separate from opening or closing its menu. |
 | 2. Travel | Apply [affinity and route choice](map.md#route-choice). Show the intended destination and estimated arrival. Preserve position through pause and redirection. Canceling or replacing an order clears its arrival action. |
@@ -23,7 +23,7 @@
 
 **Confirmed scope.** Company management is a visual demonstration only. The player can open, inspect, switch and close the [three panels](campaign.md#company-management) to judge the layout. Use clearly labeled sample regiment cards and inventory. Inspecting these examples cannot recruit troops, deduct wages, equip items, move cargo or change travel costs. Travel, settlement entry and menu navigation are the playable part of this test.
 
-**Proposed placeholders.** Reuse the current geography and sprites. Give the hero a fixed affinity per trial and show that same affinity in Character. A preliminary settlement menu needs only the town name, affiliation and a way back to the map. Use a local information button to demonstrate access from the campaign interface. Keep live wars, contracts, trade, persistent saves, tactical combat and final art outside this test.
+**Placeholders.** Reuse the current geography and sprites. Give the hero a fixed affinity per trial and show that same affinity in Character. A preliminary settlement menu needs only the town name, affiliation and a way back to the map. Use a local information button to demonstrate access from the campaign interface. Keep live wars, contracts, trade, persistent saves, tactical combat and final art outside this test.
 
 ### Success criteria for the final stage
 
@@ -34,7 +34,7 @@
 - Compare a short crossing with a long journey and repeat with a different affinity. Check against routes with independently known travel times. The player can explain the choice and arrival matches the estimate to the displayed minute under unchanged conditions.
 - Complete setup through departure with each [input method](campaign.md#platform-and-controls). Check Deck at 1280 × 800, desktop at 1920 × 1080 and an ultrawide aspect, and a 4:3 tablet layout. Check legibility, target overlap, scaling, focus recovery and frame pacing in motion. Record simulated coverage separately from physical device results.
 
-**Rollback proposal.** Start future implementation on a separate branch from the approved planning commit. Keep changes separable by stage. Return to the last working stage if a regression blocks play. The [preserved builds at 3e9ac97](https://github.com/FatherNoTimeGames/2D-TW-Merc/tree/3e9ac9774d6d475f41f396fee3085b9076346ff6) remain available for comparison.
+**Rollback.** The `playable/bellford-hawkford` branch starts at [925ebef](https://github.com/FatherNoTimeGames/2D-TW-Merc/commit/925ebef7c7068d1849120522035d8c6aaeb25d63). Each stage has a separate commit. Return to the last working stage if a regression blocks play. The [preserved builds at 3e9ac97](https://github.com/FatherNoTimeGames/2D-TW-Merc/tree/3e9ac9774d6d475f41f396fee3085b9076346ff6) remain available for comparison.
 
 ## P1 · Browser campaign
 

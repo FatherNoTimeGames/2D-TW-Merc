@@ -1,7 +1,7 @@
 # Design index
 
 - [Status, current builds and known gaps](status.md)
-- [Selective rebuild and proposed first playtest](plan.md#selective-rebuild)
+- [Selective rebuild](plan.md#selective-rebuild) and [first playable trip](plan.md#first-playable-trip)
 - [Campaign decisions and release direction](campaign.md)
 - [Platforms and controls](campaign.md#platform-and-controls)
 - [P1 campaign experiment](plan.md#p1--browser-campaign) and [merchant proposal](plan.md#proposed-merchant-route-experiment)

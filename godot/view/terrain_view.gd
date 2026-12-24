@@ -8,6 +8,8 @@ var camera := Camera3D.new()
 var landscape: Landscape
 var scenery: Node3D
 var traveler: Sprite3D
+var keeps: Array[Sprite3D] = []
+var traveler_limit := 56.0
 var icons := {}
 var bases := {}
 var trees := {}
@@ -30,6 +32,7 @@ func build(map: Landscape, preview: bool) -> void:
 	camera.environment.background_color = map.albedo.get_pixel(0, 0)
 	last_angle = -1
 	bases.clear()
+	keeps.clear()
 	batches.clear()
 	if scenery:
 		scenery.free()
@@ -47,7 +50,7 @@ func build(map: Landscape, preview: bool) -> void:
 			var site: Vector2 = anchor + offset
 			if map.world.ground(Vector2i(site.round())) == Region.PLAIN and not map.world.roads.has(Vector2i(site.round())):
 				_sprite("house", site, 1.18)
-		_sprite(flag, anchor, 2.70 if town.capital else 2.12)
+		keeps.append(_sprite(flag, anchor, 2.70 if town.capital else 2.12))
 	if not preview:
 		traveler = _sprite("traveler", Vector2.ZERO, 2.0)
 		traveler.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
@@ -139,10 +142,13 @@ func _orient(pitch: Pitch) -> void:
 			var axes := pitch.basis.scaled_local(Vector3(tree.w, tree.w, 1))
 			batch.set_instance_transform(i, Transform3D(axes, origin))
 
-func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2, pitch: Pitch) -> void:
+func traveler_height(pixels: float) -> float:
+	return clampf(pixels * 1.6, 28, traveler_limit)
+
+func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2, pitch: Pitch, render_scale := 1.0) -> void:
 	if pixels <= 0:
 		return
-	var dimensions := Vector2i(bounds.round()).max(Vector2i(2, 2))
+	var dimensions := Vector2i((bounds * render_scale).round()).max(Vector2i(2, 2))
 	if size != dimensions:
 		size = dimensions
 	if last_angle != pitch.degrees:
@@ -150,7 +156,7 @@ func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2, pitch
 	camera.size = bounds.y / pixels
 	camera.position = Vector3(center.x, 0, center.y / pitch.rise) + pitch.basis.z * 180.0
 	if is_instance_valid(traveler):
-		var height := clampf(pixels * 1.6, 28, 56) / pixels
+		var height := traveler_height(pixels) / pixels
 		traveler.pixel_size = height / traveler.texture.get_height()
 		traveler.position = landscape.surface(hero) + pitch.basis.y * height * 0.5
 	render_target_update_mode = UPDATE_ONCE
