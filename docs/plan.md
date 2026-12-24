@@ -8,7 +8,7 @@
 
 | Phase | Focus |
 | --- | --- |
-| P4 | Regiment combat prototype |
+| P4 | [Regiment combat prototype](combat.md) |
 | P5–P7 | Company management, autonomous parties and detection, then warfare and territory |
 | P8–P9 | Contracts, economy and reputation, then integrated campaign and battles |
 | P10 | Persistent characters and former companies |

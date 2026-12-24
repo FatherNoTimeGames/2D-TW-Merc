@@ -48,7 +48,7 @@
 
 ## Company management
 
-**Confirmed direction.** Manage the hero's company on the campaign map. Use [Total War's army panel and unit cards](https://www.feralinteractive.com/en/manuals/medieval2/latest/steam/) as the reference for seeing and managing regiments. Use Bannerlord as the reference for recurring troop wages, equipment and [shared supplies](https://www.taleworlds.com/en/Games/Bannerlord/Blog/109). A player considering another regiment should be able to understand what it adds and what it costs to keep in the field.
+**Confirmed direction.** Manage the hero’s company on the campaign map. See [companies and armies](combat.md#companies-and-armies) for regiment limits and unit sizes. Use [Total War's army panel and unit cards](https://www.feralinteractive.com/en/manuals/medieval2/latest/steam/) as the reference for seeing and managing regiments. Use Bannerlord as the reference for recurring troop wages, equipment and [shared supplies](https://www.taleworlds.com/en/Games/Bannerlord/Blog/109). A player considering another regiment should be able to understand what it adds and what it costs to keep in the field.
 
 **First playable panels.** Character shows the commander and terrain affinity. Army shows regiment cards with strength, experience, equipment and upkeep. Inventory shows equipment, provisions and cargo. Keep the map visible when space permits and collapse the panels during ordinary travel.
 

@@ -1,8 +1,10 @@
 # Status
 
-**Current phase · P3 player test.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
+**Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next task.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
+**Next design question.** Decide how [kingdom companies](combat.md#companies-and-armies) join the same battle. The proposed company limit and regiment sizes are provisional.
+
+**Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 
 **Recent decisions.** The [clock](foundation.md#clock-and-waiting) has a 168-day year with no end date. Preserve [company leadership and automatic replenishment](campaign.md#military-service), [simple trait priorities](characters.md) and [returning to living commanders](worlds.md) for later milestones. Character switching is outside P3.
 
