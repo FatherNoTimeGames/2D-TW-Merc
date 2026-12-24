@@ -6,6 +6,14 @@
 
 **Confirmed.** Command both opposing regiments on flat ground, with 48 standard infantry against 12 cavalry. Free control lets one person repeat a charge, change the angle or try a flank without building tactical AI. Keep the sandbox independent of the campaign so it can serve as a test scene for future units.
 
+## Battle time controls
+
+**Confirmed from P4A onward.** Include pause, slow motion, normal speed and fast-forward in the first sandbox. Players can issue and revise orders while paused. Units act on those orders when play resumes. Keep paused orders in the finished game so players can plan with [any supported input method](campaign.md#platform-and-controls). Slow motion helps inspect impacts, and fast-forward shortens the wait between passes.
+
+**Proposed test speeds.** Start with 0.25×, 1× and 2×. Keep the simulation step fixed across speeds so fast-forward preserves collision checks.
+
+**Proposed check.** Pause, order both regiments and revise one order. Verify that movement and bracing stay frozen until play resumes. Repeat the same charge at each speed and switch speeds just before impact. Compare contact, displacement and recovery at equal battle times. Check input responsiveness on Steam Deck during fast-forward.
+
 ## Playable progression
 
 **Confirmed sequence.** Build each step on the same sandbox. Test movement and contact in isolation so damage and morale cannot obscure problems with collisions or regrouping.
