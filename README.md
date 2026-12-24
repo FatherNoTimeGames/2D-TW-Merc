@@ -2,6 +2,8 @@
 
 Lead an independent company in a shifting, procedurally generated fantasy world. [Status and next task](docs/status.md) · [Design index](docs/README.md)
 
+P1 and P2.4 are separate experiments. P1 tests a campaign in the browser. P2.4 tests a traveler in a generated landscape in Godot. Development is paused for a [foundation review](docs/status.md). See [platform and control targets](docs/campaign.md#platform-and-controls) for the Steam Deck direction and current gaps.
+
 ## Explore P2.4
 
 Import [project.godot](godot/project.godot) from the godot folder in Godot 4.8 and press Play. For the standalone project ZIP, extract it to a writable folder first. Use landscape orientation on a tablet. GDScript and the Compatibility renderer are the only requirements.

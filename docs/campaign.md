@@ -12,7 +12,17 @@
 
 **Confirmed presentation.** Original pixel art. The [campaign map](exploration.md) combines a raised 3D landscape with pixel-art scenery and characters viewed from above. The future battlefield remains a separate 2D design.
 
-**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the [map prototype](map.md).
+## Platform and controls
+
+**Confirmed target.** Steam Deck is the primary platform. Throughout development the playable game must work with a controller, mouse and keyboard, and touch. Tanner tests on whichever device is convenient. Scale the interface across resolutions and aspect ratios so text stays readable and essential actions remain reachable. Check setup, selection, navigation, orders, pause, cancellation and recovery from menus with each input method. See [current coverage](status.md#known-gaps-and-questions).
+
+**Confirmed combat priority.** Once final tactical combat is implemented, prioritize mouse and keyboard for combat, controller second and touch third. Maintain Steam Deck playability and performance. The campaign retains all three input paths. Specific mappings, layout breakpoints and performance budgets remain open.
+
+**Confirmed development priorities.** Use established games as references for individual interactions. Keep the identity and art original. Favor simple, modular code and independent tests. Keep simulation rules independent of replaceable 2.5D scenery, UI and device input. Add abstractions only where a concrete need warrants them.
+
+## Travel and livelihoods
+
+**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The full campaign clock remains unimplemented.
 
 **Confirmed settlements.** On arrival, the hero accesses local people and services through a settlement menu. Browsing while stopped keeps the campaign paused. Direct access keeps routine visits quick and avoids building walkable streets and interiors for every generated town.
 
@@ -20,7 +30,7 @@
 
 **Confirmed contracts.** Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
 
-**Provisional implementation.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. Tune in [travel.js](../src/travel.js).
+**P1 experiment only.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. [Reservation terms](../src/travel.js) use this score. [The board](../src/ui.js) shows distance, which affects exposure to changes during travel. The P1 score has no direct distance term. Review how distance should influence commitment when moving to continuous time.
 
 **Confirmed provisions.** The company automatically eats unlocked food items from the shared inventory as campaign time passes during travel or deliberate waiting. Paused time consumes nothing. Show estimated days of food remaining for the current company. The same goods can feed troops or be sold, connecting travel decisions to local markets without requiring manual meal orders.
 
@@ -39,6 +49,8 @@ Only unlocked food contributes to the days remaining. When it runs out, pause an
 **Provisional safeguards.** Test one order at a forge. Personal work advances campaign time and occupies the hero, so it cannot also earn P1 guard pay. Staff could work while the hero travels, subject to wages, supplies and workshop capacity. Count each item once, whether kept or sold. Owner income comes from actual business proceeds. Before expanding, check whether fulfilling the same order personally and through staff creates duplicate income or makes one approach always preferable.
 
 **Open scope.** Property ownership and delegation remain open. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
+
+## Release direction
 
 **Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 

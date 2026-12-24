@@ -16,7 +16,7 @@
 
 **Open.** Decide whether less common units remain available or are excluded for the campaign. See [terrain affinities](map.md) for campaign movement. Starting relationships and the milestone for playable fantasy rosters remain open.
 
-**Current build.** P1 uses fixed kingdoms, opening wars and contract policies. Faction forces use aggregate strength. See [campaign](campaign.md) for map direction.
+**Prototype coverage.** P1 uses fixed kingdoms, opening wars, contract policies and aggregate garrisons. [P2.4](exploration.md) assigns starting realms and peoples to towns. It has no generated cultures, military rosters, diplomacy or magic setting.
 
 ## Learning and population
 

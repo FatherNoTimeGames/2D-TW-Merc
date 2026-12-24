@@ -1,7 +1,8 @@
 # Design index
 
-- [Status and next task](status.md)
+- [Status, review gate and implementation gaps](status.md)
 - [Campaign decisions and release direction](campaign.md)
+- [Platforms and controls](campaign.md#platform-and-controls)
 - [P1 and proposed merchant test](plan.md)
 - [P2.4 ranges, biomes and movement](exploration.md)
 - [Map art replacement guide](../godot/art/README.md)
