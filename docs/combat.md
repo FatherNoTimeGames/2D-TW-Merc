@@ -18,7 +18,9 @@
 
 **Proposed P4A trial.** Charge a braced line, withdraw the cavalry and watch the infantry regroup. Repeat from the same position against a deeper braced line. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Check responsiveness during dense contact with [each input method on target devices](campaign.md#platform-and-controls).
 
-**Proposed recovery check.** Charge only the left flank. Check that the [whole infantry regiment stays engaged](#formation-and-contact) and the right flank never starts a separate recovery. Test both a withdrawal and a breakthrough. After disengagement, the regiment should try to regain its line and brace again without a new order.
+**Proposed recovery check.** Charge only the left flank. Check that the [whole infantry regiment stays engaged](#formation-and-contact) and the right flank never starts a separate recovery. Test both a withdrawal and a breakthrough. Leave one rider behind and check that the infantry can reform and brace again without a new order.
+
+**Proposed P4B check.** In a separate test, place an attacking regiment on each flank. Check that both can take damage, then withdraw them one at a time and verify when recovery begins. Keep the [first sandbox](#first-playable-sandbox) at two regiments.
 
 ## Companies and armies
 
@@ -62,10 +64,10 @@
 
 **Confirmed charge outcomes.** Infantry can hold, suffer local disruption, be pushed back as a regiment or allow a breakthrough. Relative mass, speed, depth and bracing should affect the outcome.
 
-**Confirmed engagement.** Engagement is between regiments. An attack on one flank engages the entire regiment, including models outside attack range. The regiment decides when to disengage and begin recovery so both flanks follow one order. In [P4B](#playable-progression), each model’s only combat decision is which enemy model within reach to attack.
+**Confirmed engagement.** An attack on either flank engages the whole regiment. A regiment can engage several enemy regiments at once while following one set of orders. In [P4B](#playable-progression), each model’s only combat decision is which enemy model within reach to attack. Soldiers on opposite flanks can therefore damage different attackers at the same time.
 
-**Confirmed recovery.** Displacement leaves the original position order in effect. Once the cavalry disengage by pulling back or passing through, the infantry regiment tries to regain its original line as space allows. Individual models can reach their places at different times.
+**Confirmed disengagement.** Each pair of regiments disengages when their main formations separate, whether the cavalry pull back or break through. A trapped rider remains vulnerable while trying to rejoin. That rider alone cannot keep the regiments engaged.
 
-**Open for P4A.** Should one isolated rider left in contact after a withdrawal keep both regiments engaged?
+**Confirmed recovery.** Displacement leaves the original position order in effect. If one attacker withdraws while another remains engaged, the whole defending regiment stays engaged. After the last engagement ends, the regiment tries to regain its original line as space allows. Individual models can reach their places at different times.
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Model positions and collisions allow local disruption during P4A. P4B adds model health and attack cooldowns.
