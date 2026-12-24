@@ -30,9 +30,11 @@
 
 **Deferred.** No reinforcements enter after battle begins. This keeps the forces fixed during the engagement and avoids having to manage arrivals.
 
-**Proposed.** Test a small morale bonus for nearby friendly support. Assess support once at battle start. If tested, compare the same supporting strength in one company and split across several. Dividing a force should give no extra advantage.
+**Confirmed eligibility.** Formal allegiance through employment or an active contract guarantees support from the relevant nearby allies. An independent commander can also earn support through high [reputation](reputation.md) with the nearby faction. Both routes let a player with one company benefit from allies.
 
-**Open.** Which nearby allied commanders count as support for an independent mercenary? Compare the same battle alone and alongside an ally. Possible balancing tools include post-battle rewards and racial or faction passives. Leave these out of the initial formation test.
+**Proposed effect.** Test a small morale bonus at battle start. Compare the same battle alone and alongside an ally. Dividing the same supporting force into several companies should give no extra advantage. Post-battle rewards for beating a supported opponent remain an option. Leave these and [broader passives](factions.md#racial-and-faction-passives) out of the initial formation test.
+
+**Open.** Support range, standing threshold and how to handle conflicting allegiances.
 
 ## Formation and contact
 

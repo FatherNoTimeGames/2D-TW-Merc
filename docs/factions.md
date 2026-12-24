@@ -18,6 +18,14 @@
 
 **Prototype coverage.** P1 uses fixed kingdoms, opening wars, contract policies and aggregate garrisons. [P2.4](exploration.md) assigns starting realms and peoples to towns. It has no generated cultures, military rosters, diplomacy or magic setting.
 
+## Racial and faction passives
+
+**Design direction.** Give races and factions distinctive advantages across battles and the campaign. Only a few might directly affect [nearby support](combat.md#nearby-companies).
+
+**Proposed examples.** A bonus while fighting at low health, an advantage at low average faction reputation, or healing after battle. These are separate ideas. No effects or thresholds are set.
+
+**Open.** Decide which effects belong to the commander, the company or individual regiments. Some may be player-only for balance. Check what happens on [changing commanders](worlds.md) and how healing interacts with [automatic replenishment](campaign.md#military-service).
+
 ## Learning and population
 
 **Working roster.** Humans, dwarves, elves, orcs, goblins and ratfolk. Specific affinities and starting availability remain open.
