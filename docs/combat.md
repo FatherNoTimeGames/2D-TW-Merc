@@ -20,9 +20,17 @@
 | Large monsters | 1–3 |
 | Heroes | 1 |
 
-**Proposed.** A kingdom can assemble a larger army by bringing several companies together. For example, three companies with ten standard infantry regiments each total 30 regiments and 1,440 soldiers. This keeps one set of company rules while allowing larger battles. [Military employment](campaign.md#military-service) leaves the player in command of their own company.
+**Open.** Does the commander occupy a regiment slot? The battlefield performance budget needs testing.
 
-**Open.** When do additional companies enter a battle? Does the commander occupy a regiment slot? The number of companies present at once and the battlefield performance budget need testing.
+## Nearby companies
+
+**Confirmed direction.** Companies march independently on the campaign map. A kingdom can coordinate several companies without merging them into one traveling army. [Military employment](campaign.md#military-service) leaves the player in command of their own company.
+
+**Deferred.** No reinforcements enter after battle begins. This keeps the forces fixed during the engagement and avoids having to manage arrivals.
+
+**Proposed.** Test a small morale bonus for nearby friendly support. Assess support once at battle start. If tested, compare the same supporting strength in one company and split across several. Dividing a force should give no extra advantage.
+
+**Open.** Does each side deploy a single company, or can several companies deploy together at the start? A company already fighting should never count twice as off-field support.
 
 ## Formation and contact
 
