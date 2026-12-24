@@ -8,6 +8,8 @@ const Generator = preload("res://world/generator.gd")
 const Landscape = preload("res://view/landscape.gd")
 const Chart = preload("res://ui/chart.gd")
 
+var art: Landscape.Art
+var detail := 2
 var seed_input: LineEdit
 var peoples: Array[CheckBox] = []
 var sizes: OptionButton
@@ -25,7 +27,7 @@ func _ready() -> void:
 	var panel := Ui.panel(self, Ui.NIGHT, 24)
 	panel.custom_minimum_size.x = 436
 	var form := Ui.column(panel, 12)
-	Ui.label(form, "BRASS STANDARD    /    P2.1", 15, Ui.GOLD)
+	Ui.label(form, "BRASS STANDARD    /    P2.2", 15, Ui.GOLD)
 	Ui.label(form, "Create a world", 34)
 	var seed_row := Ui.row(form)
 	Ui.label(seed_row, "Seed", 18, Ui.MUTED)
@@ -134,7 +136,7 @@ func regenerate() -> void:
 	if problem.is_empty():
 		var world := Generator.new().generate(options)
 		if world != null:
-			preview.display(world, Landscape.new(world))
+			preview.display(world, Landscape.new(world, art, detail))
 			preview.show()
 			start.disabled = false
 			message.text = "%d towns     •     %d realms     •     %d rivers" % [world.towns.size(), options.realms, world.rivers.size()]

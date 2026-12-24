@@ -1,4 +1,4 @@
-# P2.1 · Exploring a generated world
+# P2.2 · Exploring a generated world
 
 **Confirmed milestone.** Build a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
 
@@ -10,19 +10,27 @@
 
 **Boundary.** All routes are visible here. Factions are starting markers only. No character simulation, fog, other parties, stances, trading, diplomacy, combat or persistent saves. The [merchant experiment](plan.md#proposed-merchant-route-experiment) remains a proposal.
 
-## P2.1 · A 3D landscape with pixel-art scenery
+## A 3D landscape with pixel-art scenery
 
 **Playtest finding.** Travel felt tied to nodes. P2.0 used weighted cells but captured nearby taps for town icons and labels, rounded other targets to cell centers and followed eight headings. The earlier town-to-town tests missed this.
 
 **Confirmed direction.** Build real 3D terrain with pixel-art trees, buildings and travelers. Keep the generator, hidden movement grid, exact off-road destinations and revised generation controls. Replacing the presentation lets us test depth without discarding the campaign work.
 
-**Provisional camera.** Start with a fixed, inclined orthographic view. Build a height field from the generated terrain. Use the mesh surface to place scenery, draw the route and interpret taps on slopes. Keep the campaign clock and travel costs independent of visual exaggeration. Revisit rotation and perspective after testing how clearly passes, roads and settlements read on a tablet.
+**P2.2 scope.** Allow the artist to replace map art without changing code, tilt the camera vertically and make the terrain a little finer. Keep the orthographic view. Use the same height field for scenery, paths and taps. Keep campaign time and travel costs independent of visual changes. Horizontal rotation and perspective remain deferred.
+
+**Implemented.** [Art templates and replacement instructions](../godot/art/README.md) cover the PNGs and optional Inspector overrides. The camera tilts from 45° to 70° above the ground, starting at 52°. The range is provisional. Limiting back slopes keeps every point reachable at the lowest pitch. A shared projection drives tap detection, camera movement and labels. The preview keeps its own angle.
+
+**Terrain detail.** At detail 2 the renderer inserts half-cell samples with small seeded variations in relief. This quadruples the surface triangle count. Detail 1 uses one sample per grid point. The generation grid and travel costs are identical in both modes.
+
+**Deferred overlays.** The first requested overlay is faction territory. Revisit after the simulation owns actual borders. Current town affiliations alone cannot establish a border.
+
+**Provisional test.** Replace one tree, change pitch above a mountain pass, and tap the same destination at each angle. The replacement should stay grounded and retain its proportions. Directions, terrain costs and arrival times must agree across views.
 
 **Provisional test.** Pick a point in a forest, then an unmarked point in the mountains. Can you reach both exact spots without using a settlement, see the slowdown and redirect partway without snapping? Compare a terrain-aware route with a straight crossing. Change settings from the generation screen and check the preview before starting over. Test this before revisiting patrols or stances.
 
 ## Playtest notes
 
-**Implemented.** [Run the map](../README.md#explore-p21). Generator version 1 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
+**Implemented.** [Run the map](../README.md#explore-p22). Generator version 1 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
 
 **Provisional.** Keep one connected mainland. Mountain runoff follows low-cost routes to shore. Rivers can be forded slowly or crossed by road at full speed. Towns favor open ground. Roads penalize slope, mountains, water and long forest crossings. Dotted trails weight directness more heavily. All land is traversable. No boats or hidden trail knowledge in this test.
 
@@ -41,6 +49,6 @@ Times vary with the exact point tapped. Woodland expertise makes a forest crossi
 ## Code guide
 
 - [Settings](../godot/world/settings.gd), [generator](../godot/world/generator.gd) and [region](../godot/world/region.gd) remain independent of presentation. [Travel costs](../godot/world/travel_rules.gd) are editable on Expedition. [Terrain path](../godot/world/terrain_path.gd) measures individual crossings. [Journey](../godot/world/journey.gd) owns position, ETA and clock.
-- [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, two batches of tree cutouts, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) makes original pixel textures. Terrain shading is baked. Rotation would require updating the projection and tree orientation.
+- [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, two batches of tree cutouts, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) paints the ground using the art tiles. Terrain shading is baked. [Pitch](../godot/view/pitch.gd) handles the camera angle. [Map art](../godot/view/map_art.gd) resolves the source PNGs and overrides.
 - [Setup](../godot/ui/setup.gd) previews the region. [Chart](../godot/ui/chart.gd) handles map input and overlays. [Main](../godot/main.gd) connects them.
-- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback.
+- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback. [Art checks](../godot/tests/art.gd) exercise transparent sprites, texture replacement, tree proportions and recoloring.

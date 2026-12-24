@@ -98,13 +98,31 @@ func run() -> void:
 			var candidate := Vector2(x + 0.22, y + 0.32)
 			if chart.landscape.elevation(candidate) > chart.landscape.elevation(peak):
 				peak = candidate
-	for point in [peak, Vector2(45.2, 41.65), Vector2(31.2, 61.8)]:
-		var at: Vector2 = chart.scene.camera.unproject_position(chart.landscape.surface(point))
-		check(chart.screen(point).distance_to(at) < 0.01, "3D camera and HUD agree")
-		var tap: Vector2 = chart.global_position + at
-		touch(tap, true)
-		touch(tap, false)
-		check(trip.destination().distance_to(point) < 0.001, "Pick actual terrain near and away from towns")
+	var original_mesh = chart.landscape.mesh
+	var original_trees = chart.scene.batches.fir
+	var slider_box: Rect2 = page.tilt_slider.get_global_rect()
+	for angle in [45, 70, 52]:
+		if angle != 52:
+			var edge := slider_box.position.x + 4 if angle == 45 else slider_box.end.x - 4
+			click(Vector2(edge, slider_box.get_center().y))
+		else:
+			page.tilt_slider.value = angle
+		await process_frame
+		await process_frame
+		check(chart.pitch.degrees == angle and chart.scene.last_angle == angle, "Slider changes camera")
+		check(form.preview.pitch.degrees == 52, "Independent preview pitch")
+		check(chart.landscape.mesh == original_mesh and chart.scene.batches.fir == original_trees, "No terrain rebuild")
+		for prop in chart.scene.bases:
+			var foot: Vector3 = prop.position - chart.pitch.basis.y * prop.pixel_size * prop.texture.get_height() * 0.5
+			var base: Vector3 = chart.scene.bases[prop]
+			check(chart.scene.camera.unproject_position(foot).distance_to(chart.scene.camera.unproject_position(base)) < 0.01, "Anchored buildings")
+		for point in [peak, Vector2(45.2, 41.65), Vector2(31.2, 61.8)]:
+			var at: Vector2 = chart.scene.camera.unproject_position(chart.landscape.surface(point))
+			check(chart.screen(point).distance_to(at) < 0.01, "3D camera and HUD agree")
+			var tap: Vector2 = chart.global_position + at
+			touch(tap, true)
+			touch(tap, false)
+			check(trip.destination().distance_to(point) < 0.001, "Pick terrain near and away from towns")
 	var start: Vector2 = chart.global_position + chart.screen(trip.position())
 	var target: Vector2 = chart.global_position + chart.screen(trip.region.towns[4].pos)
 	click(start)
@@ -133,6 +151,11 @@ func run() -> void:
 	drag(center + Vector2(100, 50))
 	touch(center + Vector2(100, 50), false)
 	check(chart.center != old_center and roundi(trip.remaining) == 284, "Pan without ordering")
+	var focus: Vector2 = chart.pitch.pick(chart.landscape, chart.center)
+	var time: float = trip.remaining
+	page.tilt_slider.value = 59
+	check(chart.pitch.pick(chart.landscape, chart.center).distance_to(focus) < 0.001, "Keep center while tilting")
+	check(time == trip.remaining and not trip.moving, "Pitch leaves route and ETA alone")
 	chart.fit()
 	click(page.travel.get_global_rect().get_center())
 	page._process(1.0)

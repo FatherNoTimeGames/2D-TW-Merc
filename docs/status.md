@@ -1,14 +1,16 @@
 # Status
 
-**Current milestone.** [P2.1 landscape and movement](exploration.md) is ready for a tablet playtest. [Run instructions](../README.md) · [P1 campaign test](plan.md)
+**Current milestone.** [P2.2 landscape and art](exploration.md) is ready for a tablet check. [Run instructions](../README.md) · [Art guide](../godot/art/README.md) · [P1 campaign](plan.md)
 
-**Confirmed.** Keep the seeded world and [campaign grid](map.md). Render full 3D terrain with pixel-art scenery. P2.0 felt tied to nodes. P2.1 accepts precise ground taps, follows arbitrary headings and offers a terrain-weighted route and a straight crossing. Sliders and a dropdown replace cycling through generation values.
+**Confirmed.** Use replaceable PNGs, limited camera tilt and finer terrain without changing route costs. The [faction overlay](exploration.md) is deferred until the simulation has borders.
 
-**Next task.** On seed 53, zoom into the forest near Bellford. Pick a hillside, compare routes and redirect halfway. Check for missed taps, buildings hidden behind ridges and stutter on tablet. Discuss scale and readability before expanding. The [merchant test](plan.md#proposed-merchant-route-experiment) is provisional.
+**Next task.** Swap a tree and tilt above the forest southwest of Bellford on seed 53. Check sprite placement, tapping behind a ridge and frame rate on tablet. Compare terrain detail 1 and 2 if needed.
 
-**Open and deferred.** Fixed camera angle, relief, terrain costs and expertise profiles are provisional. No other parties, tracking, stances or saves in this build. P1 remains a separate browser prototype with a single save. Its playtest threshold remains unverified.
+**Open.** Pitch limits, relief and expertise profiles remain provisional. The next experiment is undecided. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal.
 
 ## Audits
+
+**P2.2 milestone.** Reviewed changes since ca439dd against the design, project references, links, asset imports, P1 rebuild and automated tests. Headless checks covered 44,622 projected points at three pitches, 108 worlds, three viewport sizes and art overrides. Software previews used the mesh and sprite data. Physical touch, GPU output and tablet performance remain unverified.
 
 **P2.1 milestone.** Reviewed the changes since 7949e68 against the design, source dependencies, links, Godot import, P1 rebuild and automated tests. In Godot 4.8 headless, 14,874 projected points on seed 53 returned to the correct ground positions. All 108 sampled worlds passed the travel checks. Three logical screen sizes, mouse input, synthetic touch, changing terrain settings and mid-step redirection were checked. A software preview used the generated mesh and sprites. Live GPU output, Android performance and physical touch remain unverified.
 

@@ -4,6 +4,7 @@ const Gen = preload("res://world/generator.gd")
 const Settings = preload("res://world/settings.gd")
 const Journey = preload("res://world/journey.gd")
 const Region = preload("res://world/region.gd")
+const Pitch = preload("res://view/pitch.gd")
 const Landscape = preload("res://view/landscape.gd")
 var failures := 0
 var shifts := 0
@@ -127,16 +128,25 @@ func _reference_trip(w: Region) -> void:
 func _projection(map: Landscape) -> void:
 	var peak := 0.0
 	var count := 0
-	for z in map.dims.y - 1:
-		for x in map.dims.x - 1:
-			var p := Vector2(x + 0.37, z + 0.24)
-			peak = maxf(peak, map.elevation(p))
-			for offset in [Vector2.ZERO, Vector2(0.32, 0.41)]:
-				var sample: Vector2 = p + offset
-				check(map.pick(map.project(sample)).distance_to(sample) < 0.0001, "Terrain picking")
-				count += 1
+	var pitch := Pitch.new()
+	var coarse := Landscape.new(map.world, Landscape.Art.new(), 1)
+	var changed := false
+	for angle in [Pitch.MIN_ANGLE, Pitch.DEFAULT, Pitch.MAX_ANGLE]:
+		pitch.set_angle(angle)
+		for z in map.dims.y - 1:
+			for x in map.dims.x - 1:
+				var p := Vector2(x + 0.37, z + 0.24)
+				peak = maxf(peak, map.elevation(p))
+				changed = changed or absf(map.elevation(p) - coarse.elevation(p)) > 0.01
+				for offset in [Vector2.ZERO, Vector2(0.32, 0.41)]:
+					var sample: Vector2 = p + offset
+					var picked := pitch.pick(map, pitch.project(map, sample))
+					check(picked.distance_to(sample) < 0.00015, "Terrain picking at %d degrees" % angle)
+					count += 1
 	check(peak > 2.0 and map.elevation(Vector2.ZERO) == 0, "Raised terrain and sea")
-	check(map.mesh.surface_get_array_len(0) == (map.dims.x-1) * (map.dims.y-1) * 6, "Mesh coverage")
+	var base_count := (map.dims.x-1) * (map.dims.y-1) * 6
+	check(coarse.mesh.surface_get_array_len(0) == base_count, "Coarse fallback")
+	check(changed and map.mesh.surface_get_array_len(0) == base_count * 4, "Finer relief")
 	print(count, " subcell projection checks")
 
 func _open_land() -> void:

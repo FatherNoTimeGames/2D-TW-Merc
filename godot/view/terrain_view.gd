@@ -2,34 +2,35 @@ extends SubViewport
 
 const Landscape = preload("res://view/landscape.gd")
 const Region = preload("res://world/region.gd")
-const Atlas = preload("res://ui/atlas.gd")
+const Pitch = preload("res://view/pitch.gd")
 
 var camera := Camera3D.new()
 var landscape: Landscape
 var scenery: Node3D
 var traveler: Sprite3D
 var icons := {}
+var bases := {}
+var trees := {}
+var batches := {}
+var last_angle := -1
 
 func _ready() -> void:
 	own_world_3d = true
 	render_target_update_mode = UPDATE_DISABLED
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
-	camera.basis = Landscape.CAMERA
 	camera.environment = Environment.new()
 	camera.environment.background_mode = Environment.BG_COLOR
-	camera.environment.background_color = Atlas.OCEAN
 	add_child(camera)
 	camera.current = true
-	var art := Atlas.new()
-	for kind in ["fir", "oak", "house"]:
-		icons[kind] = ImageTexture.create_from_image(art.prop(kind))
-	icons.hero = ImageTexture.create_from_image(art.icon())
-	for color in Region.FLAGS:
-		icons[color] = ImageTexture.create_from_image(art.icon(color))
 
 func build(map: Landscape, preview: bool) -> void:
 	landscape = map
+	icons = map.icons
+	camera.environment.background_color = map.albedo.get_pixel(0, 0)
+	last_angle = -1
+	bases.clear()
+	batches.clear()
 	if scenery:
 		scenery.free()
 	scenery = Node3D.new()
@@ -48,7 +49,7 @@ func build(map: Landscape, preview: bool) -> void:
 				_sprite("house", site, 1.18)
 		_sprite(flag, anchor, 2.70 if town.capital else 2.12)
 	if not preview:
-		traveler = _sprite("hero", Vector2.ZERO, 2.0)
+		traveler = _sprite("traveler", Vector2.ZERO, 2.0)
 		traveler.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		traveler.no_depth_test = true
 		traveler.render_priority = 5
@@ -60,7 +61,8 @@ func _sprite(kind: String, at: Vector2, height: float) -> Sprite3D:
 	prop.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	prop.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	prop.pixel_size = height / prop.texture.get_height()
-	prop.position = landscape.surface(at) + Landscape.CAMERA.y * height * 0.5 + Landscape.CAMERA.z * 0.1
+	if kind != "traveler":
+		bases[prop] = landscape.surface(at)
 	prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	scenery.add_child(prop)
 	return prop
@@ -83,18 +85,18 @@ func tree_placements() -> Dictionary:
 				anchor.y = z + 0.30
 				height *= 0.65
 			var base := landscape.surface(anchor)
-			var origin := base + Landscape.CAMERA.y * height * 0.5 + Landscape.CAMERA.z * 0.05
-			groups[kind].append(Transform3D(Landscape.CAMERA.scaled_local(Vector3(height, height, 1)), origin))
+			groups[kind].append(Vector4(base.x, base.y, base.z, height))
 	return groups
 
 func _plant_trees() -> void:
 	# A batch per palette keeps thousands of cutouts cheap on tablets.
-	var groups := tree_placements()
-	for kind in groups:
+	trees = tree_placements()
+	for kind in trees:
 		var batch := MultiMesh.new()
 		batch.transform_format = MultiMesh.TRANSFORM_3D
 		var quad := QuadMesh.new()
-		quad.size = Vector2(0.68 if kind == "fir" else 0.93, 1.0)
+		var texture: Texture2D = icons[kind]
+		quad.size = Vector2(float(texture.get_width()) / texture.get_height(), 1.0)
 		var material := StandardMaterial3D.new()
 		material.albedo_texture = icons[kind]
 		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -103,24 +105,43 @@ func _plant_trees() -> void:
 		material.cull_mode = BaseMaterial3D.CULL_DISABLED
 		quad.material = material
 		batch.mesh = quad
-		batch.instance_count = groups[kind].size()
-		for i in batch.instance_count:
-			batch.set_instance_transform(i, groups[kind][i])
+		batch.instance_count = trees[kind].size()
+		batches[kind] = batch
 		var forest := MultiMeshInstance3D.new()
 		forest.multimesh = batch
 		forest.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		scenery.add_child(forest)
 
-func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2) -> void:
+# Reorient from fixed ground anchors only when pitch changes. This keeps
+# the tree batches intact and avoids repeated region generation during drag.
+func _orient(pitch: Pitch) -> void:
+	last_angle = pitch.degrees
+	camera.basis = pitch.basis
+	var up := pitch.basis.y
+	var front := pitch.basis.z
+	for prop in bases:
+		var height: float = prop.pixel_size * prop.texture.get_height()
+		prop.position = bases[prop] + up * height * 0.5 + front * 0.1
+	for kind in trees:
+		var batch: MultiMesh = batches[kind]
+		for i in batch.instance_count:
+			var tree: Vector4 = trees[kind][i]
+			var origin := Vector3(tree.x, tree.y, tree.z) + up * tree.w * 0.5 + front * 0.05
+			var axes := pitch.basis.scaled_local(Vector3(tree.w, tree.w, 1))
+			batch.set_instance_transform(i, Transform3D(axes, origin))
+
+func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2, pitch: Pitch) -> void:
 	if pixels <= 0:
 		return
 	var dimensions := Vector2i(bounds.round()).max(Vector2i(2, 2))
 	if size != dimensions:
 		size = dimensions
+	if last_angle != pitch.degrees:
+		_orient(pitch)
 	camera.size = bounds.y / pixels
-	camera.position = Vector3(center.x, 0, center.y / Landscape.RISE) + Landscape.CAMERA.z * 180.0
+	camera.position = Vector3(center.x, 0, center.y / pitch.rise) + pitch.basis.z * 180.0
 	if is_instance_valid(traveler):
 		var height := clampf(pixels * 1.6, 28, 56) / pixels
 		traveler.pixel_size = height / traveler.texture.get_height()
-		traveler.position = landscape.surface(hero) + Landscape.CAMERA.y * height * 0.5
+		traveler.position = landscape.surface(hero) + pitch.basis.y * height * 0.5
 	render_target_update_mode = UPDATE_ONCE

@@ -6,6 +6,7 @@ const Region = preload("res://world/region.gd")
 const Journey = preload("res://world/journey.gd")
 const Landscape = preload("res://view/landscape.gd")
 const TerrainView = preload("res://view/terrain_view.gd")
+const Pitch = preload("res://view/pitch.gd")
 const GOLD := Color("ffcc5c")
 const DARK := Color("14272c")
 const CREAM := Color("fff2c6")
@@ -15,6 +16,7 @@ var journey: Journey
 var active := false
 var landscape: Landscape
 var scene := TerrainView.new()
+var pitch := Pitch.new()
 var center: Vector2
 var zoom := 1.0
 var pointers := {}
@@ -45,20 +47,32 @@ func fit() -> void:
 	center = _middle()
 	queue_redraw()
 
+func tilt(degrees: int) -> void:
+	if not landscape:
+		pitch.set_angle(degrees)
+		return
+	var anchor := pitch.pick(landscape, center)
+	pitch.set_angle(degrees)
+	center = pitch.project(landscape, anchor)
+	if follow:
+		locate()
+	else:
+		_clamp_camera()
+
 func locate() -> void:
 	follow = true
-	center = landscape.project(journey.position())
+	center = pitch.project(landscape, journey.position())
 	_clamp_camera()
 
 func _middle() -> Vector2:
-	return (Vector2(region.bounds.size) - Vector2.ONE) * Vector2(0.5, Landscape.RISE * 0.5)
+	return (Vector2(region.bounds.size) - Vector2.ONE) * Vector2(0.5, pitch.rise * 0.5)
 
 func scale_per_tile() -> float:
 	var ratio := size / (_middle() * 2 + Vector2(3, 5))
 	return minf(ratio.x, ratio.y) * zoom
 
 func screen(point: Vector2) -> Vector2:
-	return size * 0.5 + (landscape.project(point) - center) * scale_per_tile()
+	return size * 0.5 + (pitch.project(landscape, point) - center) * scale_per_tile()
 
 func _clamp_camera() -> void:
 	if region == null or size.x <= 0 or size.y <= 0:
@@ -84,7 +98,7 @@ func _tap(at: Vector2) -> void:
 		selected.emit()
 		queue_redraw()
 	elif active:
-		picked.emit(landscape.pick((at - size * 0.5) / scale_per_tile() + center))
+		picked.emit(pitch.pick(landscape, (at - size * 0.5) / scale_per_tile() + center))
 
 func _contact(index: int, at: Vector2, pressed: bool, canceled: bool) -> void:
 	if pressed:
@@ -183,7 +197,7 @@ func _draw() -> void:
 	if not landscape or size.x < 2 or size.y < 2:
 		return
 	var point := Vector2.ZERO if preview else journey.position()
-	scene.frame(size, center, scale_per_tile(), point)
+	scene.frame(size, center, scale_per_tile(), point, pitch)
 	draw_texture_rect(scene.get_texture(), Rect2(Vector2.ZERO, size), false)
 	if not preview:
 		_route()

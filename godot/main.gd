@@ -6,11 +6,20 @@ const Setup = preload("res://ui/setup.gd")
 const Journey = preload("res://world/journey.gd")
 const Region = preload("res://world/region.gd")
 const Rules = preload("res://world/travel_rules.gd")
+const Art = preload("res://view/map_art.gd")
 const SPEEDS := [1, 2, 4]
 
 @export_group("Camera")
 ## Start near the traveler. Fit still reveals the whole region.
 @export_range(1.0, 4.0, 0.1) var starting_zoom := 2.2
+
+@export_range(45, 70, 1) var starting_tilt := 52
+
+@export_group("Landscape")
+## Two adds smaller ridges. Use one on slower devices.
+@export_range(1, 2) var terrain_detail := 2
+## Blank slots use the matching file under res://art/.
+@export var map_art: Art = Art.new()
 
 @export_group("Travel")
 ## Campaign minutes for one straight tile of road.
@@ -29,6 +38,8 @@ var clock: Label
 var title: Label
 var detail: Label
 var routing: Button
+var tilt_slider: HSlider
+var tilt_value: Label
 var profile: Button
 var speed: Button
 var travel: Button
@@ -43,6 +54,8 @@ func _ready() -> void:
 	_build_hud()
 	campaign.hide()
 	setup = Setup.new()
+	setup.art = map_art if map_art else Art.new()
+	setup.detail = terrain_detail
 	add_child(setup)
 	setup.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	setup.started.connect(_begin)
@@ -60,7 +73,17 @@ func _build_hud() -> void:
 	Ui.button(tools, "−", func(): chart.magnify(1.0 / 1.35, chart.size / 2))
 	Ui.button(tools, "Fit", chart.fit)
 	Ui.button(tools, "Find", chart.locate)
-	Ui.label(bar, "Solid roads  /  Dotted trails", 16, Ui.MUTED)
+	tilt_value = Ui.label(bar, "", 16, Ui.MUTED)
+	tilt_value.custom_minimum_size.x = 67
+	tilt_slider = HSlider.new()
+	tilt_slider.min_value = Chart.Pitch.MIN_ANGLE
+	tilt_slider.max_value = Chart.Pitch.MAX_ANGLE
+	tilt_slider.step = 1
+	tilt_slider.custom_minimum_size = Vector2(124, 50)
+	tilt_slider.value = starting_tilt
+	tilt_slider.value_changed.connect(_tilt)
+	bar.add_child(tilt_slider)
+	_tilt(tilt_slider.value)
 	clock = Ui.label(bar, "")
 	clock.custom_minimum_size.x = 145
 	Ui.button(bar, "New world", _open_setup)
@@ -90,11 +113,15 @@ func _build_hud() -> void:
 	travel.custom_minimum_size.x = 137
 	travel.size_flags_vertical = SIZE_SHRINK_END
 
+func _tilt(angle: float) -> void:
+	tilt_value.text = "Tilt %d°" % roundi(angle)
+	chart.tilt(roundi(angle))
+
 func _begin(world: Region, landscape: Chart.Landscape) -> void:
 	trip = Journey.new(world, minutes_per_tile, terrain_costs)
 	chart.display(world, landscape, trip)
 	chart.zoom = starting_zoom
-	chart.center = landscape.project(trip.position())
+	chart.center = chart.pitch.project(landscape, trip.position())
 	seed_label.text = "   /   Seed %d" % world.settings.world_seed
 	speed_id = 0
 	arrived = false
@@ -193,7 +220,7 @@ func _update_hud() -> void:
 		detail.text = "Tap the ring at your feet to select. Find centers the map."
 	elif trip.steps.is_empty():
 		title.text = ("Arrived at " if arrived else "") + _place(trip.cell)
-		detail.text = "Tap the ground to plan a route. Drag to pan. Pinch to zoom."
+		detail.text = "Tap the ground to plan. Solid roads  /  dotted trails."
 	else:
 		var ground: String
 		if trip.moving:
