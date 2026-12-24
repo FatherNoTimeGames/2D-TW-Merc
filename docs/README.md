@@ -11,6 +11,6 @@
 - [Generated factions and rosters](factions.md)
 - [Worlds, characters and succession](worlds.md)
 - [Character traits and autonomy](characters.md)
-- [Campaign map, orders and route choice](map.md)
+- [Map orders and automatic departure](map.md#map-orders) and [route choice](map.md#route-choice)
 - [Settlement and company controls](campaign.md#settlement-and-company-controls)
 - [Hero, regiments and inventory](campaign.md#company-management) and [visual demo](plan.md#company-demonstration)

@@ -2,9 +2,9 @@
 
 **Current phase · Stage 5, planning.** Tanner chose a [staged selective rebuild](plan.md#selective-rebuild). The latest playable map is still P2.4. No implementation has been approved.
 
-**Next discussion.** Decide [how a company leaves town](map.md#map-orders) and confirm the [first playable trip](plan.md#first-playable-proposal) before implementation. Keep the [release target](campaign.md#release-direction) revisable.
+**Next discussion.** Confirm the [first playable trip](plan.md#first-playable-proposal) before implementation. Keep the [release target](campaign.md#release-direction) revisable.
 
-**Recent decisions.** [The hero disappears inside a settlement](map.md#map-orders). [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
+**Recent decisions.** [One selection starts or redirects travel](map.md#map-orders), including automatic departure from town. The hero disappears during visits. [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
 
 ## What exists
 
@@ -40,6 +40,6 @@
 
 **P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
 
-The last full audit was 3e9ac97 (P2.4). Through the settlement controls decision, three documentation commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
+The last full audit was 3e9ac97 (P2.4). Through the automatic departure decision, four documentation commits follow that baseline. Use the latest commit headed `Audit:` as the baseline. Run `git log -1 --format=%h --grep='^Audit:'` for its ID and `git rev-list --count "$(git log -1 --format=%H --grep='^Audit:')..HEAD"` for the count. Repeat at 20 commits or the next milestone.
 
 P1 audit at 8ae99b9 checked the design against the browser build, internal links, source dependencies, reproducible HTML and Git integrity. Chromium touch emulation covered seed 53, reserving, marching, fighting, save/load, purchases and history. Width checks passed at 390, 800, 900 and 1280 px. No physical tablet test yet. Across 200 seeded runs of 80 turns, 1,240 of 4,114 reserved travel steps ended in cancellation using the first eligible offer. This measures exposure per step, not player satisfaction or cancellation per job.

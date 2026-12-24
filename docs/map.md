@@ -2,17 +2,21 @@
 
 ## Map orders
 
-**Confirmed movement.** Choose any reachable point. The company travels continuously over a hidden grid under the [campaign clock](campaign.md#travel-and-livelihoods). Preserve precise off-road destinations for detours and evasion.
+**Confirmed single selection.** A single click or tap performs the target's default action. Activating a focused target with a keyboard or controller does the same. Choosing a valid destination starts travel or redirects the company from its current position, even from inside town. The player never needs to press Leave or Travel to confirm a map order.
 
-**Confirmed settlement order.** Selecting a settlement sends the company there in one order. When the company reaches its chosen settlement, it enters, time pauses and the [settlement menu](campaign.md#settlement-and-company-controls) opens automatically. A route through a different town never triggers entry there. Canceling an order also cancels its arrival action.
+| Selected target | Action |
+| --- | --- |
+| Reachable ground, road or trail | Travel continuously over the hidden grid to that exact point, including off-road. Stop there without entering any settlement along the way. |
+| Settlement from outside its gates | If reachable, travel there. On arrival, enter, pause the [campaign clock](campaign.md#travel-and-livelihoods), hide the hero and open the [settlement menu](campaign.md#settlement-and-company-controls) once. Only the chosen settlement triggers entry. |
+| Current settlement while inside | Reopen its menu. Closing it or inspecting the company leaves the hero in town. |
+| Visible hero | Open the same Character panel as the [interface button](campaign.md#settlement-and-company-controls). Inspecting the hero never issues a move. |
+| Unreachable destination | Keep the current trip or stay in place. Give feedback without sending the company away. |
 
-**Confirmed inside a settlement.** Hide the hero on the map until departure. Remove the selection ring and the hero's map target so the town can be selected without competition. Selecting the occupied settlement reopens its menu immediately. Closing the menu or inspecting the company leaves the hero in town. On departure, restore the visible hero and map selection.
+**Confirmed automatic departure.** Check that the new destination is reachable before leaving. While inside, hide the hero's selection ring and disable the hero's map target. Once the order is accepted, close the town menu, remove local controls, restore the visible, selectable hero and resume travel. Canceling or replacing a trip clears the old arrival action.
 
-**Confirmed hero selection.** Outside a settlement, selecting the hero opens the same Character panel as the [interface button](campaign.md#settlement-and-company-controls). Inspecting the hero must never issue a move.
+**Input safeguards.** A single input can trigger only one action. A button press must never reach the map beneath it. Panning, zooming, tilting, moving focus and hovering never issue orders.
 
-**Proposed targeting.** The visible main building and name select the same settlement. Keep adjacent ground selectable without an invisible attraction radius. Give controller focus, pointer hover and touch feedback the same target name. Treat panning and pinching as camera actions only.
-
-**Open departure choice.** Should a valid new travel order take the company out of town directly, or should the player choose Leave first? Direct departure saves an extra action on every trip. An explicit exit reduces accidental departures. In either case, inspecting a route, moving the camera or choosing an unreachable point should leave the company in town.
+**Proposed targeting.** The visible main building and name select the same settlement. Keep adjacent ground selectable without an invisible attraction radius. Give controller focus, pointer hover and touch feedback the same target name.
 
 ## Route choice
 

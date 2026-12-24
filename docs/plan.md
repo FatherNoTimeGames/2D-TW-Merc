@@ -10,7 +10,7 @@
 
 **One question.** Can a player travel to the intended town, inspect the company and return to local actions without losing track of where the hero is or issuing an unintended order?
 
-**Smallest trip.** Start just outside Bellford on seed 53. Select the visible hero to inspect terrain affinity. Choose Hawkford by name or building. Watch the route and estimated arrival. Once inside, close the town menu, inspect the company through the [campaign controls](campaign.md#settlement-and-company-controls), then reopen Hawkford from the map and from the interface. Depart for another destination.
+**Smallest trip.** Start just outside Bellford on seed 53. Select the visible hero to inspect terrain affinity. Select Hawkford's name or building with a single action. Watch the route and estimated arrival. Once inside, close the town menu, inspect the company through the [campaign controls](campaign.md#settlement-and-company-controls), then reopen Hawkford from the map and from the interface. With the town menu open, select a visible patch of reachable ground outside town and watch the hero depart.
 
 | Stage | Proposed work |
 | --- | --- |
@@ -29,8 +29,8 @@
 
 - Outside town, selecting the hero or the Character button opens the same panel without issuing an order. Reach Hawkford without coaching, using its name on one trip and its building on another.
 - Arrival opens the correct town menu once and pauses time. The hero, ring and selectable hero target disappear. Close the menu, inspect all three company panels and return to town actions using either the settlement or the interface. Verify that browsing preserves location, time and resources.
-- Check controller focus after each transition. A hidden hero must never capture input or focus. Departure restores the hero and removes the local controls while keeping company access available.
-- On a repeat trip, redirect into open ground, then cancel. No abandoned destination opens a menu. Pan, zoom and tilt without issuing orders. Paused time stays fixed.
+- In Hawkford, pan, zoom and select an unreachable point. Verify that the hero stays inside and the clock stays paused. Select open ground once. The hero reappears and starts moving to that point, local controls disappear and company controls stay available. Repeat with another town as the destination. Check controller focus after each transition. A hidden hero must never capture input or focus.
+- On the way to Hawkford, select an unreachable point and check that the route holds. Redirect to open ground with one selection, then cancel. No abandoned destination opens a menu. Check that a gesture or a press on a menu button never doubles as a map order. Paused time stays fixed.
 - Compare a short crossing with a long journey and repeat with a different affinity. Check against routes with independently known travel times. The player can explain the choice and arrival matches the estimate to the displayed minute under unchanged conditions.
 - Complete setup through departure with each [input method](campaign.md#platform-and-controls). Check Deck at 1280 × 800, desktop at 1920 × 1080 and an ultrawide aspect, and a 4:3 tablet layout. Check legibility, target overlap, scaling, focus recovery and frame pacing in motion. Record simulated coverage separately from physical device results.
 
