@@ -2,7 +2,7 @@
 
 **Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next design question.** Decide whether [nearby companies](combat.md#nearby-companies) can deploy together at the start. Companies travel independently. Mid-battle arrivals are deferred and morale support is a proposal.
+**Next design question.** P4 provisionally tests one company per side. Decide which [nearby allies](combat.md#nearby-companies) could support an independent mercenary. Morale, rewards and passive effects remain proposals.
 
 **Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 

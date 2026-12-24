@@ -26,11 +26,13 @@
 
 **Confirmed direction.** Companies march independently on the campaign map. A kingdom can coordinate several companies without merging them into one traveling army. [Military employment](campaign.md#military-service) leaves the player in command of their own company.
 
+**Provisional P4 test.** Deploy one company per side. This keeps the battle focused on the company the player commands. Revisit deployment after testing whether an independent company can compete with a kingdom whose commanders travel together.
+
 **Deferred.** No reinforcements enter after battle begins. This keeps the forces fixed during the engagement and avoids having to manage arrivals.
 
 **Proposed.** Test a small morale bonus for nearby friendly support. Assess support once at battle start. If tested, compare the same supporting strength in one company and split across several. Dividing a force should give no extra advantage.
 
-**Open.** Does each side deploy a single company, or can several companies deploy together at the start? A company already fighting should never count twice as off-field support.
+**Open.** Which nearby allied commanders count as support for an independent mercenary? Compare the same battle alone and alongside an ally. Possible balancing tools include post-battle rewards and racial or faction passives. Leave these out of the initial formation test.
 
 ## Formation and contact
 
