@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Region = preload("res://world/region.gd")
+const Biomes = preload("res://world/biomes.gd")
 const Settings = preload("res://world/settings.gd")
 const CARDINALS := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 const ROOTS := ["Amber", "Vale", "Red", "Skell", "Ash", "Bell", "Rook", "Deep", "Heath", "Grey", "Mist", "High", "Stone", "Rime", "Hawk", "Wolf", "Bright", "Fox"]
@@ -22,6 +23,8 @@ func generate(options: Settings) -> Region:
 	_draw_rivers()
 	if not _settle():
 		return null
+	# Keep town names and sites stable as surface settings change.
+	Biomes.new().shape(region, land)
 	_connect()
 	return region
 
@@ -160,6 +163,13 @@ func _settle() -> bool:
 		region.towns.append({"pos": site, "title": title, "realm": i if capital else owner, "capital": capital, "people": people})
 	return true
 
+# Construction difficulty is separate from travel time on a finished road.
+const BUILD_COST := {
+	Region.PLAIN: 1.0, Region.FOREST: 3.8, Region.MOUNTAIN: 8.0, Region.RIVER: 9.0,
+	Region.HILL: 1.9, Region.PASS: 1.2, Region.MARSH: 5.5, Region.SWAMP: 7.5,
+	Region.DESERT: 1.5, Region.BADLANDS: 4.5
+}
+
 func _connect() -> void:
 	var roads := region.grid()
 	var trails := region.grid()
@@ -169,7 +179,9 @@ func _connect() -> void:
 			var q: Vector2i = p + step
 			if region.ground(q) != Region.SEA:
 				slope = maxf(slope, absf(region.height[region.index(p)] - region.height[region.index(q)]))
-		var cost: float = [0.0, 1.0, 3.8, 8.0, 9.0][region.ground(p)]
+		var cost: float = BUILD_COST[region.ground(p)]
+		if region.ground(p) == Region.PASS:
+			slope *= 0.25
 		roads.set_point_weight_scale(p, cost + slope * 7.0)
 		trails.set_point_weight_scale(p, 1.0 + rng.randf() * 0.45 + cost * 0.035)
 

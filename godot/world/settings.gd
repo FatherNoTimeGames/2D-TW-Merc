@@ -1,6 +1,6 @@
 extends RefCounted
 
-const VERSION := 1
+const VERSION := 2
 const SIZES := [Vector2i(92, 56), Vector2i(112, 68), Vector2i(136, 82)]
 const PEOPLES := ["Human", "Dwarf", "Elf", "Orc", "Goblin", "Ratfolk"]
 const MAX_REALMS := 6
@@ -11,6 +11,8 @@ var size_id := 1
 var realms := 3
 var mountains := 1.0
 var forest := 1.0
+var wetlands := 1.0
+var drylands := 1.0
 var eligible := PEOPLES.duplicate()
 
 func problem() -> String:
@@ -20,6 +22,7 @@ func problem() -> String:
 		return "Choose a map size and 2–6 starting realms."
 	if eligible.is_empty():
 		return "Allow at least one people for the starting realms."
-	if mountains < 0 or mountains > 2 or forest < 0 or forest > 2:
-		return "Choose terrain coverage."
+	for level in [mountains, forest, wetlands, drylands]:
+		if level < 0 or level > 2:
+			return "Choose terrain coverage."
 	return ""

@@ -59,7 +59,7 @@ func _build_mesh() -> ArrayMesh:
 				var normal := (vertices[face[2]] - a).cross(vertices[face[1]] - a).normalized()
 				var lit := smoothstep(-0.75, 0.88, normal.dot(sun))
 				var tint := Color("596780").lerp(Color("fff9d9"), lit)
-				if normal.y > 0.9999:
+				if a.y == 0 and normal.y > 0.9999:
 					tint = Color.WHITE
 				st.set_color(tint)
 				for idx in face:

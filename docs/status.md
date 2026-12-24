@@ -1,14 +1,16 @@
 # Status
 
-**Current milestone.** [P2.3 mountain and river visuals](exploration.md) is ready for a tablet check. [Run instructions](../README.md) · [Art guide](../godot/art/README.md) · [P1 campaign](plan.md)
+**Current milestone.** [P2.4 ranges and biomes](exploration.md) is ready for a tablet check. [Run instructions](../README.md) · [Art guide](../godot/art/README.md) · [P1 campaign](plan.md)
 
-**Confirmed.** Vary mountain silhouettes and make river sources easier to read. Keep replaceable PNGs, camera tilt and travel rules. The [faction overlay](exploration.md) is deferred until the simulation has borders.
+**Confirmed.** Extend the landscape with more biomes, connected ranges, passes, erosion and waterfalls. Keep replaceable PNGs and universal road speed. The [faction overlay](exploration.md) is deferred until the simulation has borders.
 
-**Next task.** Compare the peak and spring south of Bellford on seed 53 at both tilt limits. Check a second seed for repeated shapes. On tablet, check frame rate and follow a trip along a riverbank to see if the trail markings line up closely enough.
+**Next task.** Try [the two seed 53 trips](exploration.md#p24--ranges-and-biomes) and compare with seed 199. Can you spot the pass and predict a shortcut before planning? Check generation latency, frame rate and trail visibility on tablet.
 
-**Open.** Pitch limits, relief and expertise profiles remain provisional. The next experiment is undecided. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal.
+**Open.** Biome coverage, travel costs, pitch limits and expertise profiles remain provisional. The next experiment is undecided. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal.
 
 ## Audits
+
+**P2.4 milestone.** Reviewed changes since 194a510 against the design, links, imports, dependencies and P1 rebuild. Godot 4.8 headless tests cover both climate sliders, expertise and road costs, 108 regions, 54 river courses at two detail levels, 44,622 projected points and three screen sizes. Reviewed software previews on seeds 53 and 199. Physical controls, live GPU rendering and Android performance remain unverified.
 
 **P2.3 milestone.** Reviewed the changes since ec3e573 against the design, project references, links, art imports and P1 rebuild. Godot 4.8 headless checks cover 54 river courses at both detail levels, 108 generated worlds, camera projection, input, travel and art overrides. Compared software views of seed 53 and inspected a second region. Live GPU output, physical touch and Android performance remain unverified.
 

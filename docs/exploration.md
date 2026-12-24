@@ -1,4 +1,4 @@
-# P2.3 · Exploring a generated world
+# P2.4 · Exploring a generated world
 
 **Confirmed milestone.** Build a separate Godot 4.8 project. Keep [P1](../README.md#play-p1) available to test the mercenary loop. P2 isolates [geography and movement](map.md) so we can evaluate the map before attaching a simulation.
 
@@ -34,27 +34,52 @@
 
 **Provisional test.** Pick a point in a forest, then an unmarked point in the mountains. Can you reach both exact spots without using a settlement, see the slowdown and redirect partway without snapping? Compare a terrain-aware route with a straight crossing. Change settings from the generation screen and check the preview before starting over. Test this before revisiting patrols or stances.
 
+## P2.4 · Ranges and biomes
+
+**Confirmed direction.** Extend terrain variety and refine the heightmap together. Build the ridges and drainage first so the same high ground can shape a pass, a river valley and a dry basin. Retain the seed 53 landmarks as a comparison. Keep the underground layer and impassable hazards deferred.
+
+**Provisional test.** Can a player spot a low way through the mountains and a slow stretch of wet or dry ground before asking for a route? Try one short crossing and one detour on two seeds. Expand if the landmarks are distinct at travel zoom, the time differences make sense and the tablet stays responsive.
+
+**Implemented in generator 2.** Retain the coastline, river courses and settlement sites before connecting nearby peaks with curved ridges. Low saddles in sufficiently long ridges become passes. A seeded rainfall field favors wetlands near water and dries out behind ridges to the east. Reserve town sites as open ground. Survey roads and trails after assigning the biomes, so a swamp can move a road while the towns stay put. Regenerating a P2.3 seed can change routes and travel times.
+
+**Controls.** Wetlands and Drylands each run from 0 (off) through 4 (default) to 8. These change the area suited to each group. Local terrain determines which variants appear. Mountains influences ridge formation and Forest cover helps determine whether a wet area is wooded.
+
+**Provisional balance.** These are multipliers on the minutes to cover one unit of road distance. The expertise button lets us test affinities before assigning them to characters. All profiles cross every road at 1× time. On familiar ground the current test uses 1.25× across country and 1.05× on trails. Other trails cost 1.75×. Edit Terrain Costs on Expedition to tune these values.
+
+| New terrain | Ordinary time | Expertise |
+| --- | ---: | --- |
+| Hills and foothills | 2.10× | Highland |
+| Mountain pass | 1.85× | Highland |
+| Open marsh | 3.60× | Wetland |
+| Wooded swamp | 4.60× | Wetland |
+| Desert | 2.50× | Dryland |
+| Badlands | 3.25× | Dryland |
+
+**Visual detail.** One downhill runoff pass cuts gullies into the mesh. It runs during generation. Dunes, rock bands and pools are visual cues. Static whitewater marks steep drops in the riverbed. Waterfalls have no separate travel penalty. Mesh detail and camera tilt cannot change a route.
+
+**Seed 53 trials.** From Bellford, plan to Hawkford in the northwest to see a road through the pass. Plan to Valewick in the southeast to compare a Wetland shortcut with Dryland travel. The two profiles take about 5 h 05 min and 5 h 34 min respectively to the town center. On 199, raise Mountains to 8 and inspect the eastern wetland against the high ground.
+
 ## Playtest notes
 
-**Implemented.** [Run the map](../README.md#explore-p23). Generator version 1 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
+**Implemented.** [Run the map](../README.md#explore-p24). Generator version 2 keeps the seed and configuration in the current region. Three sizes range from 92 × 56 to 136 × 82 travel cells. A dropdown selects the region size. Sliders set realm count and terrain intensity. Mountain and forest settings 1, 5 and 9 match the previous Low, Medium and High. Intermediate levels interpolate the generation thresholds. Two to six starting realms draw from the eligible races. Several realms can share a race. Colors indicate starting affiliation only. The same seed and settings reproduce the region on the tested Godot build.
 
 **Provisional.** Keep one connected mainland. Mountain runoff follows low-cost routes to shore. Rivers can be forded slowly or crossed by road at full speed. Towns favor open ground. Roads penalize slope, mountains, water and long forest crossings. Dotted trails weight directness more heavily. All land is traversable. No boats or hidden trail knowledge in this test.
 
 **Implemented movement.** Pick a point on the actual surface. Town icons and labels no longer capture adjacent taps. The position is continuous, including when changing direction during a step. Auto uses a weighted A* corridor and skips grid centers where an unobstructed straight segment costs no extra time. It is a heuristic. Straight takes the direct line when it stays on land. Each new destination starts on Auto. Compare both before moving.
 
-Both modes charge for the distance inside each terrain cell. A road costs six campaign minutes per cell at the default settings. The speed readout is relative to road speed. A new destination or expertise change pauses travel. The clock starts at 08:00 and stops at arrival. Switchable Lowland, Woodland and Highland profiles remain placeholders for testing expertise.
+Both modes charge for the distance inside each terrain cell. A road costs six campaign minutes per cell at the default settings. The speed readout is relative to road speed. A new destination or expertise change pauses travel. The clock starts at 08:00 and stops at arrival. Lowland covers plains and Woodland covers forest. Highland also covers mountains.
 
 | Seed 53 defaults, Bellford to Stonewatch center | Road share | Trip | Arrival |
 | --- | --- | --- | --- |
-| Lowland, Auto | 32% | 5 h 39 min | 13:39 |
-| Lowland, Straight | 23% | 6 h 12 min | 14:12 |
-| Woodland, Auto | 68% | 4 h 44 min | 12:44 |
+| Lowland, Auto | 74% | 5 h 00 min | 13:00 |
+| Lowland, Straight | 26% | 6 h 34 min | 14:34 |
+| Woodland, Auto | 73% | 4 h 37 min | 12:37 |
 
-Times vary with the exact point tapped. Woodland expertise makes a forest crossing cheap enough to join the southern road earlier. Repeat away from towns before deciding whether to expand.
+Times vary with the exact point tapped. Woodland expertise saves time in the forest on the way to the southern road. Repeat away from towns before deciding whether to expand.
 
 ## Code guide
 
-- [Settings](../godot/world/settings.gd), [generator](../godot/world/generator.gd) and [region](../godot/world/region.gd) remain independent of presentation. [Travel costs](../godot/world/travel_rules.gd) are editable on Expedition. [Terrain path](../godot/world/terrain_path.gd) measures individual crossings. [Journey](../godot/world/journey.gd) owns position, ETA and clock.
-- [Landforms](../godot/view/landforms.gd) shapes the relief. [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, two batches of tree cutouts, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) paints the ground using the art tiles. [Waterways](../godot/ui/waterways.gd) draws springs and channels and positions trail markings. Terrain shading is baked. [Pitch](../godot/view/pitch.gd) handles the camera angle. [Map art](../godot/view/map_art.gd) resolves the source PNGs and overrides.
+- [Settings](../godot/world/settings.gd), [generator](../godot/world/generator.gd), [ridges and biomes](../godot/world/biomes.gd) and [region](../godot/world/region.gd) remain independent of presentation. [Travel costs](../godot/world/travel_rules.gd) are editable on Expedition. [Terrain path](../godot/world/terrain_path.gd) measures individual crossings. [Journey](../godot/world/journey.gd) owns position, ETA and clock.
+- [Landforms](../godot/view/landforms.gd) shapes the relief. [Landscape](../godot/view/landscape.gd) builds a shaded triangle mesh and maps taps back onto it. [Terrain view](../godot/view/terrain_view.gd) renders the camera, batched vegetation, town sprites and traveler. [Atlas](../godot/ui/atlas.gd) paints the ground using the art tiles. [Waterways](../godot/ui/waterways.gd) draws springs and channels and positions trail markings. Terrain shading is baked. [Pitch](../godot/view/pitch.gd) handles the camera angle. [Map art](../godot/view/map_art.gd) resolves the source PNGs and overrides.
 - [Setup](../godot/ui/setup.gd) previews the region. [Chart](../godot/ui/chart.gd) handles map input and overlays. [Main](../godot/main.gd) connects them.
-- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback. [Art checks](../godot/tests/art.gd) exercise transparent sprites, texture replacement, tree proportions and recoloring. [Landform checks](../godot/tests/landforms.gd) cover relief, river gradients, slopes and the spring on seed 53.
+- [World checks](../godot/tests/world.gd) cover seed replay, mesh projection, continuous movement, sea barriers, surface costs, generated roads and timing. [Screen checks](../godot/tests/screen.gd) exercise controls, camera projection, layout and playback. [Art checks](../godot/tests/art.gd) exercise transparent sprites, texture replacement, tree proportions and recoloring. [Landform checks](../godot/tests/landforms.gd) cover relief, road grades, river gradients, slopes, waterfalls and the spring on seed 53.

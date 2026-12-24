@@ -46,7 +46,7 @@ func run() -> void:
 	check(form.sizes.item_count == 3, "Size dropdown")
 	form.sizes.select(2)
 	form.sizes.item_selected.emit(2)
-	for slider in [form.realms, form.mountains, form.forest]:
+	for slider in [form.realms, form.mountains, form.forest, form.wetlands, form.drylands]:
 		var rect: Rect2 = slider.get_global_rect()
 		click(rect.end - Vector2(9, rect.size.y / 2))
 		check(slider.value == slider.max_value, "Slider pointer and readout")
@@ -55,6 +55,9 @@ func run() -> void:
 	form.regenerate()
 	var settings = form.preview.region.settings
 	check(settings.size_id == 2 and settings.forest == 2 and settings.mountains == 2 and settings.realms == 6, "Preview settings")
+	check(settings.wetlands == 2 and settings.drylands == 2, "Preview biome settings")
+	form.wetlands.value = 4
+	form.drylands.value = 4
 	form.sizes.select(1)
 	form.realms.value = 3
 	form.mountains.value = 5
@@ -132,25 +135,25 @@ func run() -> void:
 	check(chart.active, "Select with touch")
 	touch(target, true)
 	touch(target, false)
-	check(roundi(trip.remaining) == 339 and "13:39" in page.detail.text, "Plan trip")
+	check(roundi(trip.remaining) == 300 and "13:00" in page.detail.text, "Plan trip")
 	click(page.routing.get_global_rect().get_center())
-	check(trip.straight and roundi(trip.remaining) == 372, "Straight crossing")
+	check(trip.straight and roundi(trip.remaining) == 394, "Straight crossing")
 	click(page.routing.get_global_rect().get_center())
-	check(not trip.straight and roundi(trip.remaining) == 339, "Restore Auto")
+	check(not trip.straight and roundi(trip.remaining) == 300, "Restore Auto")
 	click(page.profile.get_global_rect().get_center())
-	check(roundi(trip.remaining) == 284 and "12:44" in page.detail.text, "Change expertise")
+	check(roundi(trip.remaining) == 277 and "12:37" in page.detail.text, "Change expertise")
 	var center: Vector2 = chart.get_global_rect().get_center()
 	touch(center, true)
 	touch(center + Vector2(50, 0), true, 1)
 	drag(center + Vector2(115, 0), 1)
 	touch(center, false)
 	touch(center + Vector2(115, 0), false, 1)
-	check(chart.zoom > 2 and roundi(trip.remaining) == 284, "Pinch without ordering")
+	check(chart.zoom > 2 and roundi(trip.remaining) == 277, "Pinch without ordering")
 	var old_center: Vector2 = chart.center
 	touch(center, true)
 	drag(center + Vector2(100, 50))
 	touch(center + Vector2(100, 50), false)
-	check(chart.center != old_center and roundi(trip.remaining) == 284, "Pan without ordering")
+	check(chart.center != old_center and roundi(trip.remaining) == 277, "Pan without ordering")
 	var focus: Vector2 = chart.pitch.pick(chart.landscape, chart.center)
 	var time: float = trip.remaining
 	page.tilt_slider.value = 59
@@ -169,6 +172,6 @@ func run() -> void:
 	page._process(1.0)
 	check(trip.elapsed == 72, "Resume 2x")
 	page._process(20)
-	check(page.clock.text == "Day 1   12:44" and page.travel.disabled and "Stonewatch" in page.title.text, "Arrive on time")
+	check(page.clock.text == "Day 1   12:37" and page.travel.disabled and "Stonewatch" in page.title.text, "Arrive on time")
 	print("Screen, mouse, touch and clock checks • %d failures" % failures)
 	quit(int(failures > 0))

@@ -22,14 +22,23 @@ func build(region: Region, divisions: int) -> PackedFloat32Array:
 	noise.frequency = 0.54
 	rng.seed = world.settings.world_seed + 313
 	surface.resize(dims.x * dims.y)
-	var peaks := _base()
-	_ranges(peaks)
+	_base()
+	_ranges()
+	_erode()
 	_foothills()
+	_crossings()
 	_carve()
 	return surface
 
-func _base() -> Array[Vector2i]:
-	var peaks: Array[Vector2i] = []
+func _base() -> void:
+	# Keep a rock basin around each spring, including on a long spine.
+	var headwaters := {}
+	for course in world.rivers:
+		var source: Vector2i = course[0]
+		for z in range(-3, 4):
+			for x in range(-3, 4):
+				var offset := Vector2i(x, z)
+				headwaters[source + offset] = smoothstep(0.4, 3.5, offset.length())
 	var base := PackedFloat32Array()
 	base.resize(world.bounds.get_area())
 	for z in world.bounds.size.y:
@@ -40,11 +49,27 @@ func _base() -> Array[Vector2i]:
 				continue
 			var h := world.height[i]
 			base[i] = clampf(0.26 + h * 0.62, 0.10, 0.57)
-			if world.ground(p) == Region.MOUNTAIN:
-				peaks.append(p)
-				base[i] += clampf((h - 0.28) * 1.96, 0.28, 1.16)
-			elif world.ground(p) == Region.RIVER:
-				base[i] = maxf(0.15, base[i] + (h - 0.42) * 1.6)
+			match world.ground(p):
+				Region.MOUNTAIN:
+					var belt := noise.get_noise_2dv(Vector2(p) * 0.09)
+					var ridge := 1.08 + smoothstep(-0.47, 0.38, belt) * 1.0
+					ridge += 0.40 * smoothstep(0.24, 0.64, h)
+					ridge *= lerpf(0.50, 1.0, headwaters.get(p, 1.0))
+					base[i] += maxf(clampf((h - 0.28) * 1.96, 0.28, 1.16), world.spine[i] * ridge)
+				Region.PASS:
+					base[i] = 0.63 + 0.18 * world.spine[i]
+				Region.HILL:
+					base[i] += clampf((h - 0.24) * 2.5, 0.14, 0.68)
+				Region.SWAMP, Region.MARSH:
+					base[i] = clampf(base[i], 0.15, 0.22)
+				Region.DESERT:
+					var wave := x * 0.9 + z * 1.46 + noise.get_noise_2d(x * 0.35, z * 0.35) * 2.0
+					base[i] += 0.17 * pow(0.5 + 0.5 * sin(wave), 2.0)
+				Region.BADLANDS:
+					var ledge := h + noise.get_noise_2d(x * 0.4, z * 0.4) * 0.20
+					base[i] += 0.17 + floorf(smoothstep(0.17, 0.44, ledge) * 3.0) * 0.27
+				Region.RIVER:
+					base[i] = maxf(0.15, base[i] + (h - 0.42) * 1.6)
 	# Interpolate the broad land mass, then sculpt at full mesh resolution.
 	for z in dims.y:
 		for x in dims.x:
@@ -56,26 +81,21 @@ func _base() -> Array[Vector2i]:
 				var grain := noise.get_noise_2d(float(x) / detail, float(z) / detail)
 				h *= 1.0 + grain * 0.19
 			surface[x + z * dims.x] = h
-	return peaks
 
-func _ranges(peaks: Array[Vector2i]) -> void:
+func _ranges() -> void:
 	# Place a few independent crests along each range. Adjacent summits
 	# share foothills, but use different silhouettes and orientations.
-	peaks.sort_custom(func(a, b): return world.height[world.index(a)] > world.height[world.index(b)])
-	var used := {}
 	var lift := PackedFloat32Array()
 	lift.resize(surface.size())
-	for p in peaks:
-		if used.has(p):
-			continue
+	for p in world.summits:
 		var form := rng.randi_range(0, 2)
 		var angle := rng.randf_range(-1.17, 1.17)
 		var strength := smoothstep(0.32, 0.78, world.height[world.index(p)])
 		var height := lerpf(0.85, 3.50, strength) * rng.randf_range(0.82, 1.12)
-		for z in range(-5, 6):
-			for x in range(-5, 6):
-				if x * x + z * z <= 25:
-					used[p + Vector2i(x, z)] = true
+		if world.axes.has(p):
+			angle = -world.axes[p] + angle * 0.28
+			if form == Form.SUMMIT:
+				angle += PI / 2
 		# Keep the head of a mountain stream in a broad rock bowl.
 		for river in world.rivers:
 			if p.distance_to(river[0]) <= 2.5:
@@ -93,10 +113,52 @@ func _ranges(peaks: Array[Vector2i]) -> void:
 				var grain := noise.get_noise_2d(at.y, at.x)
 				var q := (at - Vector2(p)).rotated(angle) + Vector2(warp, grain) * 0.86
 				var shape := _profile(form, q, grain)
-				var footprint := smoothstep(0.15, 1.24, surface[i])
+				var footprint := smoothstep(0.35, 1.28, surface[i])
 				lift[i] = maxf(lift[i], height * shape * footprint)
 	for i in surface.size():
 		surface[i] = minf(MAX_HEIGHT, surface[i] + lift[i])
+
+func _crossings() -> void:
+	# Keep the saddle floor open even where two summit profiles overlap.
+	for i in world.terrain.size():
+		var cell := Vector2i(i % world.bounds.size.x, i / world.bounds.size.x)
+		if world.terrain[i] != Region.PASS and not world.roads.has(cell):
+			continue
+		var p := cell * detail
+		var shoulder := 0.72 if world.roads.has(cell) else 0.25
+		for z in range(-detail, detail + 1):
+			for x in range(-detail, detail + 1):
+				var j := (p.y + z) * dims.x + p.x + x
+				# A diagonal midpoint must be level with the road too.
+				var bank := maxf(0.0, Vector2(x, z).length() / detail - shoulder)
+				surface[j] = minf(surface[j], 0.82 + bank * 1.05)
+
+func _erode() -> void:
+	# One downhill runoff pass. Funnel water down steepest neighbors,
+	# then incise the converging channels. No per-frame simulation.
+	var order: Array[int] = []
+	var stride := dims.x
+	var flow := PackedFloat32Array()
+	flow.resize(surface.size())
+	flow.fill(1.0 / (detail * detail))
+	for i in range(stride + 1, surface.size() - stride - 1):
+		if surface[i] > 0.57:
+			order.append(i)
+	order.sort_custom(func(a, b): return surface[a] > surface[b])
+	var steps := [-1, 1, stride, -stride, -stride - 1, -stride + 1, stride - 1, stride + 1]
+	for i in order:
+		var drop := 0.0
+		var to := i
+		for j in steps.size():
+			var n: int = i + steps[j]
+			var slope := (surface[i] - surface[n]) * (1.0 if j < 4 else 0.7071)
+			if slope > drop:
+				drop = slope
+				to = n
+		if to != i:
+			flow[to] += flow[i]
+			var incision := minf(0.47, 0.22 * log(1.0 + flow[i]) * detail * drop)
+			surface[i] -= minf(incision, drop * 0.72)
 
 func _profile(form: int, q: Vector2, grain: float) -> float:
 	match form:

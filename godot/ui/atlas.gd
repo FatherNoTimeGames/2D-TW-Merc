@@ -69,6 +69,45 @@ func _mountain(p: Vector2i, elevation: Callable, tiles: Dictionary, weather: Fas
 					rock = rock.lerp(tiles.grass.get_pixelv(uv), 0.40)
 			image.set_pixelv(pixel, rock)
 
+func _sandstone(p: Vector2i, elevation: Callable, weather: FastNoiseLite) -> void:
+	for y in TILE:
+		for x in TILE:
+			var pixel := p * TILE + Vector2i(x, y)
+			var at := (Vector2(pixel) + Vector2(0.5, 0.5)) / TILE - Vector2(0.5, 0.5)
+			var height: float = elevation.call(at)
+			var rock := image.get_pixelv(pixel)
+			var layer := fposmod(height * 2.7 + 0.16 * weather.get_noise_2dv(pixel), 1.0)
+			if layer > 0.77:
+				rock = rock.lightened(0.16)
+			elif layer < 0.16:
+				rock = rock.darkened(0.14)
+			image.set_pixelv(pixel, rock)
+
+const COVER := ["ocean", "grass", "forest", "rock", "grass", "hill", "pass", "marsh", "marsh", "desert", "badlands"]
+
+func _edges(region: Region, land: Array[Vector2i], weather: FastNoiseLite) -> void:
+	# Distort only the boundary strip. Read from a snapshot so one side
+	# cannot overwrite the other and order never changes the result.
+	var old := image.duplicate() as Image
+	for p in land:
+		var cover: String = COVER[region.ground(p)]
+		var origin := p * TILE
+		for dir in [Vector2i.RIGHT, Vector2i.DOWN]:
+			var other: int = region.ground(p + dir)
+			if other == Region.SEA or COVER[other] == cover:
+				continue
+			var along := Vector2i(dir.y, dir.x)
+			for j in TILE:
+				var at: Vector2i = origin + along * j + dir * TILE
+				var wiggle := weather.get_noise_2dv(Vector2(at) * 0.81)
+				var offset := roundi(wiggle * 3.3)
+				for n in range(-2, 2):
+					var q: Vector2i = at + dir * n
+					var a := old.get_pixelv(q + dir * offset)
+					var b := old.get_pixelv(q + dir * (offset - 2 if n + offset >= 0 else offset + 2))
+					var mix := clampf(0.54 - absf(n + offset + 0.5) * 0.24, 0, 0.5)
+					image.set_pixelv(q, a.lerp(b, mix))
+
 func _trail(points: PackedVector2Array, elevation: Callable) -> void:
 	var spacing := 0.0
 	for i in range(1, points.size()):
@@ -93,8 +132,17 @@ func paint(region: Region, elevation: Callable, art: Art) -> Image:
 	swatches = art.pixels("details")
 	swatches.resize(112, 48, Image.INTERPOLATE_NEAREST)
 	var ground := {}
-	for key in ["grass", "forest", "rock", "snow"]:
+	for key in ["grass", "forest", "rock", "snow", "badlands", "marsh", "desert"]:
 		ground[key] = _repeat(art.pixels(key), Vector2i.ONE * PERIOD * 2)
+	for key in ["pass", "hill"]:
+		var tile := ground.grass.duplicate() as Image
+		for y in PERIOD:
+			for x in PERIOD:
+				var grass := tile.get_pixel(x, y)
+				var rock: Color = ground.rock.get_pixel(x, y)
+				var tint := grass.lerp(rock, 0.43) if key == "pass" else grass * Color("cae8c2")
+				tile.set_pixel(x, y, tint)
+		ground[key] = _repeat(tile.get_region(Rect2i(0, 0, PERIOD, PERIOD)), Vector2i.ONE * PERIOD * 2)
 	var land: Array[Vector2i] = []
 	var coast: Array[Vector2i] = []
 	for y in region.bounds.size.y:
@@ -112,12 +160,7 @@ func paint(region: Region, elevation: Callable, art: Art) -> Image:
 		for center in coast:
 			_stamp(center, radii[i] + rng.randi_range(-1, 1), _ink(0, i))
 	for p in land:
-		var key := "grass"
-		if region.ground(p) == Region.FOREST:
-			key = "forest"
-		elif region.ground(p) == Region.MOUNTAIN:
-			key = "rock"
-		_ground(p * TILE + Vector2i(4, 4), ground[key])
+		_ground(p * TILE + Vector2i(4, 4), ground[COVER[region.ground(p)]])
 	var weather := FastNoiseLite.new()
 	weather.seed = region.settings.world_seed + 200
 	weather.frequency = 0.16
@@ -125,9 +168,12 @@ func paint(region: Region, elevation: Callable, art: Art) -> Image:
 		var stream := region.ground(p) == Region.RIVER
 		if region.ground(p) == Region.MOUNTAIN or (stream and elevation.call(Vector2(p)) > 0.55):
 			_mountain(p, elevation, ground, weather)
+		elif region.ground(p) == Region.BADLANDS:
+			_sandstone(p, elevation, weather)
+	_edges(region, land, weather)
 	# Small ground shadows under foliage and the settlement buildings.
 	for p in land:
-		if region.ground(p) == Region.FOREST and not region.trails.has(p):
+		if region.ground(p) in [Region.FOREST, Region.SWAMP] and not region.trails.has(p):
 			_stamp(p * TILE + Vector2i(7, 5), 4, _ink(2, 2))
 			_stamp(p * TILE + Vector2i(5, 4), 2, _ink(2, 3))
 	for town in region.towns:
@@ -135,7 +181,7 @@ func paint(region: Region, elevation: Callable, art: Art) -> Image:
 		_stamp(town.pos * TILE + Vector2i(6, 4), 9, _ink(2, 5))
 		_stamp(town.pos * TILE + Vector2i(9, 6), 6, _ink(2, 6))
 	var water := Waterways.new()
-	water.paint(region, image, [_ink(1, 0), _ink(1, 1), _ink(1, 2)])
+	water.paint(region, image, [_ink(1, 0), _ink(1, 1), _ink(1, 2)], elevation)
 	for path in region.lanes:
 		_trail(water.trail_points(path), elevation)
 	for path in region.paths:

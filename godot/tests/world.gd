@@ -39,6 +39,7 @@ func _initialize() -> void:
 	options.forest = 2
 	check(gen.generate(options).terrain.count(Region.FOREST) > a.terrain.count(Region.FOREST), "Forest coverage")
 	_reference_trip(a)
+	_biomes(a)
 	var count := 0
 	for s in 108:
 		options = Settings.new()
@@ -46,6 +47,8 @@ func _initialize() -> void:
 		options.size_id = s % 3
 		options.mountains = (s / 3) % 3
 		options.forest = (s / 9) % 3
+		options.wetlands = (s / 27 + s / 3) % 3
+		options.drylands = (s / 27 + s / 9 + 1) % 3
 		options.realms = 2 + (s % 5)
 		options.eligible = ["Dwarf"]
 		var world := gen.generate(options)
@@ -94,16 +97,64 @@ func _validate(w: Region) -> void:
 	if trip.steps.map(func(leg): return leg.end) != baseline:
 		shifts += 1
 
+func _biomes(w: Region) -> void:
+	var gen := Gen.new()
+	var opts := Settings.new()
+	opts.wetlands = -1
+	check(gen.generate(opts) == null, "Reject negative coverage")
+	opts.wetlands = 0
+	opts.drylands = 0
+	var off := gen.generate(opts)
+	opts = Settings.new()
+	opts.wetlands = 2
+	opts.drylands = 2
+	var high := gen.generate(opts)
+	for ground in [Region.MARSH, Region.SWAMP, Region.DESERT, Region.BADLANDS]:
+		check(not off.terrain.has(ground), "Disable " + Region.TERRAIN[ground])
+		check(high.terrain.count(ground) > w.terrain.count(ground) and w.terrain.has(ground), "Scale " + Region.TERRAIN[ground])
+	check(off.towns == w.towns and w.towns == high.towns, "Stable settlements")
+	check(off.rivers == w.rivers and w.rivers == high.rivers, "Stable rivers")
+	check(off.paths != high.paths, "Road survey responds to biome changes")
+	var trip := Journey.new(w, 6.0)
+	var wet := [Region.MARSH, Region.SWAMP]
+	for p in w.roads:
+		if w.ground(p) == Region.PASS:
+			check(w.describe(p) == "Pass road", "Pass label")
+	trip.plan(w.towns[3].pos)
+	check(trip.steps.any(func(step): return w.ground(step.cell) == Region.PASS), "Hawkford saddle")
+	trip.set_profile(4)
+	trip.plan(w.towns[6].pos)
+	var dry_time := trip.remaining
+	trip.set_profile(3)
+	check(trip.remaining < dry_time and trip.steps.any(func(step): return w.ground(step.cell) in wet and not w.roads.has(step.cell)), "Wetland shortcut to Valewick")
+	var cross := Region.new(Settings.new())
+	cross.terrain.fill(Region.PLAIN)
+	cross.towns.append({"pos": Vector2i(1, 2)})
+	var fields := [Region.HILL, Region.PASS, Region.MARSH, Region.SWAMP, Region.DESERT, Region.BADLANDS]
+	for i in fields.size():
+		cross.terrain[cross.index(Vector2i(i + 2, 2))] = fields[i]
+	trip = Journey.new(cross, 6.0)
+	for i in fields.size():
+		var p := Vector2i(i + 2, 2)
+		trip.set_profile(0)
+		var ordinary := trip.factor(p)
+		trip.set_profile(2 + i / 2)
+		check(trip.factor(p) == trip.rules.familiar and ordinary > trip.factor(p), "Expertise on " + Region.TERRAIN[fields[i]])
+		cross.trails[p] = true
+		check(trip.factor(p) == trip.rules.familiar_trail, "Specialist trail")
+		cross.roads[p] = true
+		check(trip.factor(p) == 1.0, "Road precedence")
+
 func _reference_trip(w: Region) -> void:
 	var j := Journey.new(w, 6.0)
 	var target: Vector2i = w.towns[4].pos
 	check(w.towns[4].title == "Stonewatch", "Documented trip")
 	j.plan(target)
 	var first := j.steps.map(func(leg): return leg.end)
-	check(roundi(j.remaining) == 339 and "32% road" in j.surfaces(), "Lowland")
+	check(roundi(j.remaining) == 300 and "74% road" in j.surfaces(), "Lowland")
 	j.set_profile(1)
-	check(first != j.steps.map(func(leg): return leg.end) and roundi(j.remaining) == 284 and "68% road" in j.surfaces(), "Woodland")
-	for i in 3:
+	check(first != j.steps.map(func(leg): return leg.end) and roundi(j.remaining) == 277 and "73% road" in j.surfaces(), "Woodland")
+	for i in Journey.PROFILES.size():
 		j.set_profile(i)
 		for p in w.roads:
 			check(j.factor(p) == 1.0, "Universal roads")

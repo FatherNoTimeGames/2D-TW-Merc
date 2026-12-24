@@ -16,6 +16,8 @@ var sizes: OptionButton
 var realms: HSlider
 var mountains: HSlider
 var forest: HSlider
+var wetlands: HSlider
+var drylands: HSlider
 var message: Label
 var preview: Chart
 var start: Button
@@ -24,10 +26,10 @@ var debounce: Timer
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 0)
-	var panel := Ui.panel(self, Ui.NIGHT, 24)
+	var panel := Ui.panel(self, Ui.NIGHT, 16)
 	panel.custom_minimum_size.x = 436
-	var form := Ui.column(panel, 12)
-	Ui.label(form, "BRASS STANDARD    /    P2.3", 15, Ui.GOLD)
+	var form := Ui.column(panel, 6)
+	Ui.label(form, "BRASS STANDARD    /    P2.4", 15, Ui.GOLD)
 	Ui.label(form, "Create a world", 34)
 	var seed_row := Ui.row(form)
 	Ui.label(seed_row, "Seed", 18, Ui.MUTED)
@@ -53,6 +55,8 @@ func _ready() -> void:
 	realms = _slider(form, "Starting realms", 2, Settings.MAX_REALMS, 3)
 	mountains = _slider(form, "Mountains", 1, 9, 5)
 	forest = _slider(form, "Forest cover", 1, 9, 5)
+	wetlands = _slider(form, "Wetlands", 0, 8, 4)
+	drylands = _slider(form, "Drylands", 0, 8, 4)
 	Ui.label(form, "Eligible races", 18, Ui.MUTED)
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -106,7 +110,7 @@ func _slider(parent: Node, title: String, low: int, high: int, initial: int) -> 
 	value.custom_minimum_size.x = 40
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	slider.value_changed.connect(func(number):
-		value.text = str(int(number))
+		value.text = "Off" if number == 0 else str(int(number))
 		refresh()
 	)
 	return slider
@@ -128,6 +132,8 @@ func regenerate() -> void:
 	options.realms = int(realms.value)
 	options.mountains = (mountains.value - 1) / 4.0
 	options.forest = (forest.value - 1) / 4.0
+	options.wetlands = wetlands.value / 4.0
+	options.drylands = drylands.value / 4.0
 	options.eligible.clear()
 	for check in peoples:
 		if check.button_pressed:

@@ -1,8 +1,9 @@
 extends RefCounted
 
 const Settings = preload("res://world/settings.gd")
-enum { SEA, PLAIN, FOREST, MOUNTAIN, RIVER }
-const TERRAIN := ["Sea", "Plains", "Forest", "Mountain", "River"]
+enum { SEA, PLAIN, FOREST, MOUNTAIN, RIVER, HILL, PASS, MARSH, SWAMP, DESERT, BADLANDS }
+const TERRAIN := ["Sea", "Plains", "Forest", "Mountain", "River", "Hills", "Mountain pass",
+	"Marsh", "Swamp", "Desert", "Badlands"]
 const FLAGS := ["e4623f", "eca92b", "488bd3", "ae74ca", "4bb999", "db7192"]
 const TILE := 8
 
@@ -10,6 +11,9 @@ var settings: Settings
 var bounds: Rect2i
 var height := PackedFloat32Array()
 var terrain := PackedByteArray()
+var summits: Array[Vector2i] = []
+var axes := {}
+var spine := PackedFloat32Array()
 var roads := {}
 var trails := {}
 var rivers: Array[Array] = []
@@ -22,6 +26,7 @@ func _init(options: Settings) -> void:
 	bounds = Rect2i(Vector2i.ZERO, Settings.SIZES[options.size_id])
 	height.resize(bounds.get_area())
 	terrain.resize(bounds.get_area())
+	spine.resize(bounds.get_area())
 
 func index(p: Vector2i) -> int:
 	return p.x + p.y * bounds.size.x
@@ -31,6 +36,8 @@ func ground(p: Vector2i) -> int:
 
 func describe(p: Vector2i) -> String:
 	if roads.has(p):
+		if ground(p) == PASS:
+			return "Pass road"
 		return "Bridge" if ground(p) == RIVER else "Road"
 	if trails.has(p):
 		return TERRAIN[ground(p)] + " trail"

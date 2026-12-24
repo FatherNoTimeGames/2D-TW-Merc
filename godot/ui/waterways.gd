@@ -8,17 +8,19 @@ var image: Image
 var colors: Array[Color]
 var banks := {}
 var springs := {}
+var falls: Array[PackedVector2Array] = []
 var glitter := PackedVector2Array()
 
-func paint(region: Region, canvas: Image, palette: Array[Color]) -> void:
+func paint(region: Region, canvas: Image, palette: Array[Color], elevation: Callable) -> void:
 	banks.clear()
 	springs.clear()
 	glitter.clear()
+	falls.clear()
 	image = canvas
 	colors = palette
 	var curves := []
 	for course in region.rivers:
-		curves.append(_course(region, course))
+		curves.append(_course(region, course, elevation))
 	# Paint all banks before any water, so tributaries merge cleanly.
 	for layer in 3:
 		for curve in curves:
@@ -33,6 +35,30 @@ func paint(region: Region, canvas: Image, palette: Array[Color]) -> void:
 	for point in glitter:
 		image.fill_rect(Rect2i(Vector2i(point), Vector2i(2, 1)), colors[1].lightened(0.32))
 
+	for cascade in falls:
+		_waterfall(cascade)
+
+func _waterfall(line: PackedVector2Array) -> void:
+	# Opaque pixel streaks follow the generated drop. Keep the turbulence
+	# at the foot in the same palette as the rest of the water.
+	var foam := colors[1].lightened(0.81)
+	var flow := colors[1].lightened(0.44)
+	var side := Vector2i(line[0].direction_to(line[-1]).orthogonal().round())
+	var pool := Vector2i(line[-1])
+	_disk(pool, 3.8, colors[0])
+	_disk(pool, 3.0, colors[1])
+	for point in line:
+		_disk(Vector2i(point), 1.6, flow)
+	for i in line.size():
+		var p := Vector2i(line[i])
+		image.set_pixelv(p + side, foam if i % 6 < 4 else colors[1])
+		if i % 5 < 3:
+			image.set_pixelv(p - side, foam)
+	_disk(pool, 2.0, foam)
+	image.set_pixelv(pool + Vector2i(1, 1), flow)
+	image.set_pixelv(pool + Vector2i(-2, -1), foam)
+	image.set_pixelv(pool + Vector2i(2, 1), foam)
+
 func _disk(center: Vector2i, radius: float, color: Color) -> void:
 	if radius < 0.5:
 		return
@@ -43,7 +69,7 @@ func _disk(center: Vector2i, radius: float, color: Color) -> void:
 func _pixel(cell: Vector2i) -> Vector2:
 	return (Vector2(cell) + Vector2(0.5, 0.5)) * TILE
 
-func _course(region: Region, cells: Array) -> PackedVector3Array:
+func _course(region: Region, cells: Array, elevation: Callable) -> PackedVector3Array:
 	var knots := PackedVector2Array()
 	springs[cells[0]] = true
 	for p in cells:
@@ -67,6 +93,11 @@ func _course(region: Region, cells: Array) -> PackedVector3Array:
 		var tangent := a.direction_to(c)
 		if not banks.has(cells[j]):
 			banks[cells[j]] = Vector2(-tangent.y, tangent.x)
+		var cascade := false
+		if j + 1 < cells.size():
+			var drop: float = elevation.call(Vector2(cells[j])) - elevation.call(Vector2(cells[j + 1]))
+			cascade = drop > 0.52 * cells[j].distance_to(cells[j + 1])
+		var fall := PackedVector2Array()
 		for sub in range(TILE * 2 + 1):
 			var t := float(sub) / (TILE * 2)
 			var u := (j + t) / (knots.size() - 1)
@@ -76,7 +107,12 @@ func _course(region: Region, cells: Array) -> PackedVector3Array:
 			if (sub == 7 or sub == 12) and j % 3 == 1:
 				glitter.append(at.round() - Vector2(1, 0))
 			var width := 2.76 + 0.65 * u + 0.26 * cos(j + t + phase)
+			if cascade:
+				fall.append(at.round())
+				width += 0.80
 			curve.append(Vector3(roundf(at.x), roundf(at.y), width))
+		if cascade:
+			falls.append(fall)
 	if curve.is_empty():
 		curve.append(Vector3(knots[0].x, knots[0].y, 3))
 	return curve

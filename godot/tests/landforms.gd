@@ -41,6 +41,15 @@ func _check_surface(w: Region, detail: int) -> void:
 		if i >= stride and (heights[i] - heights[i - stride]) * detail > Landforms.MAX_SLOPE + 0.00001:
 			check(false, "Fold on " + tag)
 			break
+	for i in w.terrain.size():
+		if w.terrain[i] == Region.PASS:
+			var p := Vector2i(i % w.bounds.size.x, i / w.bounds.size.x)
+			check(heights[(p.y * stride + p.x) * detail] <= 0.821, "Uncut pass on " + tag)
+	if detail == 2:
+		for road in w.paths:
+			for j in range(1, road.size()):
+				var mid: Vector2i = road[j - 1] + road[j]
+				check(heights[mid.y * stride + mid.x] <= 0.821, "Raised road midpoint on " + tag)
 	for course in w.rivers:
 		courses += 1
 		var last := INF
@@ -65,7 +74,11 @@ func _reference(w: Region) -> void:
 	var water := Waterways.new()
 	var ink: Array[Color] = [Color.DARK_GREEN, Color.TEAL, Color.BLUE]
 	var blank := Image.create_empty(map.albedo.get_width(), map.albedo.get_height(), false, Image.FORMAT_RGBA8)
-	water.paint(w, blank, ink)
+	water.paint(w, blank, ink, map.elevation)
+	check(water.falls.size() == 3, "Seed 53 falls at sharp drops")
+	var flat := Waterways.new()
+	flat.paint(w, blank, ink, func(_p): return 0.4)
+	check(flat.falls.is_empty(), "No falls in level water")
 	var center := spring * Region.TILE + Vector2i(4, 4)
 	check(blank.get_pixelv(center) == Color.BLUE and blank.get_pixelv(center + Vector2i(-6, -6)).a == 0, "Round pool")
 	for lane in w.lanes:

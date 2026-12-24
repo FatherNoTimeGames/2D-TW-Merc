@@ -3,8 +3,11 @@ extends RefCounted
 const Region = preload("res://world/region.gd")
 const Path = preload("res://world/terrain_path.gd")
 const Rules = preload("res://world/travel_rules.gd")
-const EXPERTISE := [Region.PLAIN, Region.FOREST, Region.MOUNTAIN]
-const PROFILES := ["Lowland", "Woodland", "Highland"]
+const EXPERTISE := [
+	[Region.PLAIN], [Region.FOREST], [Region.MOUNTAIN, Region.HILL, Region.PASS],
+	[Region.MARSH, Region.SWAMP], [Region.DESERT, Region.BADLANDS]
+]
+const PROFILES := ["Lowland", "Woodland", "Highland", "Wetland", "Dryland"]
 
 var rules: Rules
 var region: Region
@@ -34,12 +37,13 @@ func factor(p: Vector2i) -> float:
 	if region.roads.has(p):
 		return 1.0
 	var ground := region.ground(p)
-	var familiar: bool = ground == EXPERTISE[profile]
+	var familiar: bool = ground in EXPERTISE[profile]
 	if region.trails.has(p):
 		return rules.familiar_trail if familiar else rules.ordinary_trail
 	if familiar:
 		return rules.familiar
-	return [INF, rules.plains, rules.forest, rules.mountain, rules.ford][ground]
+	return [INF, rules.plains, rules.forest, rules.mountain, rules.ford, rules.hills,
+		rules.mountain_pass, rules.marsh, rules.swamp, rules.desert, rules.badlands][ground]
 
 func set_profile(value: int) -> void:
 	profile = value

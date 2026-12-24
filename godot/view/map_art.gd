@@ -8,6 +8,8 @@ extends Resource
 @export var house: Texture2D
 @export var fir: Texture2D
 @export var oak: Texture2D
+@export var willow: Texture2D
+@export var reeds: Texture2D
 
 @export_group("Surfaces")
 @export var ocean: Texture2D
@@ -15,9 +17,13 @@ extends Resource
 @export var forest: Texture2D
 @export var rock: Texture2D
 @export var snow: Texture2D
+@export var desert: Texture2D
+@export var badlands: Texture2D
+@export var marsh: Texture2D
 @export var details: Texture2D
 
-const ASSETS := ["traveler", "keep", "house", "fir", "oak", "ocean", "grass", "forest", "rock", "snow", "details"]
+const ASSETS := ["traveler", "keep", "house", "fir", "oak", "ocean", "grass", "forest", "rock", "snow",
+	"details", "desert", "badlands", "marsh", "reeds", "willow"]
 
 func pixels(key: String) -> Image:
 	assert(key in ASSETS)
@@ -46,7 +52,7 @@ func pixels(key: String) -> Image:
 
 func sprites(colors: Array) -> Dictionary:
 	var icons := {}
-	for key in ["traveler", "house", "oak", "fir"]:
+	for key in ["traveler", "house", "oak", "fir", "reeds", "willow"]:
 		icons[key] = ImageTexture.create_from_image(pixels(key))
 	var base := pixels("keep")
 	var flag := PackedVector2Array()

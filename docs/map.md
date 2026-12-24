@@ -55,7 +55,7 @@
 
 **Confirmed trails.** Anyone can use a trail. A matching commander, Guide or Scout reduces travel time substantially under the rules below. Trails can take more direct routes across rough country and vary more between seeds. Specialists change which route is fastest while leaving both routes available.
 
-**Proposed generation.** Generate terrain before routes. For roads, weigh cumulative slope and distance through difficult ground alongside length, so a small reduction in grade does not justify an enormous detour. For trails, favor distance more heavily and add seeded variation among viable paths. Use separate costs for building routes and traveling on them.
+**Implemented in the [P2 terrain test](exploration.md#p24--ranges-and-biomes).** Generate terrain before routes. For roads, weigh cumulative slope and distance through difficult ground alongside length, so a small reduction in grade does not justify an enormous detour. For trails, favor distance more heavily and add seeded variation among viable paths. Use separate costs for building routes and traveling on them.
 
 **Deferred idea.** Dwarves and ratkin might bypass mountains with a special movement ability. Test trails first to see whether shortcuts suffice without letting armies bypass every defended pass.
 

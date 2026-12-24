@@ -1,6 +1,6 @@
 # Brass Standard · Map art
 
-These are the source PNGs for P2.2 and P2.3. They work in both the world preview and the campaign.
+These are the source PNGs for P2.4. They work in both the world preview and the campaign.
 
 ## First swap
 
@@ -21,12 +21,16 @@ Use one transparent RGBA PNG per object. The bottom center sits on the terrain. 
 | house.png | 12 × 11 | Outlying homes |
 | fir.png | 13 × 19 | Conifer |
 | oak.png | 14 × 15 | Broadleaf tree |
+| willow.png | 17 × 16 | Swamp tree |
+| reeds.png | 9 × 8 | Marsh and swamp reeds |
 
 In `keep.png`, opaque magenta (#FF00FF) becomes the realm color. Other pixels keep their original colors. Use a hard brush with lossless PNG and no smoothing on this mask. Omit magenta for a fixed-color keep.
 
 ## Ground and paths
 
-Use opaque, seamless 64 × 64 tiles for `grass.png`, `forest.png`, `rock.png`, `snow.png` and `ocean.png`. Larger tiles are resampled to this size with nearest filtering. The ocean's top-left pixel also colors the area beyond the mesh.
+Use opaque, seamless 64 × 64 tiles for `grass.png`, `forest.png`, `rock.png`, `snow.png`, `desert.png`, `badlands.png`, `marsh.png` and `ocean.png`. Larger tiles are resampled to this size with nearest filtering. The ocean's top-left pixel also colors the area beyond the mesh.
+
+Hills use tinted grass. Passes mix grass and rock. Marsh and swamp share a ground tile, with willows on wooded ground. Badlands add bands of light and shade to the tile. Waterfalls use the river palette and follow the drop in the riverbed.
 
 The terrain renderer tints rock by region and elevation. Snow coverage follows the surface height and varies locally. Check replacements on a high peak and near a river source.
 

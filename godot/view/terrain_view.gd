@@ -68,18 +68,27 @@ func _sprite(kind: String, at: Vector2, height: float) -> Sprite3D:
 	return prop
 
 func tree_placements() -> Dictionary:
-	var groups := {"oak": [], "fir": []}
+	var groups := {"oak": [], "fir": [], "willow": [], "reeds": []}
 	var rng := RandomNumberGenerator.new()
 	var w := landscape.world
 	rng.seed = w.settings.world_seed + 981
 	for z in landscape.dims.y:
 		for x in landscape.dims.x:
 			var p := Vector2i(x, z)
-			if w.ground(p) != Region.FOREST or w.roads.has(p) or w.trails.has(p):
+			var ground := w.ground(p)
+			if ground not in [Region.FOREST, Region.MARSH, Region.SWAMP] or w.roads.has(p) or w.trails.has(p):
 				continue
 			var kind := "oak" if w.height[w.index(p)] < 0.24 and rng.randf() < 0.78 else "fir"
 			var anchor := Vector2(p) + Vector2(rng.randf_range(-0.27, 0.27), rng.randf_range(-0.26, 0.26))
 			var height := rng.randf_range(1.38, 1.98) if kind == "fir" else rng.randf_range(1.05, 1.46)
+			if ground == Region.SWAMP and rng.randf() < 0.55:
+				kind = "willow"
+				height = rng.randf_range(1.20, 1.66)
+			elif ground != Region.FOREST:
+				if rng.randf() > 0.35:
+					continue
+				kind = "reeds"
+				height = rng.randf_range(0.48, 0.80)
 			var north := p + Vector2i.UP
 			if w.trails.has(north) or w.roads.has(north) or w.ground(north) == Region.RIVER:
 				anchor.y = z + 0.30
