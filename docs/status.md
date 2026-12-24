@@ -2,7 +2,7 @@
 
 **Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next design question.** In the [P4A sandbox](combat.md#first-playable-sandbox), how should the player order cavalry to ride through a line? [Engagement and recovery](combat.md#formation-and-contact) now cover multiple attackers and isolated riders.
+**Next design question.** [P4A cavalry orders](combat.md#cavalry-orders) determine what happens after a breakthrough. Decide when cavalry circling back to their target should begin the turn.
 
 **Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 

@@ -18,6 +18,8 @@
 
 **Proposed P4A trial.** Charge a braced line, withdraw the cavalry and watch the infantry regroup. Repeat from the same position against a deeper braced line. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Check responsiveness during dense contact with [each input method on target devices](campaign.md#platform-and-controls).
 
+**Proposed order check.** Repeat a charge at the same speed and angle against a shallow line. First target the regiment, then target ground directly beyond it. Compare the impact and [what the riders do after clearing the line](#cavalry-orders). Repeat against a deep, braced line to check that either charge can be stopped.
+
 **Proposed recovery check.** Charge only the left flank. Check that the [whole infantry regiment stays engaged](#formation-and-contact) and the right flank never starts a separate recovery. Test both a withdrawal and a breakthrough. Leave one rider behind and check that the infantry can reform and brace again without a new order.
 
 **Proposed P4B check.** In a separate test, place an attacking regiment on each flank. Check that both can take damage, then withdraw them one at a time and verify when recovery begins. Keep the [first sandbox](#first-playable-sandbox) at two regiments.
@@ -71,3 +73,12 @@
 **Confirmed recovery.** Displacement leaves the original position order in effect. If one attacker withdraws while another remains engaged, the whole defending regiment stays engaged. After the last engagement ends, the regiment tries to regain its original line as space allows. Individual models can reach their places at different times.
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Model positions and collisions allow local disruption during P4A. P4B adds model health and attack cooldowns.
+
+## Cavalry orders
+
+**Confirmed.** Both orders use the same [charge and contact rules](#formation-and-contact). Sufficient mass and momentum can carry cavalry through the line under either order. The target tells the regiment what to do next.
+
+- **Enemy regiment.** Charge and engage. If the riders break through, the attack order survives the separation. The regiment circles back to engage the same enemy automatically.
+- **Ground beyond the line.** Attempt to ride through and continue to the chosen destination if the line gives way. The cavalry have no order to circle back.
+
+**Open for P4A.** After a breakthrough on an attack order, should cavalry turn back as soon as they clear the line or ride farther to build speed for another charge?
