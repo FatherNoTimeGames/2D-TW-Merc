@@ -2,7 +2,7 @@
 
 **Current phase · P3 awaiting playtest, P4 in design.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Next design question.** In [P4A](combat.md#playable-progression), where should infantry regroup after a charge pushes them back? Basic combat and morale follow in separate playable updates.
+**Next design question.** In [P4A](combat.md#formation-and-contact), when should free soldiers reform if part of the line is still engaged?
 
 **Pending player test.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 

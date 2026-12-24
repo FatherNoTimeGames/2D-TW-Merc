@@ -18,7 +18,7 @@
 
 **Proposed P4A trial.** Charge a braced line, withdraw the cavalry and watch the infantry regroup. Repeat from the same position against a deeper braced line. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Check responsiveness during dense contact with [each input method on target devices](campaign.md#platform-and-controls).
 
-**Open for P4A.** Where should displaced infantry regroup once the cavalry withdraws?
+**Proposed recovery check.** Try a cavalry withdrawal back the way it came and a breakthrough that clears the far side. In both cases, watch [who stays engaged and who returns to the line](#formation-and-contact). Check that the infantry can reform and brace for another pass without a new order.
 
 ## Companies and armies
 
@@ -60,6 +60,10 @@
 
 **Confirmed automatic bracing.** Stationary infantry facing an incoming charge brace automatically once their formation settles. [Player and AI regiments](campaign.md#player-and-ai-balance) follow the same rule. Timing and positioning matter without a separate brace order.
 
-**Confirmed charge outcomes.** A formation can hold, suffer local displacement or allow a breakthrough. Relative mass, speed, depth and bracing should affect the outcome.
+**Confirmed charge outcomes.** Infantry can hold, suffer local disruption, be pushed back as a regiment or allow a breakthrough. Relative mass, speed, depth and bracing should affect the outcome.
+
+**Confirmed engagement and recovery.** Infantry engage cavalry within reach. Displacement leaves the original position order in effect. Once the cavalry disengage by pulling back or passing through, displaced infantry try to regain the original line as space allows. This lets a charge disrupt the line without requiring the player to repeat the order. [P4A](#playable-progression) tests physical contact and recovery. Attacks begin in P4B.
+
+**Open.** When only part of the regiment remains engaged, should free soldiers begin reforming immediately or wait for the whole regiment to disengage?
 
 **Provisional simulation.** Regiments handle orders, navigation and morale. Soldiers have positions, collisions, health, attack cooldowns and local targets. This allows local disruption without requiring independent paths or tactical decisions for each soldier.
