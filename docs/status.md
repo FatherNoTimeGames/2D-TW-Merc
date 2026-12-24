@@ -1,18 +1,12 @@
 # Status
 
-**Current phase · Player test.** [Bellford to Hawkford](plan.md#first-playable-trip) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) or launch the [old P2.4 scene](../README.md#explore-p24) separately.
+**Current phase · P3 player test.** [Campaign foundation](foundation.md) is playable on `playable/bellford-hawkford`. [Run the trip](../README.md#play-the-first-trip) and [try two saves](../README.md#campaign-checkpoints). Tanner approved the original movement and interaction feel. The [roadmap](plan.md#roadmap) proposes regiment combat after this test.
 
-**Stage 1.** [Map targets](../godot/ui/travel_map.gd) distinguish settlements, the hero and open ground. The [trip](../godot/world/company_trip.gd) keeps visits separate from passing through town.
+**Next task.** Try waiting inside Hawkford and returning to both checkpoints. Did the date, location, arrival estimate and selected save make sense after loading? Check pacing and device behavior before expanding.
 
-**Stage 2.** The new [route comparison](map.md#route-choice) measures travel time across each surface and uses road distance to break ties. The five affinities are stand-ins, with one chosen per trip.
+**Recent decisions.** The [clock](foundation.md#clock-and-waiting) has a 168-day year with no end date. Preserve [company leadership and automatic replenishment](campaign.md#military-service), [simple trait priorities](characters.md) and [returning to living commanders](worlds.md) for later milestones. Character switching is outside P3.
 
-**Stage 3.** [Run the new trip](../README.md#play-the-first-trip). It has [shared map controls](../godot/ui/map_cursor.gd), a separate [town and company panel](../godot/ui/visit_panel.gd) and a commander affinity in setup. Local controls appear during a visit. P2.4 remains playable via Run Current Scene.
-
-**Stage 4.** The [route checks](../godot/tests/trip.gd) and [interface checks](../godot/tests/trip_screen.gd) pass in Godot 4.8 headless. They cover travel time, input, arrival, inspection and automatic departure. See the [remaining device checks](#known-gaps-and-questions).
-
-**Next task.** Play the [trip](plan.md#success-criteria-for-the-final-stage) on a real device. Where, if anywhere, did the company do something other than what the player intended? Discuss the result and remaining costs before expanding. Keep the [release target](campaign.md#release-direction) revisable.
-
-**Recent decisions.** [One selection starts or redirects travel](map.md#map-orders), including automatic departure from town. The hero disappears during visits. [Company and town buttons](campaign.md#settlement-and-company-controls) keep actions accessible. The first rebuild uses a [visual company demonstration](plan.md#company-demonstration). [Steam Deck and input priorities](campaign.md#platform-and-controls) apply throughout development.
+**Current limits.** Local saves only. P3 retains settlement ownership but has no scripted conquest, autonomous war, news, trade or tactical combat. Keep the [company demonstration](plan.md#company-demonstration) visual.
 
 ## Preserved experiments
 
@@ -21,7 +15,7 @@
 | [P1 browser campaign](plan.md#p1--browser-campaign) · [Run](../README.md#play-p1) | Seeded 15-holding map, three fixed crowns, autonomous wars, truces, conquest, collapse, border jobs, reservations, Riders, Bows, Pikes, hiring, equipment, automatic battles, standing, history and one local save | One holding per turn. Waiting pays guard money. No upkeep. Direct standing changes. These are historical test rules. |
 | [P2.4 Godot 4.8](exploration.md) · [Run](../README.md#explore-p24) | Seeded regions, biome controls, starting affiliations, roads and trails, continuous travel over a hidden grid, route estimates, five expertise profiles, camera tilt and replaceable art | One traveler and a travel clock. No advancing faction simulation, company economy, contracts, battles, settlement services, deliberate waiting or saves. |
 
-**Integration gap.** Only P1 has functional contracts and regiments. The new Godot trip demonstrates menus and travel. It shares no campaign state with P1.
+**Integration gap.** Only P1 has functional contracts and regiments. The Godot campaign supports travel, waiting and independent checkpoints. It shares no campaign state with P1.
 
 ## Review findings
 
@@ -33,11 +27,11 @@ These observations describe P2.4 before the selective rebuild. See the [first tr
 
 ## Known gaps and questions
 
-- **First playable input and layout.** Mouse, keyboard, controller buttons and touch were simulated. The five headless window sizes were 1280 × 800, 1920 × 1080, 2560 × 1080, 1600 × 1200 and 3840 × 2160. The 3D view now scales with display size up to the Inspector limit. Check physical Deck controls, sticks and triggers, touch accuracy, text size, frame pacing and GPU performance on hardware.
+- **P3 input and layout.** Mouse, keyboard, controller buttons and touch were simulated. The five headless window sizes were 1280 × 800, 1920 × 1080, 2560 × 1080, 1600 × 1200 and 3840 × 2160. The 3D view now scales with display size up to the Inspector limit. Check physical Deck controls, sticks and triggers, touch accuracy, text size, frame pacing and GPU performance on hardware.
 - **Route cost.** A single slow order can still delay input. The [planner](map.md#route-choice) skips candidates when even full speed cannot beat the current best. On this headless host the slowest of 90 plans took 63 ms in the final run, down from 196 ms in the first. Measure responsiveness again on the Deck.
 - **P2.4 input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
 - **Travel.** [Trail markings](exploration.md#a-3d-landscape-with-pixel-art-scenery) can shift beside water while the route follows the original cells. The five profiles stand in for [company expertise](map.md#terrain-and-specialists). The precise long-distance road preference remains open pending playtesting.
-- **World.** Starting colors are affiliations. P2 has no territorial borders. The [territory overlay](exploration.md) awaits meaningful ownership. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
+- **World.** Town flags reflect saved owners in P3. The [territory overlay](exploration.md) awaits actual borders. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
 - **Scope.** Combat implementation, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
 
 ## Audits

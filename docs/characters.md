@@ -6,7 +6,9 @@
 
 **Confirmed progression.** Actions can earn favorable or unfavorable traits. Reserve some for experiences that must happen in play. Record the cause in the character history. A trait describes the person. [Reputation](reputation.md) describes what others believe about them.
 
-**Example for testing.** Borin is a skilled smith. A siege cuts off iron supplies. He can repair equipment locally or travel to a better supplied town to bid for a larger order. Ambitious might improve rewards for difficult commissions and increase the cost of missing a deadline. An autonomous Borin with that trait favors the larger order when the route is viable. Compare his choice with the same smith facing a blocked pass. Check that circumstances can outweigh ambition and that taking control keeps the same contract terms.
+**Confirmed direction.** Use the same decisions for all company commanders. Traits change the weight of shared priorities to keep behavior understandable and avoid separate scripts for each combination.
+
+**Example for testing.** Greedy values financial security and Ambitious values reputation gains that could earn [military employment](campaign.md#military-service). Offer Borin a profitable contract and one that builds standing. Vary travel costs or employer funds and see whether circumstances can outweigh either preference.
 
 **Open.** Trait examples, point values, acquisition rules, player instructions and the limits of irreversible autonomous decisions remain unsettled. No character simulation is required in P1.
 

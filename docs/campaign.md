@@ -22,15 +22,23 @@
 
 ## Travel and livelihoods
 
-**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md#p1--browser-campaign) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The full campaign clock remains unimplemented.
+**Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. [P1](plan.md#p1--browser-campaign) tested one holding per turn. [P2.4](exploration.md) tests continuous movement and a travel clock. The [P3 calendar and waiting](foundation.md#clock-and-waiting) extend travel time into a shared campaign clock.
 
 **Confirmed settlements.** Reach local people and services through the [settlement menu](#settlement-and-company-controls). Browsing keeps time paused. Direct access keeps visits quick without requiring walkable streets and interiors for every town.
 
-**Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. Switching roles, the risk of forced combat and the depth of trade simulation remain open.
+**Confirmed livelihood.** A player can make a living as an independent traveling merchant without taking military contracts. Keep one generated world for commerce and warfare. This makes the consequences of a war relevant even to a company that never joins it. The hero always leads a company, even on a trading career. The risk of forced combat and the depth of trade simulation remain open.
 
 **Confirmed contracts.** Contract commitment depends on the job and faction. Combine crown policy, urgency, danger, funds and reputation so the player can build trust while the needs of the war still matter.
 
 **P1 experiment only.** Travel across any border. A fight takes its own turn on the target. Reserve one job for a fixed price or risk the board changing before arrival. A reservation survives changes in staging territory while the same enemies still contest the objective. A truce or invalid front refunds the crown. Voluntary release has no penalty. Alder is flexible (+1), Kest pragmatic (0), Vesper strict (−1). Add reputation and one point each for defense or reclamation, enemy garrison at least as strong as the friendly one, and 35 gold left after payment. Reserve at two points. [Reservation terms](../src/travel.js) use this score. [The board](../src/ui.js) shows distance, which affects exposure to changes during travel. The P1 score has no direct distance term. Review how distance should influence commitment when moving to continuous time.
+
+## Military service
+
+**Confirmed direction.** Long-term employment leaves the commander in charge of their own company. It can unlock discounted faction recruits. Access and price depend on [standing](reputation.md), employer resources and military strength, and the company’s relative contribution. This gives advancement a concrete benefit without loaned regiments. Frontiers bordering wartime enemies can offer higher tiers.
+
+**Confirmed recruitment direction.** Offer line infantry, an anti-large option, ranged troops and cavalry where recruitment is available. Additional offerings vary locally. Artillery, monsters and specialist units start at tier two or above. Regiments replenish automatically to keep management simple. Tier counts, thresholds and recovery rates remain open.
+
+**Proposed.** Use the same objectives for contracts and a choice of military orders. Reputation can earn an appointment, and an employer might tolerate outside work depending on military need. An enemy may offer payment for betrayal. Terms and consequences remain open.
 
 ## Settlement and company controls
 
@@ -60,14 +68,10 @@ Only unlocked food contributes to the days remaining. When it runs out, pause an
 
 ## Professions
 
-**Preferred profession sequence.** Build the shared work and payment rules first. Introduce everyday professions as supporting activities, then expand toward full careers if the economy can sustain them without overlapping rewards. Revisit the order if a career requires a different foundation. Independent traveling trade remains a core livelihood. Full profession playthroughs have no assigned release milestone.
-
-**Provisional safeguards.** Test one order at a forge. Personal work advances campaign time and occupies the hero, so it cannot also earn P1 guard pay. Staff could work while the hero travels, subject to wages, supplies and workshop capacity. Count each item once, whether kept or sold. Owner income comes from actual business proceeds. Before expanding, check whether fulfilling the same order personally and through staff creates duplicate income or makes one approach always preferable.
-
-**Open scope.** Property ownership and delegation remain open. Ruling a kingdom and expanding into a broader life simulation are proposals for discussion. Neither is required for the current prototype.
+**Deferred.** The player always commands a company. Trade can support the company without combat contracts. Standalone civilian careers, workshop staffing, property management and kingdom administration are outside the current direction. This keeps company autonomy and work rules manageable.
 
 ## Release direction
 
-**Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. A satisfying campaign conclusion is still open. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
+**Provisional 1.0 target.** Support the independent livelihoods above. For players who fight, build a veteran company, choose allegiances, influence a war and personally command regiments in real time. Formation, maneuver, morale, flanking, cavalry and missile support should reward the same roster choices as the campaign. Keep the world open-ended so [other commanders](worlds.md) can live with earlier consequences. Leave kingdom administration and individual AI soldier simulation outside this target. Revisit after playtests and a combat cost estimate.
 
-**Deferred.** Playable tactical battles. Pass forces and terrain to a resolver that returns a result and losses. The campaign alone settles borders, money and reputation. This keeps a future tactical scene independent of the strategic rules.
+**Deferred during P3.** Playable tactical battles. Pass forces and terrain to a resolver that returns a result and losses. The campaign alone settles borders, money and reputation. This keeps a future tactical scene independent of the strategic rules.

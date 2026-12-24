@@ -8,6 +8,8 @@
 | Persistent | The same world. The dwarf lives independently as campaign time passes and can die. | Resume the dwarf in his current state. If dead, choose another character or successor for his file in the current world. |
 | Branch | A separate copy starting at the selected moment, including its history and characters. | The original dwarf and world remain exactly as left. Changes in either timeline stay there. |
 
+**Confirmed scope.** Return to any living player commander at any time in the current timeline, with their current company and circumstances. [Shared commander decisions](characters.md) govern them while away. P3 implements [independent checkpoint copies](foundation.md#persistence) for the existing single company. Switching characters, autonomous companies and succession remain future work.
+
 For a [lich](factions.md#lichdom), check for true death before offering a successor.
 
 **Reason.** The player can experience the consequences of a former hero's actions or explore a different outcome while preserving an earlier life. Switching characters in Persistent must never rewind the shared clock.

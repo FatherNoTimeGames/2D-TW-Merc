@@ -8,8 +8,16 @@ const Setup = preload("res://ui/setup.gd")
 const Trip = preload("res://world/company_trip.gd")
 const Rules = preload("res://world/travel_rules.gd")
 const Art = preload("res://view/map_art.gd")
+const Save = preload("res://world/campaign_save.gd")
+const Store = preload("res://world/save_store.gd")
+const SaveMenu = preload("res://ui/save_menu.gd")
 const SPEEDS := [1, 2, 4]
 
+@export_group("Calendar")
+## These lengths apply to new worlds. Saved worlds retain their calendar.
+@export_range(1, 31) var days_per_week := 7
+@export_range(1, 12) var weeks_per_month := 2
+@export_range(1, 24) var months_per_year := 12
 @export_group("Camera")
 @export_range(1.0, 4.0, 0.05) var starting_zoom := 1.30
 @export_range(45, 70, 1) var starting_tilt := 52
@@ -24,6 +32,11 @@ const SPEEDS := [1, 2, 4]
 @export_range(3.0, 120.0, 1.0) var minutes_per_second := 16.0
 @export var terrain_costs: Rules = Rules.new()
 
+var store := Store.new()
+var saves := SaveMenu.new()
+var slot := 0
+var save_button: Button
+var save_error := ""
 var setup := Setup.new()
 var chart := Map.new()
 var cursor := Cursor.new()
@@ -95,14 +108,20 @@ func _ready() -> void:
 	setup.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	setup.started.connect(_begin)
 	setup.canceled.connect(_return)
+	setup.load_requested.connect(_open_saves)
+	add_child(saves)
+	saves.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	saves.closed.connect(_close_saves)
+	saves.save_requested.connect(_save)
+	saves.load_requested.connect(_load_game)
 	setup.start.grab_focus()
 
 func _header() -> void:
 	var bar := Ui.row(Ui.panel(campaign, Ui.NIGHT, 9))
 	var date := Ui.column(bar, 2)
-	date.custom_minimum_size.x = 143
+	date.custom_minimum_size.x = 259
 	status = Ui.label(date, "", 15, Ui.GOLD)
-	clock = Ui.label(date, "", 19)
+	clock = Ui.label(date, "", 16)
 	var route := Ui.column(bar, 2)
 	Ui.grow(route)
 	title = Ui.label(route, "", 20)
@@ -136,6 +155,7 @@ func _footer() -> void:
 	var space := Control.new()
 	Ui.grow(space)
 	bar.add_child(space)
+	save_button = Ui.button(bar, "Saves", _open_saves)
 	pause = Ui.button(bar, "Pause", _pause)
 	pause.custom_minimum_size.x = 108
 	speed = Ui.button(bar, "1×", _speed)
@@ -144,16 +164,67 @@ func _footer() -> void:
 
 func _begin(world: Map.Region, landscape: Map.Landscape) -> void:
 	trip = Trip.new(world, minutes_per_tile, terrain_costs, setup.commander.selected)
+	trip.clock.days_per_week = days_per_week
+	trip.clock.weeks_per_month = weeks_per_month
+	trip.clock.months_per_year = months_per_year
+	slot = store.next_slot()
+	speed_id = 0
+	_enter_world(landscape)
+
+func _enter_world(landscape: Map.Landscape) -> void:
+	save_error = ""
+	saves.hide()
 	chart.begin(landscape, trip)
 	chart.zoom = starting_zoom
 	chart.locate()
-	cursor.town = 0
-	speed_id = 0
+	cursor.town = maxi(0, trip.inside)
 	warning = 0.0
 	_return()
 
+func _open_saves() -> void:
+	if trip:
+		trip.halt()
+		chart.pointers.clear()
+		_refresh()
+	campaign.hide()
+	setup.hide()
+	saves.open(store, slot, save_error)
+
+func _close_saves() -> void:
+	saves.hide()
+	if trip:
+		_return()
+	else:
+		setup.show()
+		setup.load_game.grab_focus()
+
+func _save(copy: bool) -> void:
+	var target := maxi(slot + 1, store.next_slot()) if copy else slot
+	var err := store.write(target, false, Save.capture(trip, speed_id))
+	if err != OK:
+		saves.note.text = "Save failed. %s" % error_string(err)
+		return
+	slot = target
+	save_error = ""
+	saves.open(store, slot, "Saved a new independent copy." if copy else "Campaign saved.")
+
+func _autosave() -> void:
+	var err := store.write(slot, true, Save.capture(trip, speed_id))
+	save_error = "" if err == OK else "Autosave failed. %s" % error_string(err)
+
+func _load_game(target: int, auto: bool) -> void:
+	var data := store.read(target, auto)
+	var restored := Save.restore(data)
+	if not restored or data.speed < 0 or data.speed >= SPEEDS.size():
+		saves.note.text = "Cannot open this checkpoint. Try another save."
+		return
+	trip = restored
+	slot = target
+	speed_id = data.speed
+	_enter_world(Map.Landscape.new(trip.region, setup.art, terrain_detail))
+
 func _setup() -> void:
-	trip.moving = false
+	trip.halt()
 	chart.pointers.clear()
 	campaign.hide()
 	setup.back.show()
@@ -207,7 +278,7 @@ func _ordered() -> void:
 	_close_panel()
 
 func _show(page: int) -> void:
-	trip.moving = false
+	trip.halt()
 	warning = 0.0
 	panel.open(page, trip, chart.landscape.icons)
 	_refresh()
@@ -220,7 +291,9 @@ func _close_panel() -> void:
 	_refresh()
 
 func _back() -> void:
-	if panel.page == Pages.LOCAL:
+	if trip.waiting:
+		_pause()
+	elif panel.page == Pages.LOCAL:
 		_show(Pages.TOWN)
 	elif panel.visible:
 		_close_panel()
@@ -230,9 +303,12 @@ func _back() -> void:
 		_cancel()
 
 func _pause() -> void:
-	if trip.steps.is_empty():
-		return
-	trip.moving = not trip.moving
+	if trip.waiting:
+		trip.halt()
+	elif trip.steps.is_empty():
+		trip.start_wait()
+	else:
+		trip.moving = not trip.moving
 	warning = 0.0
 	_close_panel()
 
@@ -257,6 +333,15 @@ func _input(event: InputEvent) -> void:
 	var button: int = event.button_index if event is InputEventJoypadButton else JOY_BUTTON_INVALID
 	var pressed := event.is_pressed() and not event.is_echo()
 	var go_back := key == KEY_ESCAPE or button == JOY_BUTTON_B
+	if saves.visible:
+		if pressed and go_back:
+			_close_saves()
+			get_viewport().set_input_as_handled()
+		return
+	if pressed and key == KEY_F2 and not setup.visible:
+		_open_saves()
+		get_viewport().set_input_as_handled()
+		return
 	if pressed and button in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
 		var slider := get_viewport().gui_get_focus_owner() as HSlider
 		if slider:
@@ -296,25 +381,29 @@ func _process(delta: float) -> void:
 		warning = maxf(0, warning - delta)
 		if warning == 0:
 			_refresh()
-	if not trip.moving:
+	if not trip.moving and not trip.waiting:
 		return
 	var minute := roundi(trip.elapsed)
+	var day := trip.clock.day(trip.elapsed)
 	trip.advance(delta * minutes_per_second * SPEEDS[speed_id])
+	var entered := not trip.waiting and not trip.moving and trip.inside >= 0
+	if entered or day != trip.clock.day(trip.elapsed):
+		_autosave()
+	if trip.waiting:
+		if minute != roundi(trip.elapsed):
+			_refresh()
+		return
 	if chart.follow:
 		chart.locate()
 	else:
 		chart.queue_redraw()
 	if not trip.moving:
 		chart.sync_visit()
-		if trip.inside >= 0:
+		if entered:
 			_show(Pages.TOWN)
 			return
 	if not trip.moving or minute != roundi(trip.elapsed):
 		_refresh()
-
-func _time(minutes: float) -> String:
-	var m := 480 + roundi(minutes)
-	return "Day %d   %02d:%02d" % [1 + m / 1440, (m / 60) % 24, m % 60]
 
 func _refresh() -> void:
 	var visiting := trip.inside >= 0
@@ -322,15 +411,15 @@ func _refresh() -> void:
 	town.visible = visiting
 	local.visible = visiting
 	speed.text = "%d×" % SPEEDS[speed_id]
-	pause.text = "Pause" if trip.moving else "Resume"
-	pause.disabled = not underway
+	pause.text = "Pause" if trip.moving or trip.waiting else ("Resume" if underway else "Wait")
 	cancel.disabled = not underway
-	clock.text = _time(trip.elapsed)
-	status.text = "TRAVELING" if trip.moving else "PAUSED"
+	clock.text = trip.clock.date(trip.elapsed)
+	var state := "TRAVELING" if trip.moving else ("WAITING" if trip.waiting else "PAUSED")
+	status.text = "%s     %s" % [trip.clock.time(trip.elapsed), state]
 	if visiting:
 		town.text = trip.region.towns[trip.inside].title
 		title.text = "Inside " + town.text
-		detail.text = "Select a destination to leave town."
+		detail.text = "Pick a destination to leave."
 	elif underway:
 		var target := trip.region.describe(Trip.Path.cell_at(trip.destination()))
 		if trip.bound_for >= 0:
@@ -338,13 +427,15 @@ func _refresh() -> void:
 		var left := roundi(trip.elapsed + trip.remaining) - roundi(trip.elapsed)
 		title.text = "To %s    ·    %dh %02dm" % [target, left / 60, left % 60]
 		var here: Vector2i = trip.steps.front().cell
-		detail.text = "ETA %s   ·   %s   ·   %d%%" % [
-			_time(trip.elapsed + trip.remaining), trip.region.describe(here), roundi(100.0 / trip.factor(here))]
+		detail.text = "ETA %s · %s · %d%%" % [
+			trip.clock.arrival(trip.elapsed + trip.remaining), trip.region.describe(here), roundi(100.0 / trip.factor(here))]
 	else:
-		title.text = "%s    ·    %s affinity" % [trip.region.describe(trip.cell), Trip.PROFILES[trip.profile]]
-		detail.text = "Select a town or open ground.   Tab / Y for buttons."
-	if warning > 0:
-		detail.text = "Choose a reachable point on land."
+		title.text = "%s  ·  %s affinity" % [trip.region.describe(trip.cell), Trip.PROFILES[trip.profile]]
+		detail.text = "Pick a destination.   Tab / Y for UI."
+	if trip.waiting:
+		detail.text = "Waiting here. Pause to stop."
+	if warning > 0 or save_error:
+		detail.text = save_error if save_error else "Choose a reachable point on land."
 		detail.add_theme_color_override("font_color", Ui.GOLD)
 	else:
 		detail.add_theme_color_override("font_color", Ui.MUTED)

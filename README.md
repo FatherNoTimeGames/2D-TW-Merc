@@ -4,7 +4,7 @@ Lead an independent company in a shifting, procedurally generated fantasy world.
 
 ## Play the first trip
 
-On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.godot) in Godot 4.8 and press Play (F5). The [company trip](godot/trip.tscn) is the default scene. P1 and P2.4 remain available below.
+On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.godot) in Godot 4.8 and press Play (F5). The [company trip](godot/trip.tscn) is the default scene. P3 adds [waiting and checkpoints](#campaign-checkpoints). P1 and P2.4 remain available below.
 
 1. Leave seed **53** and choose **Begin journey**. Select the hero outside Bellford and check the commander's terrain affinity. Choose Back.
 2. Select **Hawkford** to the northwest by its name or main building. Travel starts immediately. Watch the arrival estimate, pause, change speed or redirect by choosing another destination.
@@ -20,7 +20,8 @@ On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.g
 | Find company | Find | F | Left stick click |
 | Map or interface | Select directly | Tab | Y |
 | Navigate buttons | Click or tap | Arrows and Enter | D-pad and A |
-| Pause or resume | On-screen button | Space on map | X |
+| Wait when idle, pause or resume | Wait / Pause / Resume | Space on map | X |
+| Save or load | Saves during play, Load at launch | F2 during play | Y, navigate to Saves, A |
 | Close panel or cancel route | Back or Cancel | Esc | B |
 | Open controls | Controls | F1 | View |
 | Open world setup | World | Select World in the header | Start |
@@ -30,6 +31,15 @@ On the `playable/bellford-hawkford` branch, open [project.godot](godot/project.g
 **Tune travel.** Select Company in [trip.tscn](godot/trip.tscn). Lower **Travel → Minutes Per Second** from 16 to 8 to double the time you have to watch a trip. The arrival estimate in game time stays the same.
 
 [Trip scope and checks](docs/plan.md#first-playable-trip) · [Device coverage](docs/status.md#known-gaps-and-questions)
+
+## Campaign checkpoints
+
+1. On the way to Hawkford, choose **Saves → Save**. This creates or updates the current campaign’s manual checkpoint. Choose **Back → Resume**.
+2. In Hawkford, choose **Wait**. Time advances at the selected speed without leaving town. Pause with the same button, Space or X. To wait during a journey, cancel your route first. Opening a menu pauses time.
+3. Choose **Saves → Save As**. The new campaign number is now active. Each campaign has its own manual checkpoint and autosave. Settlement entry and the start of a new day trigger autosaves.
+4. Select a listed checkpoint to load it, including from **Load** on the launch screen. Loading replaces your current session, so save any progress you want to keep first. The original manual save should resume toward Hawkford, while the copy should open paused inside town.
+
+Saves are local to Godot’s `user://campaigns` directory. In the editor use **Project → Open User Data Folder**. Calendar lengths in the Company node’s **Calendar** section apply to new campaigns. [Clock, save data and limits](docs/foundation.md).
 
 ## Explore P2.4
 
@@ -50,9 +60,11 @@ Open [main.tscn](godot/main.tscn) in Godot 4.8 and use Run Current Scene (F6) to
 
 ## Godot checks
 
-From the repository root, use Godot 4.8 on the path. The first two checks cover the new trip. The other four retain the terrain experiment's regression coverage.
+From the repository root, use Godot 4.8 on the path. The first three checks cover P3 and travel. The other four retain the terrain experiment's regression coverage.
 
 ```sh
+godot --headless --path godot --import
+godot --headless --path godot --script tests/campaign.gd
 godot --headless --path godot --script tests/trip.gd
 godot --headless --path godot --script tests/trip_screen.gd
 godot --headless --path godot --script tests/world.gd

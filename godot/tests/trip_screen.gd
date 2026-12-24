@@ -6,6 +6,7 @@ const Map = preload("res://ui/travel_map.gd")
 const SIZES := [Vector2i(1280, 800), Vector2i(1920, 1080), Vector2i(2560, 1080),
 	Vector2i(1600, 1200), Vector2i(3840, 2160)]
 var failures := 0
+var test_folder := "user://trip-test-%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 var page: Control
 var chart: Map
 
@@ -102,6 +103,7 @@ func _touch_trip() -> void:
 func run() -> void:
 	root.size = SIZES[0]
 	page = Main.instantiate()
+	page.store.folder = test_folder
 	root.add_child(page)
 	page.set_process(false) # Advance deterministic minutes below.
 	chart = page.chart
@@ -119,11 +121,15 @@ func run() -> void:
 	if not page.campaign.visible:
 		quit(1)
 		return
+	await _checkpoint_trip()
 	await _pointer_trip()
 	await _devices()
 	await _focus_trip()
 	await _touch_trip()
 	await _art_swap()
+	for file in DirAccess.get_files_at(test_folder):
+		DirAccess.remove_absolute(test_folder.path_join(file))
+	DirAccess.remove_absolute(test_folder)
 	print("Trip controls, visits and five viewport sizes • %d failures" % failures)
 	quit(int(failures > 0))
 
@@ -370,3 +376,97 @@ func _focus_trip() -> void:
 	key(KEY_E)
 	key(KEY_ENTER)
 	check(page.trip.moving and page.trip.bound_for == 4, "Keyboard automatic departure")
+
+func _checkpoint_trip() -> void:
+	# Leave the first trip paused mid-route, then branch from a later date.
+	key(KEY_E)
+	key(KEY_E)
+	key(KEY_E)
+	key(KEY_ENTER)
+	page._process(0.75)
+	var at: Vector2 = page.trip.point
+	key(KEY_F2)
+	await frames()
+	check(page.saves.visible and page.saves.save.has_focus(), "Save menu keyboard focus")
+	pad(JOY_BUTTON_A)
+	await frames()
+	check(page.store.entries().size() == 1, "Manual save via controller")
+	pad(JOY_BUTTON_B)
+	pad(JOY_BUTTON_X)
+	page._process(100.0)
+	await frames()
+	check(page.trip.inside == 3 and page.store.entries().size() == 2, "Arrival autosave")
+	await finger(page.pause.get_global_rect().get_center())
+	check(page.trip.waiting and not page.panel.visible and page.trip.inside == 3, "Wait in town by touch")
+	page._process(60.0)
+	check("Day 2" in page.clock.text and "WAITING" in page.status.text, "Midnight during wait")
+	var later: float = page.trip.elapsed
+	press(page.save_button)
+	await frames()
+	page._process(1.0)
+	check(page.trip.elapsed == later and not page.trip.waiting, "Saves halt waiting")
+	await finger(page.saves.copy.get_global_rect().get_center())
+	check(page.slot == 2 and page.store.entries().size() == 3, "Save As via touch")
+	for res in SIZES:
+		root.size = res
+		await frames()
+		check(page.size == page.saves.size, "Save menu fits %s" % res)
+		for button in page.saves.rows.get_children():
+			check(page.saves.scroll.get_global_rect().encloses(button.get_global_rect()), "Save row fits %s" % res)
+	root.size = SIZES[0]
+	await frames()
+	press(page.saves.back)
+	await frames()
+	pad(JOY_BUTTON_X)
+	page._process(90.0)
+	pad(JOY_BUTTON_B)
+	check(not page.trip.waiting and page.trip.inside == 3, "B stops wait in place")
+	check(page.store.read(1, true).elapsed == later and page.store.read(2, true).elapsed > later, "Auto isolation")
+	key(KEY_F2)
+	await frames()
+	for button in page.saves.rows.get_children():
+		if "Campaign 1   /   Manual" in button.text:
+			press(button)
+			break
+	await frames()
+	check(page.campaign.visible and page.trip.point == at and page.trip.bound_for == 3, "Load exact journey")
+	check(not page.trip.moving and page.pause.text == "Resume" and "13:07" in page.detail.text, "Paused ETA after load")
+	key(KEY_SPACE)
+	page._process(50.0)
+	check(page.trip.inside == 3, "Loaded route still enters Hawkford")
+	# Discard the scene and use only the files left on disk.
+	page.queue_free()
+	await frames()
+	page = Main.instantiate()
+	page.store.folder = test_folder
+	root.add_child(page)
+	page.set_process(false)
+	chart = page.chart
+	await frames()
+	pad(JOY_BUTTON_DPAD_RIGHT)
+	check(page.setup.load_game.has_focus(), "Reach Load from launch")
+	pad(JOY_BUTTON_A)
+	await frames()
+	check(page.saves.visible and page.saves.rows.get_child(0).has_focus(), "Load list focuses first checkpoint")
+	for button in page.saves.rows.get_children():
+		if "Campaign 2   /   Manual" in button.text:
+			button.grab_focus()
+			pad(JOY_BUTTON_A)
+			break
+	await frames()
+	check(page.trip != null and page.slot == 2 and page.trip.elapsed == later, "Independent save after launch")
+	if page.trip == null:
+		quit(1)
+		return
+	check(page.town.visible and not chart.scene.traveler.visible and not page.trip.waiting, "Load inside town")
+	key(KEY_SPACE)
+	page._process(1.0)
+	key(KEY_SPACE)
+	check(page.trip.elapsed == later + 16 and not page.trip.waiting, "Space toggles waiting")
+	key(KEY_SPACE)
+	key(KEY_E)
+	key(KEY_ENTER)
+	check(page.trip.moving and not page.trip.waiting and page.trip.inside == -1, "One order breaks wait")
+	page._setup()
+	page.setup.start.pressed.emit()
+	await frames()

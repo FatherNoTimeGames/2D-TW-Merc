@@ -2,6 +2,7 @@ extends HBoxContainer
 
 signal started(world, landscape)
 signal canceled
+signal load_requested
 const Ui = preload("res://ui/theme.gd")
 const Settings = preload("res://world/settings.gd")
 const Generator = preload("res://world/generator.gd")
@@ -22,6 +23,7 @@ var message: Label
 var preview: Chart
 var start: Button
 var back: Button
+var load_game: Button
 var debounce: Timer
 var affinities: Array = []
 var commander: OptionButton
@@ -95,6 +97,7 @@ func _ready() -> void:
 			commander.add_item(title)
 		head.add_child(commander)
 		start.text = "Begin journey"
+		load_game = Ui.button(actions, "Load", func(): load_requested.emit())
 	preview = Chart.new()
 	preview.size_flags_vertical = SIZE_EXPAND_FILL
 	side.add_child(preview)

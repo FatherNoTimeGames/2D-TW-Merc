@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Clock = preload("res://world/campaign_clock.gd")
 const Region = preload("res://world/region.gd")
 const Path = preload("res://world/terrain_path.gd")
 const Rules = preload("res://world/travel_rules.gd")
@@ -14,7 +15,9 @@ var region: Region
 var graph: AStarGrid2D
 var profile := 0
 var path: Path
-var elapsed := 0.0
+var clock := Clock.new()
+var elapsed: float:
+	get: return clock.elapsed
 var remaining := 0.0
 var moving := false
 var cell: Vector2i:
@@ -103,7 +106,7 @@ func advance(minutes: float) -> void:
 		var leg: Path.Leg = steps.front()
 		var left := leg.minutes - spent
 		var delta := minf(left, minutes)
-		elapsed += delta
+		clock.elapsed += delta
 		remaining = maxf(0.0, remaining - delta)
 		minutes -= delta
 		if delta == left:

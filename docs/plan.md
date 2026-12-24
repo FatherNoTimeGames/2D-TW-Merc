@@ -1,5 +1,21 @@
 # Prototype plan
 
+## Roadmap
+
+**Current.** P1 tested the mercenary loop. P2 and the selective rebuild established the map and controls. Tanner played the trip and found movement and interactions felt good. Preserve that foundation for [P3 · Campaign foundation](foundation.md).
+
+**Proposed sequence after P3.** Test regiment combat early to judge its cost and feel before building a full campaign around it. Each milestone needs a separate playable target and decision.
+
+| Phase | Focus |
+| --- | --- |
+| P4 | Regiment combat prototype |
+| P5–P7 | Company management, autonomous parties and detection, then warfare and territory |
+| P8–P9 | Contracts, economy and reputation, then integrated campaign and battles |
+| P10 | Persistent characters and former companies |
+| P11–P12 | Fantasy factions, content and balance, then release preparation |
+
+The [merchant experiment](#proposed-merchant-route-experiment) remains available for the economy phase. The [release direction](campaign.md#release-direction) is revisable.
+
 ## Selective rebuild
 
 **Confirmed direction.** Rebuild the weak parts of P2 in stages, give the interface its own pass and reserve the integrated player test for the final stage. Keep P1, P2.4, their assets, tests and history available. The [review](status.md#review-findings) traced incorrect destinations to target selection. The travel model reached the coordinates it received. This makes a focused rebuild less risky than discarding the travel model or carrying forward every prototype interaction.

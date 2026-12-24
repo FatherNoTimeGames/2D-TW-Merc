@@ -4,6 +4,7 @@ extends "res://world/journey.gd"
 # the cell under the traveler. A road can pass through a town.
 const TravelPath = preload("res://world/travel_path.gd")
 const OUTSIDE := -1
+var waiting := false
 var inside := OUTSIDE
 var bound_for := OUTSIDE
 
@@ -33,6 +34,7 @@ func _order(target: Vector2, town: int) -> bool:
 	# must also leave the current visit or pending arrival unchanged.
 	if not plan(target):
 		return false
+	waiting = false
 	inside = OUTSIDE
 	bound_for = town
 	moving = not steps.is_empty()
@@ -40,8 +42,16 @@ func _order(target: Vector2, town: int) -> bool:
 		_arrive()
 	return true
 
-func cancel_order() -> void:
+func halt() -> void:
 	moving = false
+	waiting = false
+
+func start_wait() -> void:
+	if steps.is_empty():
+		waiting = true
+
+func cancel_order() -> void:
+	halt()
 	steps.clear()
 	bound_for = OUTSIDE
 	remaining = 0.0
@@ -49,6 +59,9 @@ func cancel_order() -> void:
 	leg_start = point
 
 func advance(minutes: float) -> void:
+	if waiting:
+		clock.elapsed += minutes
+		return
 	if not moving:
 		return
 	super(minutes)

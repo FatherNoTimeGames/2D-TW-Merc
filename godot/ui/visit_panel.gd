@@ -79,7 +79,7 @@ func open(next: int, trip: Trip, icons: Dictionary) -> void:
 			_line("Town", "Q · E   /   LB · RB")
 			_line("Zoom", "− · +   /   LT · RT")
 			_line("Select", "Enter   /   A")
-			_line("Pause", "Space   /   X")
+			_line("Wait / pause / resume", "Space   /   X")
 			_line("Back or cancel", "Esc   /   B")
 	show()
 
@@ -89,13 +89,13 @@ func _settlement(trip: Trip, icons: Dictionary) -> void:
 	var flag: String = Region.FLAGS[town.realm]
 	kicker.text = "SETTLEMENT" if page == TOWN else "LOCAL INFORMATION"
 	_portrait(icons[flag], town.title, "Realm seat" if town.capital else "Town")
-	_line("Starting realm", seat.title)
+	_line("Owner", seat.title)
 	_line("People", town.people)
 	if page == TOWN:
 		_note("Your company is inside. Choose a destination on the map to leave.")
 	else:
 		_line("Ground", trip.region.describe(town.pos))
-		_note("This is the starting affiliation. Borders and services are still to come.")
+		_note("The flag shows the current owner. Borders and services are still to come.")
 
 func _portrait(texture: Texture2D, title: String, caption: String) -> void:
 	var row := Ui.row(Ui.panel(body, Ui.SLATE, 12))
