@@ -8,6 +8,10 @@ const Region = preload("res://world/region.gd")
 const Rules = preload("res://world/travel_rules.gd")
 const SPEEDS := [1, 2, 4]
 
+@export_group("Camera")
+## Start near the traveler. Fit still reveals the whole region.
+@export_range(1.0, 4.0, 0.1) var starting_zoom := 2.2
+
 @export_group("Travel")
 ## Campaign minutes for one straight tile of road.
 @export_range(1.0, 30.0, 0.5) var minutes_per_tile := 6.0
@@ -24,6 +28,7 @@ var seed_label: Label
 var clock: Label
 var title: Label
 var detail: Label
+var routing: Button
 var profile: Button
 var speed: Button
 var travel: Button
@@ -70,6 +75,10 @@ func _build_hud() -> void:
 	detail = Ui.label(info, "", 16, Ui.MUTED)
 	for line in [title, detail]:
 		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var routes := Ui.column(footer, 3)
+	Ui.label(routes, "ROUTE", 13, Ui.GOLD)
+	routing = Ui.button(routes, "", _switch_route)
+	routing.custom_minimum_size.x = 129
 	var expertise := Ui.column(footer, 3)
 	Ui.label(expertise, "TERRAIN EXPERTISE", 13, Ui.GOLD)
 	profile = Ui.button(expertise, "", _cycle_profile)
@@ -81,9 +90,11 @@ func _build_hud() -> void:
 	travel.custom_minimum_size.x = 137
 	travel.size_flags_vertical = SIZE_SHRINK_END
 
-func _begin(world: Region, texture: ImageTexture) -> void:
+func _begin(world: Region, landscape: Chart.Landscape) -> void:
 	trip = Journey.new(world, minutes_per_tile, terrain_costs)
-	chart.display(world, texture, trip)
+	chart.display(world, landscape, trip)
+	chart.zoom = starting_zoom
+	chart.center = landscape.project(trip.position())
 	seed_label.text = "   /   Seed %d" % world.settings.world_seed
 	speed_id = 0
 	arrived = false
@@ -102,7 +113,7 @@ func _return() -> void:
 	campaign.show()
 	_update_hud()
 
-func _pick(p: Vector2i) -> void:
+func _pick(p: Vector2) -> void:
 	if trip.plan(p):
 		warning = ""
 		arrived = false
@@ -117,6 +128,16 @@ func _select() -> void:
 	trip.moving = false
 	chart.active = not chart.active
 	warning = ""
+	_update_hud()
+
+func _switch_route() -> void:
+	if trip.steps.is_empty():
+		return
+	if trip.plan(trip.destination(), not trip.straight):
+		warning = ""
+	else:
+		warning = "Sea blocks the straight crossing. Auto follows the coast."
+	chart.queue_redraw()
 	_update_hud()
 
 func _cycle_profile() -> void:
@@ -161,20 +182,27 @@ func _place(p: Vector2i) -> String:
 
 func _update_hud() -> void:
 	clock.text = _clock(trip.elapsed)
+	routing.disabled = trip.steps.is_empty() or not chart.active or trip.moving
+	routing.text = "Straight  ›" if trip.straight and not trip.steps.is_empty() else "Auto  ›"
 	profile.text = Journey.PROFILES[trip.profile] + "   ›"
 	speed.text = "%d×" % SPEEDS[speed_id]
 	travel.text = "Pause" if trip.moving else "Travel"
 	travel.disabled = trip.steps.is_empty() or not chart.active
 	if not chart.active:
 		title.text = "Traveler deselected"
-		detail.text = "Tap the gold traveler to issue orders. Use Find to center the map."
+		detail.text = "Tap the ring at your feet to select. Find centers the map."
 	elif trip.steps.is_empty():
 		title.text = ("Arrived at " if arrived else "") + _place(trip.cell)
-		detail.text = "Tap land to plan a trip. Drag to pan. Pinch or scroll to zoom."
+		detail.text = "Tap the ground to plan a route. Drag to pan. Pinch to zoom."
 	else:
-		var ground := trip.region.describe(trip.steps.front()) if trip.moving else trip.surfaces()
-		title.text = ("Traveling to " if trip.moving else "Route to ") + _place(trip.steps.back())
+		var ground: String
+		if trip.moving:
+			var here: Vector2i = trip.steps.front().cell
+			ground = "%s   •   %d%% speed" % [trip.region.describe(here), roundi(100.0 / trip.factor(here))]
+		else:
+			ground = trip.surfaces()
+		title.text = ("Traveling to " if trip.moving else "Route to ") + _place(Journey.Path.cell_at(trip.destination()))
 		var left := roundi(trip.elapsed + trip.remaining) - roundi(trip.elapsed)
-		detail.text = "%dh %02dm left    •    Arrive %s    •    %s" % [left / 60, left % 60, _clock(trip.elapsed + trip.remaining), ground]
+		detail.text = "%dh %02dm   •   %s   •   %s" % [left / 60, left % 60, _clock(trip.elapsed + trip.remaining), ground]
 	if warning:
 		detail.text = warning

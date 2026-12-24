@@ -1,10 +1,11 @@
 extends Control
 
-signal picked(cell: Vector2i)
+signal picked(point: Vector2)
 signal selected
 const Region = preload("res://world/region.gd")
 const Journey = preload("res://world/journey.gd")
-const Atlas = preload("res://ui/atlas.gd")
+const Landscape = preload("res://view/landscape.gd")
+const TerrainView = preload("res://view/terrain_view.gd")
 const GOLD := Color("ffcc5c")
 const DARK := Color("14272c")
 const CREAM := Color("fff2c6")
@@ -12,9 +13,8 @@ const CREAM := Color("fff2c6")
 var region: Region
 var journey: Journey
 var active := false
-var paper: ImageTexture
-var keeps: Array[ImageTexture] = []
-var hero: ImageTexture
+var landscape: Landscape
+var scene := TerrainView.new()
 var center: Vector2
 var zoom := 1.0
 var pointers := {}
@@ -26,17 +26,15 @@ var preview := false
 func _ready() -> void:
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var art := Atlas.new()
-	hero = ImageTexture.create_from_image(art.icon())
-	for flag in Region.FLAGS:
-		keeps.append(ImageTexture.create_from_image(art.icon(flag)))
+	add_child(scene)
 	resized.connect(_clamp_camera)
 
-func display(world: Region, texture: ImageTexture, trip: Journey = null) -> void:
+func display(world: Region, map: Landscape, trip: Journey = null) -> void:
 	region = world
-	paper = texture
+	landscape = map
 	journey = trip
 	preview = trip == null
+	scene.build(map, preview)
 	active = not preview
 	pointers.clear()
 	fit()
@@ -44,25 +42,28 @@ func display(world: Region, texture: ImageTexture, trip: Journey = null) -> void
 func fit() -> void:
 	zoom = 1.0
 	follow = false
-	center = (Vector2(region.bounds.size) - Vector2.ONE) * 0.5
+	center = _middle()
 	queue_redraw()
 
 func locate() -> void:
 	follow = true
-	center = journey.position()
+	center = landscape.project(journey.position())
 	_clamp_camera()
 
+func _middle() -> Vector2:
+	return (Vector2(region.bounds.size) - Vector2.ONE) * Vector2(0.5, Landscape.RISE * 0.5)
+
 func scale_per_tile() -> float:
-	var ratio := size / Vector2(region.bounds.size)
+	var ratio := size / (_middle() * 2 + Vector2(3, 5))
 	return minf(ratio.x, ratio.y) * zoom
 
 func screen(point: Vector2) -> Vector2:
-	return size * 0.5 + (point - center) * scale_per_tile()
+	return size * 0.5 + (landscape.project(point) - center) * scale_per_tile()
 
 func _clamp_camera() -> void:
 	if region == null or size.x <= 0 or size.y <= 0:
 		return
-	var middle := (Vector2(region.bounds.size) - Vector2.ONE) * 0.5
+	var middle := _middle()
 	var limit := (middle - size * 0.43 / scale_per_tile()).max(Vector2.ZERO)
 	center = center.clamp(middle - limit, middle + limit)
 	queue_redraw()
@@ -76,18 +77,14 @@ func magnify(ratio: float, anchor: Vector2) -> void:
 	_clamp_camera()
 
 func _tap(at: Vector2) -> void:
-	if at.distance_to(screen(journey.position())) < 22.0:
+	# A town icon or name can cover several travel cells at overview zoom.
+	# Keep the map under them addressable. Only the traveler selects itself.
+	var radius := minf(15.0, scale_per_tile() * 0.45) if active else 22.0
+	if at.distance_to(screen(journey.position())) <= radius:
 		selected.emit()
 		queue_redraw()
-		return
-	if not active:
-		return
-	for town in region.towns:
-		var pos := screen(town.pos)
-		if at.distance_to(pos) < 22.0 or _tag_rect(town).has_point(at):
-			picked.emit(town.pos)
-			return
-	picked.emit(Vector2i(((at - size * 0.5) / scale_per_tile() + center).round()))
+	elif active:
+		picked.emit(landscape.pick((at - size * 0.5) / scale_per_tile() + center))
 
 func _contact(index: int, at: Vector2, pressed: bool, canceled: bool) -> void:
 	if pressed:
@@ -139,7 +136,7 @@ func _tag_rect(town: Dictionary) -> Rect2:
 		return Rect2()
 	var w := get_theme_default_font().get_string_size(town.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 16
 	var at := screen(town.pos)
-	var y := at.y + 17 if at.y < size.y - 44 else at.y - 56
+	var y := at.y + 9 if at.y < size.y - 34 else at.y - 32 - 2.7 * scale_per_tile()
 	return Rect2(roundf(at.x - w * 0.5), roundf(y), ceilf(w), 22)
 
 func _towns() -> void:
@@ -148,13 +145,8 @@ func _towns() -> void:
 		var pos := screen(town.pos).round()
 		if not Rect2(Vector2.ZERO, size).grow(80).has_point(pos):
 			continue
-		var extent := (36.0 if town.capital else 29.0) * (0.7 if preview else 1.0)
-		draw_circle(pos, extent * 0.42, Color("14272cb0"))
-		draw_arc(pos, extent * 0.44, 0, TAU, 32, Color(Region.FLAGS[town.realm]), 3)
-		draw_texture_rect(keeps[town.realm], Rect2(pos - Vector2(extent * 0.5, extent * 0.64),
-			Vector2(extent, extent * 0.91)), false)
-		if preview:
-			continue
+		draw_circle(pos, 4.5, DARK)
+		draw_circle(pos, 2.5, Color(Region.FLAGS[town.realm]))
 		var box := _tag_rect(town)
 		if occupied.any(func(rect): return rect.intersects(box)):
 			continue
@@ -167,27 +159,35 @@ func _towns() -> void:
 func _route() -> void:
 	if journey.steps.is_empty():
 		return
-	var points := PackedVector2Array([screen(journey.position())])
-	for p in journey.steps:
-		points.append(screen(p))
+	var prev := journey.position()
+	var points := PackedVector2Array([screen(prev)])
+	for leg in journey.steps:
+		# Follow the folds of the mesh between terrain cost boundaries.
+		var samples := maxi(1, ceili(prev.distance_to(leg.end) * 5))
+		for i in range(1, samples + 1):
+			var next := screen(prev.lerp(leg.end, float(i) / samples))
+			if next.distance_squared_to(points[-1]) > 0.0001:
+				points.append(next)
+		prev = leg.end
+	if points.size() < 2:
+		return
 	draw_polyline(points, DARK, 6.0)
 	draw_polyline(points, GOLD, 3.0)
-	for i in range(2, points.size(), 3):
-		draw_circle(points[i], 3.0, CREAM)
-	var target := points[points.size()-1]
-	draw_arc(target, 22, 0, TAU, 48, DARK, 6)
-	draw_arc(target, 22, 0, TAU, 48, GOLD, 3)
+	var target := points[-1]
+	draw_arc(target, 10, 0, TAU, 32, DARK, 5)
+	draw_arc(target, 10, 0, TAU, 32, GOLD, 2)
+	draw_circle(target, 4, DARK)
+	draw_circle(target, 2, CREAM)
 
 func _draw() -> void:
-	if not paper:
+	if not landscape or size.x < 2 or size.y < 2:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Atlas.OCEAN)
-	draw_texture_rect(paper, Rect2(screen(Vector2(-0.5, -0.5)), Vector2(region.bounds.size) * scale_per_tile()), false)
+	var point := Vector2.ZERO if preview else journey.position()
+	scene.frame(size, center, scale_per_tile(), point)
+	draw_texture_rect(scene.get_texture(), Rect2(Vector2.ZERO, size), false)
 	if not preview:
 		_route()
-	_towns()
-	if not preview:
-		var at := screen(journey.position()).round()
-		draw_circle(at, 21, DARK)
-		draw_arc(at, 19, 0, TAU, 40, GOLD if active else CREAM, 3)
-		draw_texture_rect(hero, Rect2(at - Vector2(14, 15), Vector2(28, 28)), false)
+		_towns()
+		var at := screen(point)
+		draw_arc(at, 8, 0, TAU, 32, DARK, 5)
+		draw_arc(at, 8, 0, TAU, 32, GOLD if active else CREAM, 2)

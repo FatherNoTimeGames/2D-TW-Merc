@@ -4,7 +4,7 @@ const Gen = preload("res://world/generator.gd")
 const Settings = preload("res://world/settings.gd")
 const Journey = preload("res://world/journey.gd")
 const Region = preload("res://world/region.gd")
-const Atlas = preload("res://ui/atlas.gd")
+const Landscape = preload("res://view/landscape.gd")
 var failures := 0
 var shifts := 0
 
@@ -19,7 +19,10 @@ func _initialize() -> void:
 	var a := gen.generate(options)
 	var b := gen.generate(options)
 	check(a.towns == b.towns and a.terrain == b.terrain and a.paths == b.paths and a.lanes == b.lanes, "Seed replay")
-	check(Atlas.new().paint(a).get_data() == Atlas.new().paint(b).get_data(), "Pixel replay")
+	var landscape := Landscape.new(a)
+	check(landscape.albedo.get_data() == Landscape.new(b).albedo.get_data(), "Pixel replay")
+	_projection(landscape)
+	_open_land()
 	options = Settings.new()
 	options.world_seed = 54
 	check(gen.generate(options).terrain != a.terrain, "Other seed")
@@ -85,9 +88,9 @@ func _validate(w: Region) -> void:
 			check(w.ground(Vector2i(p.x, prev.y)) != Region.SEA and w.ground(Vector2i(prev.x, p.y)) != Region.SEA, "No corner cutting " + tag)
 			prev = p
 	trip.plan(w.towns[0].pos)
-	var baseline := trip.steps.duplicate()
+	var baseline := trip.steps.map(func(leg): return leg.end)
 	trip.set_profile(1)
-	if trip.steps != baseline:
+	if trip.steps.map(func(leg): return leg.end) != baseline:
 		shifts += 1
 
 func _reference_trip(w: Region) -> void:
@@ -95,10 +98,10 @@ func _reference_trip(w: Region) -> void:
 	var target: Vector2i = w.towns[4].pos
 	check(w.towns[4].title == "Stonewatch", "Documented trip")
 	j.plan(target)
-	var first := j.steps.duplicate()
-	check(roundi(j.remaining) == 340 and "42% road" in j.surfaces(), "Lowland")
+	var first := j.steps.map(func(leg): return leg.end)
+	check(roundi(j.remaining) == 339 and "32% road" in j.surfaces(), "Lowland")
 	j.set_profile(1)
-	check(first != j.steps and roundi(j.remaining) == 284 and "70% road" in j.surfaces(), "Woodland")
+	check(first != j.steps.map(func(leg): return leg.end) and roundi(j.remaining) == 284 and "68% road" in j.surfaces(), "Woodland")
 	for i in 3:
 		j.set_profile(i)
 		for p in w.roads:
@@ -120,3 +123,60 @@ func _reference_trip(w: Region) -> void:
 	while j.moving:
 		j.advance(0.7)
 	check(is_equal_approx(arrival, j.elapsed), "Fractional time and no overshoot")
+
+func _projection(map: Landscape) -> void:
+	var peak := 0.0
+	var count := 0
+	for z in map.dims.y - 1:
+		for x in map.dims.x - 1:
+			var p := Vector2(x + 0.37, z + 0.24)
+			peak = maxf(peak, map.elevation(p))
+			for offset in [Vector2.ZERO, Vector2(0.32, 0.41)]:
+				var sample: Vector2 = p + offset
+				check(map.pick(map.project(sample)).distance_to(sample) < 0.0001, "Terrain picking")
+				count += 1
+	check(peak > 2.0 and map.elevation(Vector2.ZERO) == 0, "Raised terrain and sea")
+	check(map.mesh.surface_get_array_len(0) == (map.dims.x-1) * (map.dims.y-1) * 6, "Mesh coverage")
+	print(count, " subcell projection checks")
+
+func _open_land() -> void:
+	var w := Region.new(Settings.new())
+	w.terrain.fill(Region.PLAIN)
+	w.towns.append({"pos": Vector2i(2, 3)})
+	var j := Journey.new(w, 6.0)
+	var target := Vector2(9.25, 5.37)
+	check(j.plan(target), "Unmarked ground")
+	var time := j.remaining
+	check(is_equal_approx(time, Vector2(2, 3).distance_to(target)*7.5), "Free-angle distance")
+	j.moving = true
+	j.advance(time/2)
+	check(j.position().distance_to(Vector2(2, 3).lerp(target, 0.5)) < 0.0001, "No eight-way turns")
+	var mid := j.position()
+	var nearby := mid + Vector2(-0.12, 0.09)
+	check(j.plan(nearby) and j.position() == mid and not j.moving, "Mid-step turn")
+	j.moving = true
+	j.advance(10)
+	check(j.position() == nearby, "Stop within a cell")
+	for x in range(3, 6):
+		w.terrain[w.index(Vector2i(x, 3))] = Region.MOUNTAIN
+	j = Journey.new(w, 6.0)
+	var across := Vector2(6, 3)
+	j.plan(across)
+	var detour := j.remaining
+	check(j.plan(across, true) and is_equal_approx(j.remaining, 79.5), "Exact mountain crossing")
+	check(detour < j.remaining, "Terrain-aware detour")
+	j.moving = true
+	j.advance(3.75)
+	check(j.position() == Vector2(2.5, 3), "First half tile")
+	j.advance(12.0)
+	check(j.position() == Vector2(3, 3), "Mountain slowdown")
+	for x in range(2, 7):
+		w.roads[Vector2i(x, 3)] = true
+	j = Journey.new(w, 6.0)
+	j.plan(across)
+	check(is_equal_approx(j.remaining, 24.0), "Road ignores relief")
+	w.terrain[w.index(Vector2i(3, 3))] = Region.SEA
+	w.roads.clear()
+	j = Journey.new(w, 6.0)
+	check(not j.plan(across, true) and j.plan(across), "Sea detour")
+	check(not j.plan(Vector2(3, 4), true), "No diagonal cut across water")

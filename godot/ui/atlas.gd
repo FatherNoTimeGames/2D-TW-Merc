@@ -1,39 +1,61 @@
 extends RefCounted
 
-# Paint at map resolution once. The camera only scales a cached texture.
+# Paint the terrain texture without upright props. Scenery uses separate cutouts.
 const Region = preload("res://world/region.gd")
 const TILE := Region.TILE
 const OCEAN := Color("174660")
 const MEADOW := ["9bb760", "adc068", "b4c36d", "bbc774", "bdc978", "c9cc80"]
 const WOOD := ["528458", "61934e", "729b56"]
-const RIDGE := ["8e9d6b", "9ea571", "acac7e"]
+const RIDGE := ["beb79a", "b2ac98", "b3aaa1", "9f9d89"]
 const INK := Color("1b262b")
 const TREE := [
-	"...d...",
-	"..dad..",
-	"..abc..",
-	".dabcd.",
-	"..bbc..",
-	".dabbc.",
-	".abbccd",
-	"dabbccd",
-	".ddddd.",
-	"...d..."]
-const PEAK := [
-	".......d.......",
-	"......dad......",
-	".....daabd.....",
-	".....daabb.....",
-	"....daaabbd....",
-	"...daacbabbd...",
-	"...daccbbccd...",
-	"..deacccccccd..",
-	"..eecfcccfccd..",
-	".deeffcccfcccd.",
-	".eeefccffccccc.",
-	"deefcffffcccccd",
-	"eef.ff.fcc.ccc.",
-	"ef..f...c...cc."]
+	"......d......",
+	".....dad.....",
+	".....dab.....",
+	"....daabc....",
+	"....aabccd...",
+	"...dabcbbcd..",
+	"....dabcc....",
+	"...daabcbcd..",
+	"..daabbcbccd.",
+	"...dadbcdd...",
+	"..daaabbbcd..",
+	".dababcbbbcd.",
+	".dabcbdcbccd.",
+	"..dcdbbcdcd..",
+	".daabbbbbbcd.",
+	"dabbcbcbcbbcd",
+	".ddcddcdccdd.",
+	".....dtd.....",
+	".....ddd....."]
+const OAK := [
+	".....ddd......",
+	"...ddaabd.....",
+	"..daaaabbdd...",
+	".daabbaabbbd..",
+	".dabcbbbbaabd.",
+	"daabbcaaabbcd.",
+	"daabbbaabbbccd",
+	"dabbccbbcbcccd",
+	".dbbccbccbbcd.",
+	".dcbdbcbbcccd.",
+	"..ddccbccddd..",
+	"....dddtd.....",
+	".....dtd......",
+	".....dtd......",
+	".....ddd......"]
+const HOUSE := [
+	".......dd...",
+	"....dd.gd...",
+	"...drrddrd..",
+	"..drrrraard.",
+	".drrrraaaard",
+	"drrrraaaaadd",
+	".ddddddddgd.",
+	".dwwgwggggd.",
+	".dwdgwgddgd.",
+	".dwwgwgddgd.",
+	".dddddddddd."]
 const KEEP := [
 	"...........ddddd.....",
 	"..........dfffffddd..",
@@ -94,6 +116,17 @@ func icon(flag := "") -> Image:
 		"r": Color("b7472d"), "f": Color(flag) if flag != "" else Color("ffbd3a")})
 	return image
 
+func prop(kind: String) -> Image:
+	var rows := HOUSE if kind == "house" else (TREE if kind == "fir" else OAK)
+	image = Image.create_empty(rows[0].length(), rows.size(), false, Image.FORMAT_RGBA8)
+	var colors := {"a": Color("b1cc53"), "b": Color("71a64c"), "c": Color("417840"), "d": Color("244d37"), "t": Color("915a35")}
+	if kind == "fir":
+		colors = {"a": Color("92c16d"), "b": Color("539565"), "c": Color("2c6952"), "d": Color("203e3b"), "t": Color("925635")}
+	if kind == "house":
+		colors = {"a": Color("974936"), "r": Color("eb8048"), "w": Color("fff2c2"), "g": Color("c6a779"), "d": INK}
+	_sprite(Vector2i.ZERO, rows, colors)
+	return image
+
 func _pick(palette: Array) -> Color:
 	return Color(palette[rng.randi_range(0, palette.size() - 1)])
 
@@ -116,7 +149,7 @@ func _line(path: Array, radius: int, color: Color, dotted := false) -> void:
 			var point := a + (b - a) * i / TILE
 			image.fill_rect(Rect2i(point - Vector2i.ONE * radius, Vector2i.ONE * (radius * 2 + 1)), color)
 
-func paint(region: Region) -> Image:
+func paint(region: Region, heights: PackedFloat32Array) -> Image:
 	rng.seed = region.settings.world_seed + 28451
 	var size := region.bounds.size * TILE
 	image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
@@ -143,22 +176,22 @@ func paint(region: Region) -> Image:
 			c = _pick(WOOD)
 		elif region.ground(p) == Region.MOUNTAIN:
 			c = _pick(RIDGE)
+			var altitude := heights[region.index(p)]
+			if altitude > 2.5:
+				c = c.lerp(Color("f4fbff"), smoothstep(2.5, 3.55, altitude))
 		_stamp(at, 5, c)
 		for i in 5:
 			var offset := Vector2i(rng.randi_range(-4, 4), rng.randi_range(-4, 4))
 			image.fill_rect(Rect2i(at + offset, Vector2i(2, 1)), c.darkened(0.10))
-	var pine := {"a": Color("8cbc53"), "b": Color("4c8b43"), "c": Color("29603e"), "d": Color("21493b")}
-	var rock := {"a": Color("fff4ce"), "b": Color("bfcfbd"), "c": Color("586b69"),
-		"d": Color("384b4b"), "e": Color("c2b78c"), "f": Color("8b8b76")}
+	# Small ground shadows under foliage and the settlement buildings.
 	for p in land:
-		var at := p * TILE + Vector2i(4, 4)
-		match region.ground(p):
-			Region.FOREST:
-				_sprite(at + Vector2i(-6, -9), TREE, pine)
-				_sprite(at + Vector2i(0, -6 + rng.randi_range(-2, 1)), TREE, pine)
-			Region.MOUNTAIN:
-				if (p.x + p.y) % 2 == 0 or rng.randf() < 0.19:
-					_sprite(at + Vector2i(-7, -10 + rng.randi_range(-2, 0)), PEAK, rock)
+		if region.ground(p) == Region.FOREST and not region.trails.has(p):
+			_stamp(p * TILE + Vector2i(7, 5), 4, Color("436647"))
+			_stamp(p * TILE + Vector2i(5, 4), 2, Color("334c3c"))
+	for town in region.towns:
+		_stamp(town.pos * TILE + Vector2i(6, 4), 11, Color("ac965a"))
+		_stamp(town.pos * TILE + Vector2i(6, 4), 9, Color("e7ce8a"))
+		_stamp(town.pos * TILE + Vector2i(9, 6), 6, Color("896c4a"))
 	for path in region.rivers:
 		_line(path, 3, Color("456c56"))
 		_line(path, 2, Color("68bcba"))

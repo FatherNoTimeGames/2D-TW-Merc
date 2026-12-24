@@ -9,8 +9,8 @@ var generator_version := VERSION
 var world_seed := 53
 var size_id := 1
 var realms := 3
-var mountains := 1
-var forest := 1
+var mountains := 1.0
+var forest := 1.0
 var eligible := PEOPLES.duplicate()
 
 func problem() -> String:
@@ -20,6 +20,6 @@ func problem() -> String:
 		return "Choose a map size and 2–6 starting realms."
 	if eligible.is_empty():
 		return "Allow at least one people for the starting realms."
-	if mountains not in [0, 1, 2] or forest not in [0, 1, 2]:
+	if mountains < 0 or mountains > 2 or forest < 0 or forest > 2:
 		return "Choose terrain coverage."
 	return ""

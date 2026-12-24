@@ -1,14 +1,16 @@
 # Status
 
-**Current milestone.** [P2.0 exploration](exploration.md) is ready for a landscape tablet playtest. [Run instructions](../README.md) · [P1 campaign test](plan.md)
+**Current milestone.** [P2.1 landscape and movement](exploration.md) is ready for a tablet playtest. [Run instructions](../README.md) · [P1 campaign test](plan.md)
 
-**Confirmed.** Use [Godot 4.8 and GDScript](map.md) for the new map. Keep the browser campaign separate so we can test travel before combining systems. [Major news](reputation.md#major-news), [magical aptitude](characters.md#magical-aptitude) and [variable magic](factions.md#civilization-depth-and-magic) are confirmed for later work.
+**Confirmed.** Keep the seeded world and [campaign grid](map.md). Render full 3D terrain with pixel-art scenery. P2.0 felt tied to nodes. P2.1 accepts precise ground taps, follows arbitrary headings and offers a terrain-weighted route and a straight crossing. Sliders and a dropdown replace cycling through generation values.
 
-**Next task.** Try Bellford to Stonewatch, then a second seed. Can you predict the faster route and find another destination worth exploring? Check label readability and gesture comfort. Discuss the results before choosing the next phase. The [merchant experiment](plan.md#proposed-merchant-route-experiment) is provisional.
+**Next task.** On seed 53, zoom into the forest near Bellford. Pick a hillside, compare routes and redirect halfway. Check for missed taps, buildings hidden behind ridges and stutter on tablet. Discuss scale and readability before expanding. The [merchant test](plan.md#proposed-merchant-route-experiment) is provisional.
 
-**Open and deferred.** The profiles and terrain costs are provisional. See [P2 limits](exploration.md). Physical tracking is deferred. Fatigue buildup and merchant combat avoidance remain open. P1 feedback was “feels okay.” Its playtest threshold remains unverified. P1 uses a fixed 5 × 3 grid, fixed kingdoms, no upkeep and one browser save.
+**Open and deferred.** Fixed camera angle, relief, terrain costs and expertise profiles are provisional. No other parties, tracking, stances or saves in this build. P1 remains a separate browser prototype with a single save. Its playtest threshold remains unverified.
 
 ## Audits
+
+**P2.1 milestone.** Reviewed the changes since 7949e68 against the design, source dependencies, links, Godot import, P1 rebuild and automated tests. In Godot 4.8 headless, 14,874 projected points on seed 53 returned to the correct ground positions. All 108 sampled worlds passed the travel checks. Three logical screen sizes, mouse input, synthetic touch, changing terrain settings and mid-step redirection were checked. A software preview used the generated mesh and sprites. Live GPU output, Android performance and physical touch remain unverified.
 
 **P2.0 milestone.** Reviewed changes since 403b656 against the design, links, dependencies, P1 build and tests, Godot imports, map generation, path timing and headless scene controls. All 108 generated regions passed. Changing Lowland to Woodland changed the last-town-to-start path on 71 seeds. Checked UI bounds at 1152 × 720, 1152 × 864 and 1520 × 720. Inspected a generated map image. Live graphical UI and physical Android input remain unverified.
 

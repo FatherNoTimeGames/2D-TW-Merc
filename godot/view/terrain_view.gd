@@ -1,0 +1,126 @@
+extends SubViewport
+
+const Landscape = preload("res://view/landscape.gd")
+const Region = preload("res://world/region.gd")
+const Atlas = preload("res://ui/atlas.gd")
+
+var camera := Camera3D.new()
+var landscape: Landscape
+var scenery: Node3D
+var traveler: Sprite3D
+var icons := {}
+
+func _ready() -> void:
+	own_world_3d = true
+	render_target_update_mode = UPDATE_DISABLED
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	camera.basis = Landscape.CAMERA
+	camera.environment = Environment.new()
+	camera.environment.background_mode = Environment.BG_COLOR
+	camera.environment.background_color = Atlas.OCEAN
+	add_child(camera)
+	camera.current = true
+	var art := Atlas.new()
+	for kind in ["fir", "oak", "house"]:
+		icons[kind] = ImageTexture.create_from_image(art.prop(kind))
+	icons.hero = ImageTexture.create_from_image(art.icon())
+	for color in Region.FLAGS:
+		icons[color] = ImageTexture.create_from_image(art.icon(color))
+
+func build(map: Landscape, preview: bool) -> void:
+	landscape = map
+	if scenery:
+		scenery.free()
+	scenery = Node3D.new()
+	add_child(scenery)
+	var ground := MeshInstance3D.new()
+	ground.mesh = map.mesh
+	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scenery.add_child(ground)
+	_plant_trees()
+	for town in map.world.towns:
+		var anchor := Vector2(town.pos)
+		var flag: String = Region.FLAGS[town.realm]
+		for offset in [Vector2(-1.32, 0.25), Vector2(1.32, 0.38), Vector2(-1.60, -0.90), Vector2(1.58, -0.96)]:
+			var site: Vector2 = anchor + offset
+			if map.world.ground(Vector2i(site.round())) == Region.PLAIN and not map.world.roads.has(Vector2i(site.round())):
+				_sprite("house", site, 1.18)
+		_sprite(flag, anchor, 2.70 if town.capital else 2.12)
+	if not preview:
+		traveler = _sprite("hero", Vector2.ZERO, 2.0)
+		traveler.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		traveler.no_depth_test = true
+		traveler.render_priority = 5
+
+func _sprite(kind: String, at: Vector2, height: float) -> Sprite3D:
+	var prop := Sprite3D.new()
+	prop.texture = icons[kind]
+	prop.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	prop.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	prop.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	prop.pixel_size = height / prop.texture.get_height()
+	prop.position = landscape.surface(at) + Landscape.CAMERA.y * height * 0.5 + Landscape.CAMERA.z * 0.1
+	prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scenery.add_child(prop)
+	return prop
+
+func tree_placements() -> Dictionary:
+	var groups := {"oak": [], "fir": []}
+	var rng := RandomNumberGenerator.new()
+	var w := landscape.world
+	rng.seed = w.settings.world_seed + 981
+	for z in landscape.dims.y:
+		for x in landscape.dims.x:
+			var p := Vector2i(x, z)
+			if w.ground(p) != Region.FOREST or w.roads.has(p) or w.trails.has(p):
+				continue
+			var kind := "oak" if w.height[w.index(p)] < 0.24 and rng.randf() < 0.78 else "fir"
+			var anchor := Vector2(p) + Vector2(rng.randf_range(-0.27, 0.27), rng.randf_range(-0.26, 0.26))
+			var height := rng.randf_range(1.38, 1.98) if kind == "fir" else rng.randf_range(1.05, 1.46)
+			var north := p + Vector2i.UP
+			if w.trails.has(north) or w.roads.has(north) or w.ground(north) == Region.RIVER:
+				anchor.y = z + 0.30
+				height *= 0.65
+			var base := landscape.surface(anchor)
+			var origin := base + Landscape.CAMERA.y * height * 0.5 + Landscape.CAMERA.z * 0.05
+			groups[kind].append(Transform3D(Landscape.CAMERA.scaled_local(Vector3(height, height, 1)), origin))
+	return groups
+
+func _plant_trees() -> void:
+	# A batch per palette keeps thousands of cutouts cheap on tablets.
+	var groups := tree_placements()
+	for kind in groups:
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.68 if kind == "fir" else 0.93, 1.0)
+		var material := StandardMaterial3D.new()
+		material.albedo_texture = icons[kind]
+		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		quad.material = material
+		batch.mesh = quad
+		batch.instance_count = groups[kind].size()
+		for i in batch.instance_count:
+			batch.set_instance_transform(i, groups[kind][i])
+		var forest := MultiMeshInstance3D.new()
+		forest.multimesh = batch
+		forest.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		scenery.add_child(forest)
+
+func frame(bounds: Vector2, center: Vector2, pixels: float, hero: Vector2) -> void:
+	if pixels <= 0:
+		return
+	var dimensions := Vector2i(bounds.round()).max(Vector2i(2, 2))
+	if size != dimensions:
+		size = dimensions
+	camera.size = bounds.y / pixels
+	camera.position = Vector3(center.x, 0, center.y / Landscape.RISE) + Landscape.CAMERA.z * 180.0
+	if is_instance_valid(traveler):
+		var height := clampf(pixels * 1.6, 28, 56) / pixels
+		traveler.pixel_size = height / traveler.texture.get_height()
+		traveler.position = landscape.surface(hero) + Landscape.CAMERA.y * height * 0.5
+	render_target_update_mode = UPDATE_ONCE

@@ -36,6 +36,10 @@ func _shape_land() -> void:
 	var coast := _noise(5.0 / size.x)
 	var relief := _noise(6.0 / size.x)
 	var woods := _noise(0.083)
+	# Interpolate between the original Low, Medium and High presets.
+	var level := region.settings.mountains
+	var rock_limit := lerpf(0.56, 0.44, level) if level < 1 else lerpf(0.44, 0.33, level - 1)
+	var tree_limit := 0.10 - 0.13 * (region.settings.forest - 1.0)
 	var center := Vector2(size) * 0.5
 	var high := Vector2i.ZERO
 	var peak := -1.0
@@ -50,9 +54,9 @@ func _shape_land() -> void:
 			var i := region.index(p)
 			region.height[i] = h
 			region.terrain[i] = Region.PLAIN
-			if h > [0.56, 0.44, 0.33][region.settings.mountains]:
+			if h > rock_limit:
 				region.terrain[i] = Region.MOUNTAIN
-			elif woods.get_noise_2d(x, y) > [0.23, 0.10, -0.03][region.settings.forest]:
+			elif woods.get_noise_2d(x, y) > tree_limit:
 				region.terrain[i] = Region.FOREST
 			if h > peak and d < 0.55:
 				peak = h

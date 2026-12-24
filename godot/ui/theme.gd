@@ -22,7 +22,7 @@ static func box(color: Color, border := Color.TRANSPARENT, radius := 6) -> Style
 static func skin() -> Theme:
 	var theme := Theme.new()
 	theme.default_font_size = 18
-	for kind in ["Button", "LineEdit", "CheckBox"]:
+	for kind in ["Button", "LineEdit", "CheckBox", "OptionButton"]:
 		theme.set_color("font_color", kind, CREAM)
 		theme.set_color("font_focus_color", kind, CREAM)
 		theme.set_color("font_hover_color", kind, GOLD)
@@ -35,6 +35,24 @@ static func skin() -> Theme:
 		theme.set_stylebox("hover_pressed", kind, box(Color("305160"), GOLD))
 		theme.set_stylebox("disabled", kind, box(NIGHT, EDGE))
 		theme.set_stylebox("focus", kind, box(Color.TRANSPARENT, GOLD))
+	theme.set_stylebox("panel", "PopupMenu", box(SLATE, EDGE))
+	theme.set_stylebox("hover", "PopupMenu", box(EDGE))
+	theme.set_color("font_color", "PopupMenu", CREAM)
+	theme.set_color("font_hover_color", "PopupMenu", GOLD)
+	theme.set_constant("v_separation", "PopupMenu", 24)
+	for part in ["slider", "grabber_area", "grabber_area_highlight"]:
+		var rail := box(EDGE if part == "slider" else GOLD, Color.TRANSPARENT, 4)
+		rail.set_content_margin_all(4)
+		theme.set_stylebox(part, "HSlider", rail)
+	var knob := Image.create_empty(26, 26, false, Image.FORMAT_RGBA8)
+	for y in 26:
+		for x in 26:
+			var radius := Vector2(x, y).distance_to(Vector2(12.5, 12.5))
+			if radius < 13:
+				knob.set_pixel(x, y, CREAM if radius < 10 else GOLD)
+	var thumb := ImageTexture.create_from_image(knob)
+	theme.set_icon("grabber", "HSlider", thumb)
+	theme.set_icon("grabber_highlight", "HSlider", thumb)
 	theme.set_color("caret_color", "LineEdit", GOLD)
 	theme.set_constant("separation", "HBoxContainer", 10)
 	theme.set_constant("separation", "VBoxContainer", 10)

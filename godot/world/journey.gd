@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Region = preload("res://world/region.gd")
+const Path = preload("res://world/terrain_path.gd")
 const Rules = preload("res://world/travel_rules.gd")
 const EXPERTISE := [Region.PLAIN, Region.FOREST, Region.MOUNTAIN]
 const PROFILES := ["Lowland", "Woodland", "Highland"]
@@ -9,20 +10,24 @@ var rules: Rules
 var region: Region
 var graph: AStarGrid2D
 var profile := 0
-var minutes_per_tile: float
+var path: Path
 var elapsed := 0.0
 var remaining := 0.0
 var moving := false
-var cell: Vector2i
-var steps: Array[Vector2i] = []
-var fraction := 0.0
+var cell: Vector2i:
+	get: return Path.cell_at(point)
+var point: Vector2
+var steps: Array[Path.Leg] = []
+var straight := false
+var leg_start: Vector2
+var spent := 0.0
 
 func _init(world: Region, pace: float, tuning: Rules = Rules.new()) -> void:
 	rules = tuning
 	region = world
-	minutes_per_tile = pace
-	cell = region.towns[0].pos
+	point = region.towns[0].pos
 	graph = region.grid()
+	path = Path.new(graph, pace)
 	set_profile(0)
 
 func factor(p: Vector2i) -> float:
@@ -44,51 +49,45 @@ func set_profile(value: int) -> void:
 			if region.ground(p) != Region.SEA:
 				graph.set_point_weight_scale(p, factor(p))
 	if not steps.is_empty():
-		plan(steps.back())
+		plan(destination(), straight)
 
 func position() -> Vector2:
-	if steps.is_empty():
-		return Vector2(cell)
-	return Vector2(cell).lerp(Vector2(steps.front()), fraction)
+	return point
 
-func cost(a: Vector2i, b: Vector2i) -> float:
-	return a.distance_to(b) * graph.get_point_weight_scale(b) * minutes_per_tile
+func destination() -> Vector2:
+	return point if steps.is_empty() else steps.back().end
 
-func plan(target: Vector2i) -> bool:
-	if region.ground(target) == Region.SEA:
+func plan(target: Vector2, direct := false) -> bool:
+	if region.ground(Path.cell_at(target)) == Region.SEA:
 		return false
-	# Finish a partially traversed edge even when turning back. This preserves
-	# the exact marker position when the player redirects or changes profile.
-	var origin: Vector2i = steps.front() if fraction > 0.0 else cell
-	var path := graph.get_id_path(origin, target)
-	if path.is_empty():
+	var route := path.route(point, target, direct)
+	if route.is_empty() and point != target:
 		return false
 	moving = false
-	steps = path
-	if fraction == 0.0:
-		steps.pop_front()
+	straight = direct
+	steps = route
+	spent = 0.0
+	leg_start = point
 	remaining = 0.0
-	var previous := cell
-	for i in steps.size():
-		remaining += cost(previous, steps[i]) * (1.0 - fraction if i == 0 else 1.0)
-		previous = steps[i]
+	for leg in steps:
+		remaining += leg.minutes
 	return true
 
 func surfaces() -> String:
-	if steps.is_empty():
-		return ""
 	var paved := 0.0
 	var trail := 0.0
 	var total := 0.0
-	var prev := position()
-	for p in steps:
-		var distance := prev.distance_to(p)
-		if region.roads.has(p):
+	var prev := point
+	for leg in steps:
+		var distance := prev.distance_to(leg.end)
+		if region.roads.has(leg.cell):
 			paved += distance
-		elif region.trails.has(p):
+		elif region.trails.has(leg.cell):
 			trail += distance
 		total += distance
-		prev = p
+		prev = leg.end
+	if total == 0.0:
+		return ""
 	var road_pct := roundi(100 * paved / total)
 	var trail_pct := roundi(100 * (paved + trail) / total) - road_pct
 	return "%d%% road   /   %d%% trail   /   %d%% wild" % [road_pct, trail_pct, 100 - road_pct - trail_pct]
@@ -97,17 +96,20 @@ func advance(minutes: float) -> void:
 	if not moving:
 		return
 	while minutes > 0.0 and not steps.is_empty():
-		var duration := cost(cell, steps.front())
-		var left := duration * (1.0 - fraction)
-		var spent := minf(left, minutes)
-		elapsed += spent
-		remaining = maxf(0.0, remaining - spent)
-		minutes -= spent
-		if spent == left:
-			cell = steps.pop_front()
-			fraction = 0.0
+		var leg: Path.Leg = steps.front()
+		var left := leg.minutes - spent
+		var delta := minf(left, minutes)
+		elapsed += delta
+		remaining = maxf(0.0, remaining - delta)
+		minutes -= delta
+		if delta == left:
+			point = leg.end
+			leg_start = point
+			steps.pop_front()
+			spent = 0.0
 		else:
-			fraction += spent / duration
+			spent += delta
+			point = leg_start.lerp(leg.end, spent / leg.minutes)
 	if steps.is_empty():
 		moving = false
 		remaining = 0.0

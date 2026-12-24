@@ -10,7 +10,7 @@
 
 **Generation direction.** Generate competing factions when creating a new world. Apply shared [reputation and reporting rules](reputation.md) to whoever is involved. See [generated factions and rosters](factions.md) for how race and culture shape armies.
 
-**Confirmed presentation.** Original top-down pixel art. Use readable placeholder symbols until the decisions work.
+**Confirmed presentation.** Original pixel art. The [campaign map](exploration.md) combines a raised 3D landscape with pixel-art scenery and characters viewed from above. The future battlefield remains a separate 2D design.
 
 **Confirmed map and time.** Follow one independent company. Time advances while moving or deliberately waiting. Stopping pauses the world automatically. Allow manual pause and adjustable travel speeds so the player can assess danger without racing the controls. A fortress can still fall en route. P1 retains one holding per turn until the [map prototype](map.md).
 
