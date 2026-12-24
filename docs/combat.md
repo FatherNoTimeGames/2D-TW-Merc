@@ -18,7 +18,7 @@
 
 **Proposed P4A trial.** Charge a braced line, withdraw the cavalry and watch the infantry regroup. Repeat from the same position against a deeper braced line. Then hold depth and facing constant and compare impacts just before and after the line settles. Use replaceable placeholders and a visible bracing indicator. Check responsiveness during dense contact with [each input method on target devices](campaign.md#platform-and-controls).
 
-**Proposed order check.** Repeat a charge at the same speed and angle against a shallow line. First target the regiment, then target ground directly beyond it. Compare the impact and [what the riders do after clearing the line](#cavalry-orders). Repeat against a deep, braced line to check that either charge can be stopped.
+**Proposed order check.** Repeat a charge at the same speed and angle against a shallow line. First target the regiment, then target ground directly beyond it. Compare the impact and [what the riders do after clearing the line](#cavalry-orders). Compare speed at the next impact after an automatic turn and after a longer player-ordered withdrawal. Repeat against a deep, braced line to check that either order can result in a stopped charge.
 
 **Proposed recovery check.** Charge only the left flank. Check that the [whole infantry regiment stays engaged](#formation-and-contact) and the right flank never starts a separate recovery. Test both a withdrawal and a breakthrough. Leave one rider behind and check that the infantry can reform and brace again without a new order.
 
@@ -81,4 +81,4 @@
 - **Enemy regiment.** Charge and engage. If the riders break through, the attack order survives the separation. The regiment circles back to engage the same enemy automatically.
 - **Ground beyond the line.** Attempt to ride through and continue to the chosen destination if the line gives way. The cavalry have no order to circle back.
 
-**Open for P4A.** After a breakthrough on an attack order, should cavalry turn back as soon as they clear the line or ride farther to build speed for another charge?
+**Confirmed return after breakthrough.** Once clear of the line on an attack order, cavalry turn back toward the target using their normal turning radius and acceleration. They can deliver another strong charge if they have room to regain speed. The player can order a longer withdrawal before attacking again to set up a stronger return.
