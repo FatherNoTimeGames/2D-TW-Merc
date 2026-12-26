@@ -2,6 +2,17 @@
 
 **P4A playable.** [Run the sandbox](../README.md#play-p4a) independently of the pending [P3 playtest](foundation.md#playtest). P4B and P4C remain design work. Keep the [battlefield and campaign responsibilities](campaign.md#release-direction) separate.
 
+## Proving Grounds
+
+**Confirmed direction.** Grow the existing drill into a standalone skirmish game with a developer mode that can be toggled on the same battlefield. Start with the sandbox. A designer can repeat a charge with different art or formation settings, then hide the tools to judge what a player can see. Using the same combat rules and assets keeps these tests useful for [campaign battles](campaign.md#release-direction).
+
+- **Skirmish goal.** Choose forces, deploy, command one side against an AI opponent and fight to a clear result without starting a campaign.
+- **Developer goal.** Control both sides, repeat a setup and inspect how orders, unit settings and art affect the fight. Keep experiments independent of campaign saves.
+
+**Provisional implementation.** Keep one Godot project with an independent battle entry point. The [current drill](#p4a-implementation-and-limits) provides the first test. Army selection, tactical AI and the mode toggle are future work. The [P4 sequence](#playable-progression) still governs combat development. A separate executable and inclusion as a custom battle mode in the campaign release remain open.
+
+**Proposed art trial.** Can a player tell whether the line held or broke through observation alone? Repeat the same four-rank and two-rank charges with placeholders and one replacement spearman at normal battle zoom. Hide the impact report during each pass, then check it against the player's reading. Expand the art set only if the player can identify both outcomes and follow the infantry as they reform on Steam Deck. The timing of this trial relative to P4B is open.
+
 ## First playable sandbox
 
 **Confirmed.** Command both opposing regiments on flat ground, with 48 standard infantry against 12 cavalry. Free control lets one person repeat a charge, change the angle or try a flank without building tactical AI. Keep the sandbox independent of the campaign so it can serve as a test scene for future units.

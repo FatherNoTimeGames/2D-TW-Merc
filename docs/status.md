@@ -6,7 +6,7 @@
 
 **P3 test.** [Try two saves](../README.md#campaign-checkpoints). Wait inside Hawkford and return to both checkpoints. Check the date, location, arrival estimate, selected save and pacing.
 
-**Recent decisions.** The [clock](foundation.md#clock-and-waiting) has a 168-day year with no end date. Preserve [company leadership and automatic replenishment](campaign.md#military-service), [simple trait priorities](characters.md) and [returning to living commanders](worlds.md) for later milestones. Character switching is outside P3.
+**Recent decisions.** [Proving Grounds](combat.md#proving-grounds) will grow from the drill into a standalone skirmish game with a developer mode toggle. P4A remains the current build. The [clock](foundation.md#clock-and-waiting) has a 168-day year with no end date. Preserve [company leadership and automatic replenishment](campaign.md#military-service), [simple trait priorities](characters.md) and [returning to living commanders](worlds.md) for later milestones. Character switching is outside P3.
 
 **Current limits.** Local saves only. P3 retains settlement ownership but has no scripted conquest, autonomous war, news, trade or tactical combat. Keep the [company demonstration](plan.md#company-demonstration) visual.
 
@@ -35,7 +35,7 @@ These observations describe P2.4 before the selective rebuild. See the [first tr
 - **P2.4 input and layout.** [Chart](../godot/ui/chart.gd) handles pointer, touch and magnification. No dedicated keyboard or gamepad map actions were found. [Project settings](../godot/project.godot) use an expanding 1152 × 720 base. [Screen tests](../godot/tests/screen.gd) cover three logical sizes and simulated input. Complete controller play, Deck readability, live GPU performance and physical touch remain unverified.
 - **Travel.** [Trail markings](exploration.md#a-3d-landscape-with-pixel-art-scenery) can shift beside water while the route follows the original cells. The five profiles stand in for [company expertise](map.md#terrain-and-specialists). The precise long-distance road preference remains open pending playtesting.
 - **World.** Town flags reflect saved owners in P3. The [territory overlay](exploration.md) awaits actual borders. Map knowledge, stances, succession, magic and independent trade remain design work. Their release scope is open.
-- **Scope.** Combat beyond P4A, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
+- **Scope.** When to run the [art trial](combat.md#proving-grounds), the schedule for tactical AI, final balance, minimum display size and performance budget remain open. The [merchant test](plan.md#proposed-merchant-route-experiment) remains a proposal. Retain the [seed 53 and 199 trials](exploration.md#p24--ranges-and-biomes) for travel checks.
 
 ## Audits
 

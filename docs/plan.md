@@ -8,7 +8,7 @@
 
 | Phase | Focus |
 | --- | --- |
-| P4 | [Regiment combat in three playable steps](combat.md#playable-progression) |
+| P4 | Build the [Proving Grounds](combat.md#proving-grounds) sandbox through [three playable combat steps](combat.md#playable-progression) |
 | P5–P7 | Company management, autonomous parties and detection, then warfare and territory |
 | P8–P9 | Contracts, economy and reputation, then integrated campaign and battles |
 | P10 | Persistent characters and former companies |
